@@ -33,6 +33,9 @@
   header{padding-top:28px;padding-bottom:14px;text-align:center;color:#fff}
   .brand{display:flex;align-items:center;justify-content:center;gap:12px;position:relative}
   .brand-home{display:flex;align-items:center;flex:0 0 auto}
+  .brand-what{display:flex;align-items:center;gap:12px;flex:0 0 auto;color:inherit;text-decoration:none}
+  .brand-what h1{margin:0}
+  .brand-what:focus-visible{outline:2px solid currentColor;outline-offset:5px;border-radius:8px}
   .brand-icon{width:54px;height:54px;border-radius:14px;object-fit:cover;display:block}
   header h1{font-size:2.2rem;letter-spacing:.5px}
   header h1 span{color:var(--gold-light)}
@@ -41,7 +44,7 @@
   .header-tools{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px;min-height:0}
   .lang-toggle{position:static;transform:none;display:inline-flex;align-items:center;gap:6px;margin-left:2px;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 9px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;z-index:2;flex:0 0 auto}
   .lang-toggle svg{width:22px;height:15px;display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
-  @media(max-width:420px){.brand{justify-content:center;gap:8px}.brand h1{font-size:1.9rem}.lang-toggle{font-size:.76rem;padding:6px 7px}.brand-icon{width:44px;height:44px}}
+  @media(max-width:420px){.brand{justify-content:center;gap:8px}.brand-what{gap:8px}.brand h1{font-size:1.9rem}.lang-toggle{font-size:.76rem;padding:6px 7px}.brand-icon{width:44px;height:44px}}
   .lang-toggle:focus-visible{outline:3px solid #fff;outline-offset:3px}
   header p{color:#DFF3F0;margin-top:4px}
   .gold-line{height:3px;background:var(--gold);border-radius:3px;margin:12px auto 0;width:90px}
@@ -134,8 +137,10 @@
       <a class="brand-home" href="https://easylandx.github.io/" aria-label="EasyLandX">
         <img src="./easyi.webp" alt="EasyLandX" class="brand-icon">
       </a>
-      <img src="./icon-192.webp" alt="What" class="brand-icon">
-      <h1>What</h1>
+      <a class="brand-what" href="https://easylandx.github.io/what/" aria-label="What: refresh app">
+        <img src="./icon-192.webp" alt="What" class="brand-icon">
+        <h1>What</h1>
+      </a>
       <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch to English" title="Switch to English">
         <svg id="langFlag" viewBox="0 0 60 40" role="img" aria-label="United Kingdom">
           <clipPath id="flagClip"><rect width="60" height="40" rx="3"/></clipPath>
