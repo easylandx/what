@@ -426,6 +426,13 @@ const I18N = {
   }
 };
 let language = localStorage.getItem('whatpro_language') === 'en' ? 'en' : 'es';
+try{
+  const qLang = (new URLSearchParams(location.search).get('lang') || '').toLowerCase().slice(0,2);
+  if(qLang === 'en' || qLang === 'es'){
+    language = qLang;
+    try{ localStorage.setItem('whatpro_language', language); }catch(e){}
+  }
+}catch(e){}
 const tr = key => (I18N[language] && I18N[language][key]) || I18N.es[key] || key;
 const GROUP_KEYS = {
   'Buenos días':'morning','Buenas noches':'night','Día a día':'daily',
