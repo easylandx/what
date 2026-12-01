@@ -5,11 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#00C853">
 <meta property="og:type" content="website">
+<meta name="description" content="Mensajes preparados para compartir cariño, saludos y buenos momentos por WhatsApp con un toque.">
+<meta property="og:site_name" content="What">
+<meta property="og:locale" content="es_ES">
 <meta property="og:title" content="What">
+<meta property="og:description" content="Mensajes preparados para compartir cariño, saludos y buenos momentos por WhatsApp con un toque.">
 <meta property="og:url" content="https://easylandx.github.io/what/">
-<meta property="og:image" content="https://easylandx.github.io/what/icon-512.png">
+<meta property="og:image" content="https://easylandx.github.io/what/icon-512.png?v=2">
+<meta property="og:image:secure_url" content="https://easylandx.github.io/what/icon-512.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Icono de What">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="What">
+<meta name="twitter:description" content="Mensajes preparados para compartir cariño, saludos y buenos momentos por WhatsApp con un toque.">
+<meta name="twitter:image" content="https://easylandx.github.io/what/icon-512.png?v=2">
 <link rel="manifest" href="what.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -124,6 +135,16 @@
   .import-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
   .import-status{font-size:.85rem;margin-top:8px;color:var(--muted)}
   .tab.add-person{border-style:dashed;color:var(--gold-light);font-weight:700;font-size:1.1rem;padding-left:16px;padding-right:16px}
+  .finder{display:flex;align-items:center;gap:8px;padding-top:10px}
+  .finder[hidden]{display:none}
+  .finder-box{position:relative;flex:1;min-width:0}
+  .finder-box input{width:100%;padding:9px 38px 9px 16px;border:2px solid var(--gold);border-radius:999px;font:inherit;font-size:.95rem;background:#fff;color:var(--ink)}
+  .finder-box input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .finder-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:none;border-radius:50%;background:var(--gold);color:var(--ink);font-size:.85rem;font-weight:700;line-height:1;cursor:pointer;padding:0}
+  .finder-x[hidden],.finder-fav[hidden],.finder-info[hidden]{display:none}
+  .finder-fav{flex:0 0 auto;border:2px solid var(--gold);background:var(--bg-dark);color:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:.95rem;cursor:pointer}
+  .finder-fav.active{background:var(--gold);color:var(--ink);font-weight:700}
+  .finder-info{color:#DFF3F0;font-size:.82rem;padding-left:8px;padding-top:4px}
 
   .panel{
     background:var(--card);border:2px solid var(--gold);border-radius:14px;
@@ -218,6 +239,14 @@
 </header>
 
 <main class="wrap">
+  <div class="finder" id="finder" hidden>
+    <div class="finder-box">
+      <input id="finderInput" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Buscar contacto o teléfono…" aria-label="Buscar contactos">
+      <button id="finderX" class="finder-x" type="button" aria-label="Borrar búsqueda" hidden>✕</button>
+    </div>
+    <button id="finderFav" class="finder-fav" type="button" aria-pressed="false" title="Mostrar solo favoritos" hidden>⭐</button>
+  </div>
+  <p class="finder-info" id="finderInfo" aria-live="polite" hidden></p>
   <nav class="tabs" id="cats" aria-label="Categorías"></nav>
   <nav class="tabs subtabs" id="groups" aria-label="Grupos"></nav>
 
@@ -313,9 +342,11 @@ const I18N = {
       ['Personalizar y ordenar','Arrastra las pastillas para cambiar su orden. En ordenador, usa el ratón; en móvil, mantenlas pulsadas. También puedes usar Alt + ← / →. El orden se guarda automáticamente. «＋ Guardar como mío» guarda el texto del cuadro. Pulsa + junto al título para añadir un mensaje o «＋ Nuevo» para crear un grupo. Tus creaciones aparecen primero con una franja dorada. Pulsa ✕ para borrarlas.'],
       ['Idioma, compartir e instalar','La bandera cambia entre español e inglés. El icono de compartir permite enviar What por WhatsApp. Si aparece «Instalar app», puedes instalarla en tu dispositivo. En iPhone: Compartir → Añadir a pantalla de inicio.'],
       ['Importar y resetear','Puedes importar contactos desde archivos VCF, CSV o JSON. Revisa la lista antes de añadirlos. El botón «Borrar y resetear todo» elimina los datos de What guardados en este navegador.'] ,
+      ['Buscar y favoritos','Cuando importas muchos contactos aparece un buscador sobre las pastillas: escribe parte del nombre o del número y se filtran al instante. Para marcar un favorito, abre el menú ▾ de su pastilla y elige «Marcar como favorito»; el botón ⭐ junto al buscador muestra solo tus favoritos. Los filtros solo cambian lo que ves: tus datos y el orden se mantienen.'],
       ['Tus datos','Todo se guarda únicamente en este dispositivo y navegador: personas, mensajes, números y orden. No se envía a ningún servidor ni se sincroniza entre móvil y ordenador.']
     ],
-    reorderTitle:'Mantén pulsado y arrastra para cambiar el orden', reorderHint:'Puedes cambiar el orden de las pastillas de arriba arrastrándolas (en el móvil, mantén pulsada una y arrástrala).', addPerson:'Añadir persona', personNamePh:'Nombre (ej. Laura, Los vecinos…)', add:'Añadir', personAdded:'Persona añadida ✅', personDeleted:'Persona borrada', enterPerson:'Escribe un nombre', personExists:'Ya tienes a alguien con ese nombre', deletePerson:'Borrar persona', deletePersonConfirm:'¿Borrar a «{n}» con todos sus mensajes y su número?'
+    reorderTitle:'Mantén pulsado y arrastra para cambiar el orden', reorderHint:'Puedes cambiar el orden de las pastillas de arriba arrastrándolas (en el móvil, mantén pulsada una y arrástrala).', addPerson:'Añadir persona', personNamePh:'Nombre (ej. Laura, Los vecinos…)', add:'Añadir', personAdded:'Persona añadida ✅', personDeleted:'Persona borrada', enterPerson:'Escribe un nombre', personExists:'Ya tienes a alguien con ese nombre', deletePerson:'Borrar persona', deletePersonConfirm:'¿Borrar a «{n}» con todos sus mensajes y su número?',
+    searchPh:'Buscar contacto o teléfono…', searchLabel:'Buscar contactos', searchClear:'Borrar búsqueda', favFilter:'Mostrar solo favoritos', favAdd:'Marcar como favorito', favRemove:'Quitar de favoritos', finderCount:'{n} de {t} contactos', finderNone:'Ningún contacto coincide'
   },
   en: {
     shareLabel:'Share on WhatsApp', shareText:'I recommend What! 💕 Ready-made messages to share love, greetings and good moments with one tap: https://easylandx.github.io/what/', install:'＋ Install app', iosHelp:'To install: tap Share ⎋ → “Add to Home Screen”.', composerTitle:'✍️ Your message',
@@ -356,9 +387,11 @@ const I18N = {
       ['Customise and organise','Drag the pills to change their order. On a computer, use the mouse; on a phone, press and hold. You can also use Alt + ← / →. The order is saved automatically. “＋ Save as my message” saves the text in the message box. Press + beside the list title to add a message, or “＋ New” to create a group. Your creations appear first with a gold stripe. Press ✕ to delete them.'],
       ['Language, sharing and installation','The flag switches between English and Spanish. The share icon lets you send What via WhatsApp. If “Install app” appears, you can install it on your device. On iPhone: Share → Add to Home Screen.'],
       ['Import and reset','Import contacts from VCF, CSV or JSON files and review the list before adding them. The “Delete and reset everything” button erases What data saved in this browser.'],
+      ['Search and favourites','When you import lots of contacts, a search box appears above the pills: type part of a name or number and they filter instantly. To mark a favourite, open the pill’s ▾ menu and choose “Mark as favourite”; the ⭐ button beside the search shows only your favourites. Filters only change what you see: your data and order stay as they are.'],
       ['Your data','Everything is saved only on this device and browser: people, messages, numbers and order. Nothing is sent to a server or synced between your phone and computer.']
     ],
-    reorderTitle:'Press and hold, then drag to reorder', reorderHint:'You can reorder the pills at the top by dragging them (on a phone, press and hold one, then drag).', addPerson:'Add person', personNamePh:'Name (e.g. Laura, The neighbours…)', add:'Add', personAdded:'Person added ✅', personDeleted:'Person deleted', enterPerson:'Enter a name', personExists:'You already have someone with that name', deletePerson:'Delete person', deletePersonConfirm:'Delete “{n}” with all their messages and number?'
+    reorderTitle:'Press and hold, then drag to reorder', reorderHint:'You can reorder the pills at the top by dragging them (on a phone, press and hold one, then drag).', addPerson:'Add person', personNamePh:'Name (e.g. Laura, The neighbours…)', add:'Add', personAdded:'Person added ✅', personDeleted:'Person deleted', enterPerson:'Enter a name', personExists:'You already have someone with that name', deletePerson:'Delete person', deletePersonConfirm:'Delete “{n}” with all their messages and number?',
+    searchPh:'Search contact or phone…', searchLabel:'Search contacts', searchClear:'Clear search', favFilter:'Show favourites only', favAdd:'Mark as favourite', favRemove:'Remove from favourites', finderCount:'{n} of {t} contacts', finderNone:'No contacts match'
   }
 };
 let language = localStorage.getItem('whatpro_language') === 'en' ? 'en' : 'es';
@@ -397,6 +430,9 @@ function updateLanguage(){
   $('importTitle').textContent = tr('importTitle'); $('importIntro').textContent = tr('importIntro'); $('prefixLabel').textContent = tr('prefixLabel');
   $('importCancel').textContent = tr('importCancel'); $('importDo').textContent = tr('importDo'); $('importClose').setAttribute('aria-label', tr('importCancel'));
   $('cats').setAttribute('aria-label', tr('categories'));
+  $('finderInput').placeholder = tr('searchPh'); $('finderInput').setAttribute('aria-label', tr('searchLabel'));
+  $('finderX').setAttribute('aria-label', tr('searchClear'));
+  $('finderFav').title = tr('favFilter'); $('finderFav').setAttribute('aria-label', tr('favFilter'));
   renderHelp();
   $('groups').setAttribute('aria-label', tr('groups'));
 }
@@ -857,6 +893,29 @@ people = people.filter(p => p && typeof p.id === 'string' && typeof p.name === '
 const isPerson = id => typeof id === 'string' && id.indexOf('p_') === 0 && people.some(p => p.id === id);
 const personOf = id => people.find(p => p.id === id);
 const savePeople = () => store.set('whatpro_people', people);
+/* favoritos ⭐: clave propia, no toca ningún dato existente */
+let favs = store_get('whatpro_favs', []);
+if(!Array.isArray(favs)) favs = [];
+favs = favs.filter(id => typeof id === 'string');
+const isFav = id => favs.indexOf(id) !== -1;
+function toggleFav(id){
+  if(isFav(id)) favs = favs.filter(x => x !== id); else favs.push(id);
+  store.set('whatpro_favs', favs);
+}
+/* buscador: solo filtra lo que se muestra, no guarda nada */
+const FINDER_MIN = 6; /* el buscador aparece a partir de este número de contactos */
+let finderQuery = '', favOnly = false;
+const fold = x => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+function makeMatcher(){
+  const q = fold(finderQuery).trim();
+  const phoneQ = /^[\d\s+\-().]+$/.test(q) ? q.replace(/\D/g, '') : '';
+  return p => {
+    if(favOnly && !isFav(p.id)) return false;
+    if(!q) return true;
+    if(fold(p.name).indexOf(q) !== -1) return true;
+    return !!phoneQ && digits(String(store.get(phoneKey(p.id), ''))).indexOf(phoneQ) !== -1;
+  };
+}
 /* orden de las pastillas superiores (personalizable arrastrando) */
 function baseOrder(){ const o = []; ORDER.forEach(id => { o.push(id); if(id === 'amigos') people.forEach(p => o.push(p.id)); }); return o; }
 function fullOrder(){
@@ -1200,6 +1259,7 @@ function removePerson(id){
   }
   del.forEach(k => store.del(k));
   people = people.filter(x => x.id !== id); savePeople();
+  if(isFav(id)){ favs = favs.filter(x => x !== id); store.set('whatpro_favs', favs); }
   if(cat === id){ cat = 'amigos'; group = groupNames()[0]; loadPhone(); }
   ddOpen = false; render(); toast(tr('personDeleted'));
 }
@@ -1230,7 +1290,7 @@ function renderPersonTab(cats, p){
     const wrap = document.createElement('div'); wrap.className = 'dd';
     const b = document.createElement('button');
     b.className = 'tab' + (id === cat ? ' active' : '');
-    b.textContent = catIcon(id) + ' ' + p.name + ' ▾';
+    b.textContent = catIcon(id) + ' ' + p.name + (isFav(id) ? ' ⭐' : '') + ' ▾';
     b.setAttribute('aria-haspopup','listbox'); b.setAttribute('aria-expanded', ddOpen === id ? 'true' : 'false');
     b.onclick = e => {
       e.stopPropagation();
@@ -1244,6 +1304,7 @@ function renderPersonTab(cats, p){
       const options = [
         { key:'sing', text:NUMS.sing.icon + ' ' + tr('singular'), sel:!p.pl },
         { key:'plur', text:NUMS.plur.icon + ' ' + tr('plural'), sel:!!p.pl },
+        { key:'fav', text:(isFav(id) ? '☆ ' + tr('favRemove') : '⭐ ' + tr('favAdd')), sel:false },
         { key:'rename', text:'✏️ ' + tr('personName'), sel:false },
         { key:'delete', text:'🗑 ' + tr('deletePerson'), sel:false }
       ];
@@ -1254,6 +1315,7 @@ function renderPersonTab(cats, p){
         o.onclick = e => {
           e.stopPropagation();
           if(opt.key === 'delete'){ removePerson(id); return; }
+          if(opt.key === 'fav'){ toggleFav(id); ddOpen = false; render(); return; }
           if(opt.key === 'rename'){
             const name = prompt(tr('personName') + ':', p.name);
             if(name !== null){
@@ -1316,9 +1378,14 @@ function renderPlusButton(cats){
 
 function renderTabs(){
   const cats = $('cats'); cats.innerHTML = '';
+  const match = makeMatcher();
   fullOrder().forEach(id=>{
     const n0 = cats.children.length;
-    if(isPerson(id)){ renderPersonTab(cats, personOf(id)); tagTab(cats, n0, id); return; }
+    if(isPerson(id)){
+      const p = personOf(id);
+      if(id !== cat && !match(p)) return; /* la persona seleccionada nunca desaparece */
+      renderPersonTab(cats, p); tagTab(cats, n0, id); return;
+    }
     const b = document.createElement('button');
     b.className = 'tab' + (id===cat ? ' active':'');
     if(id === 'padres' || id === 'familia' || id === 'amigos' || id === 'mujer'){
@@ -1411,7 +1478,8 @@ function renderTabs(){
     tagTab(cats, n0, id);
   });
   renderPlusButton(cats);
-  enableReorder(cats);
+  /* con un filtro activo no se arrastra: así el orden guardado nunca se altera */
+  if(!finderQuery.trim() && !favOnly) enableReorder(cats);
   const gr = $('groups'); gr.innerHTML = '';
   groupNames().forEach(g=>{
     const b = document.createElement('button');
@@ -1514,7 +1582,32 @@ function renderHint(){
   $('hint').textContent = (isMobile ? tr('hintMobile') : tr('hintDesktop')) + ' ' + tr('reorderHint');
 }
 
-function render(){ renderTabs(); renderList(); renderHint(); loadPhone(); }
+function render(){ renderTabs(); renderList(); renderHint(); loadPhone(); renderFinder(); }
+
+/* ---------- BUSCADOR Y FAVORITOS ---------- */
+function renderFinder(){
+  const hasFilter = !!finderQuery.trim() || favOnly;
+  $('finder').hidden = !(people.length >= FINDER_MIN || hasFilter);
+  $('finderX').hidden = !finderQuery;
+  const fb = $('finderFav');
+  fb.hidden = !(favOnly || favs.some(id => isPerson(id)));
+  fb.classList.toggle('active', favOnly);
+  fb.setAttribute('aria-pressed', favOnly ? 'true' : 'false');
+  const info = $('finderInfo');
+  if(!hasFilter){ info.hidden = true; return; }
+  const n = people.filter(makeMatcher()).length;
+  info.textContent = n ? tr('finderCount').replace('{n}', n).replace('{t}', people.length) : tr('finderNone');
+  info.hidden = false;
+}
+function applyFinder(){ ddOpen = false; renderTabs(); renderFinder(); }
+$('finderInput').addEventListener('input', e => { finderQuery = e.target.value; applyFinder(); });
+$('finderInput').addEventListener('keydown', e => {
+  if(e.key === 'Escape' && finderQuery){ e.stopPropagation(); finderQuery = ''; e.target.value = ''; applyFinder(); }
+});
+$('finderX').addEventListener('click', e => {
+  e.stopPropagation(); finderQuery = ''; $('finderInput').value = ''; applyFinder(); $('finderInput').focus();
+});
+$('finderFav').addEventListener('click', e => { e.stopPropagation(); favOnly = !favOnly; applyFinder(); });
 
 /* ---------- REORDENAR PASTILLAS SUPERIORES (arrastrar) ---------- */
 let tabDragged = false;
