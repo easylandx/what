@@ -44,6 +44,17 @@
   .share-top{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 auto;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#F4FF00;border-radius:50%;cursor:pointer;padding:0;z-index:2}
   .share-top svg{width:20px;height:20px;display:block;filter:drop-shadow(0 0 3px rgba(244,255,0,.85))}
   .share-top:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .help-top{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 auto;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:50%;cursor:pointer;padding:0;z-index:2;font:inherit;font-weight:800;font-size:1.05rem;line-height:1}
+  .help-top:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .help-ov{position:fixed;left:0;top:0;right:0;bottom:0;z-index:100;background:rgba(8,40,43,.72);display:none;align-items:center;justify-content:center;padding-left:14px;padding-right:14px;padding-top:14px;padding-bottom:14px}
+  .help-ov.show{display:flex}
+  .help-box{background:#fff;color:var(--ink);border:2px solid var(--gold);border-radius:16px;width:100%;max-width:560px;max-height:100%;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+  .help-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;padding-bottom:10px;padding-left:18px;padding-right:14px;border-bottom:1px solid #E3EEEC}
+  .help-head h2{font-size:1.15rem}
+  .help-x{background:var(--gold);color:var(--ink);border:none;border-radius:999px;width:34px;height:34px;font-size:1.1rem;font-weight:700;cursor:pointer;flex:0 0 auto}
+  .help-body{overflow-y:auto;padding-top:6px;padding-bottom:16px;padding-left:18px;padding-right:18px;-webkit-overflow-scrolling:touch}
+  .help-body h3{font-size:.98rem;margin-top:14px;margin-bottom:3px;color:var(--bg)}
+  .help-body p{font-size:.93rem;color:var(--ink)}
   .brand{display:flex;align-items:center;justify-content:center;gap:12px;position:relative}
   .brand-home{display:flex;align-items:center;flex:0 0 auto}
   .brand-icon{width:54px;height:54px;border-radius:14px;object-fit:cover;display:block}
@@ -174,6 +185,7 @@
       <button id="shareTop" class="share-top" type="button" aria-label="Compartir por WhatsApp" title="Compartir por WhatsApp">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>
   </button>
+      <button id="helpTop" class="help-top" type="button" aria-label="Ayuda" title="Ayuda" aria-haspopup="dialog">?</button>
     </div>
     <div class="header-tools">
       <button id="installApp" class="install-app" type="button" hidden>＋ Instalar app</button>
@@ -203,6 +215,13 @@
 
   <section class="panel" id="list"></section>
 </main>
+
+<div class="help-ov" id="helpOv" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="help-box">
+    <div class="help-head"><h2 id="helpTitle"></h2><button class="help-x" id="helpClose" type="button" aria-label="Cerrar">✕</button></div>
+    <div class="help-body" id="helpBody"></div>
+  </div>
+</div>
 
 <div id="toast"></div>
 
@@ -241,6 +260,15 @@ const I18N = {
     personName:'Nombre de la persona', groupLabel:'Nombre del grupo',
     nameFor:'Nombre para', familyName:'Nombre de la familia', partnerName:'Nombre de tu pareja',
     savePrompt:'Escribe un mensaje primero', deleteConfirm:'¿Borrar este grupo y todos sus mensajes?',
+    helpLabel:'Ayuda', helpTitle:'Ayuda · Cómo funciona What', helpClose:'Cerrar', helpItems:[
+      ['¿Qué es What?','Mensajes de cariño, saludos y buenos momentos listos para compartir por WhatsApp.'],
+      ['Cómo se usa','1) Elige una persona o categoría. 2) Selecciona un grupo de mensajes. 3) Toca un mensaje para editarlo o pulsa ➤ para abrirlo directamente en WhatsApp.'],
+      ['Enviar mensajes','Puedes escribir un número con código de país (ej. 34600111222) para abrir directamente ese chat. Cada pastilla recuerda su propio número. Sin número, eliges el contacto en WhatsApp. El botón «Abrir WhatsApp con este mensaje» permite revisar y editar el texto antes de enviarlo. También puedes copiarlo para usarlo donde quieras.'],
+      ['Personas y categorías','Padres: Mamá, Papá, Abuelitos… Puedes cambiar los nombres. Familia y Pareja: personaliza cada pastilla con el nombre que quieras. Otros: mensajes para cualquier persona, en singular o plural. Responder: respuestas rápidas. Pulsa + para añadir personas. Cada una tendrá sus propios mensajes, grupos y número. Puedes cambiar el nombre, alternar entre singular y plural o borrar la pastilla.'],
+      ['Personalizar y ordenar','Arrastra las pastillas para cambiar su orden. En ordenador, usa el ratón; en móvil, mantenlas pulsadas. También puedes usar Alt + ← / →. El orden se guarda automáticamente. «＋ Guardar como mío» guarda el texto del cuadro. Pulsa + junto al título para añadir un mensaje o «＋ Nuevo» para crear un grupo. Tus creaciones aparecen primero con una franja dorada. Pulsa ✕ para borrarlas.'],
+      ['Idioma, compartir e instalar','La bandera cambia entre español e inglés. El icono de compartir permite enviar What por WhatsApp. Si aparece «Instalar app», puedes instalarla en tu dispositivo. En iPhone: Compartir → Añadir a pantalla de inicio.'],
+      ['Tus datos','Todo se guarda únicamente en este dispositivo y navegador: personas, mensajes, números y orden. No se envía a ningún servidor ni se sincroniza entre móvil y ordenador.']
+    ],
     reorderTitle:'Mantén pulsado y arrastra para cambiar el orden', reorderHint:'Puedes cambiar el orden de las pastillas de arriba arrastrándolas (en el móvil, mantén pulsada una y arrástrala).', addPerson:'Añadir persona', personNamePh:'Nombre (ej. Laura, Los vecinos…)', add:'Añadir', personAdded:'Persona añadida ✅', personDeleted:'Persona borrada', enterPerson:'Escribe un nombre', personExists:'Ya tienes a alguien con ese nombre', deletePerson:'Borrar persona', deletePersonConfirm:'¿Borrar a «{n}» con todos sus mensajes y su número?'
   },
   en: {
@@ -273,6 +301,15 @@ const I18N = {
     personName:'Person’s name', groupLabel:'Group name',
     nameFor:'Name for', familyName:'Family name', partnerName:'Your partner’s name',
     savePrompt:'Write a message first', deleteConfirm:'Delete this group and all its messages?',
+    helpLabel:'Help', helpTitle:'Help · How What works', helpClose:'Close', helpItems:[
+      ['What is What?','Ready-to-share messages for WhatsApp: a little affection, greetings and good moments.'],
+      ['How to use it','1) Choose a person or category. 2) Select a message group. 3) Tap a message to edit it, or press ➤ to open it directly in WhatsApp.'],
+      ['Sending messages','Enter a phone number with its country code (e.g. 447700900123) to open that chat directly. Each pill remembers its own number. Without a number, choose the contact in WhatsApp. “Open WhatsApp with this message” lets you review and edit the text before sending. You can also copy it to use anywhere.'],
+      ['People and categories','Parents: Mother, Father, Grandparents… You can rename them. Family and Partner: give each pill any name you like. Others: messages for anyone, singular or plural. Replies: quick responses. Press + to add people. Each person has their own messages, groups and phone number. You can rename a pill, switch between singular and plural, or delete it.'],
+      ['Customise and organise','Drag the pills to change their order. On a computer, use the mouse; on a phone, press and hold. You can also use Alt + ← / →. The order is saved automatically. “＋ Save as my message” saves the text in the message box. Press + beside the list title to add a message, or “＋ New” to create a group. Your creations appear first with a gold stripe. Press ✕ to delete them.'],
+      ['Language, sharing and installation','The flag switches between English and Spanish. The share icon lets you send What via WhatsApp. If “Install app” appears, you can install it on your device. On iPhone: Share → Add to Home Screen.'],
+      ['Your data','Everything is saved only on this device and browser: people, messages, numbers and order. Nothing is sent to a server or synced between your phone and computer.']
+    ],
     reorderTitle:'Press and hold, then drag to reorder', reorderHint:'You can reorder the pills at the top by dragging them (on a phone, press and hold one, then drag).', addPerson:'Add person', personNamePh:'Name (e.g. Laura, The neighbours…)', add:'Add', personAdded:'Person added ✅', personDeleted:'Person deleted', enterPerson:'Enter a name', personExists:'You already have someone with that name', deletePerson:'Delete person', deletePersonConfirm:'Delete “{n}” with all their messages and number?'
   }
 };
@@ -308,6 +345,7 @@ function updateLanguage(){
   $('saveCustom').textContent = tr('saveMine');
   $('copyBtn').textContent = tr('copy');
   $('cats').setAttribute('aria-label', tr('categories'));
+  renderHelp();
   $('groups').setAttribute('aria-label', tr('groups'));
 }
 
@@ -1501,6 +1539,32 @@ function enableReorder(cats){
   });
 }
 $('cats').addEventListener('click', e => { if(tabDragged){ e.stopPropagation(); e.preventDefault(); } }, true);
+
+/* ---------- AYUDA ---------- */
+function renderHelp(){
+  $('helpTop').setAttribute('aria-label', tr('helpLabel')); $('helpTop').title = tr('helpLabel');
+  $('helpTitle').textContent = tr('helpTitle');
+  $('helpClose').setAttribute('aria-label', tr('helpClose')); $('helpClose').title = tr('helpClose');
+  const body = $('helpBody'); body.innerHTML = '';
+  (tr('helpItems') || []).forEach(it => {
+    const h = document.createElement('h3'); h.textContent = it[0];
+    const p = document.createElement('p'); p.textContent = it[1];
+    body.append(h, p);
+  });
+}
+let helpFrom = null;
+function openHelp(){
+  helpFrom = document.activeElement;
+  $('helpOv').classList.add('show'); $('helpBody').scrollTop = 0; $('helpClose').focus();
+}
+function closeHelp(){
+  $('helpOv').classList.remove('show');
+  if(helpFrom && helpFrom.focus) helpFrom.focus();
+}
+$('helpTop').addEventListener('click', e => { e.stopPropagation(); openHelp(); });
+$('helpClose').addEventListener('click', closeHelp);
+$('helpOv').addEventListener('click', e => { if(e.target === $('helpOv')) closeHelp(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('helpOv').classList.contains('show')) closeHelp(); });
 
 /* ---------- EVENTOS ---------- */
 $('sendMain').onclick = ()=> sendWhatsApp($('composer').value);
