@@ -84,6 +84,9 @@
   .group-create input{width:180px;max-width:55vw;padding:8px 10px;border:1px solid var(--gold);border-radius:999px;font:inherit}
   .group-create button{border:1px solid var(--gold);border-radius:999px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer;background:var(--gold);color:var(--ink)}
   .group-create .cancel{background:transparent;color:var(--gold-light)}
+  .group-create select{padding:8px 10px;border:1px solid var(--gold);border-radius:999px;font:inherit;background:#fff;color:var(--ink)}
+  .person-form{flex-basis:100%;padding-left:0;padding-right:0}
+  .tab.add-person{border-style:dashed;color:var(--gold-light);font-weight:700;font-size:1.1rem;padding-left:16px;padding-right:16px}
 
   .panel{
     background:var(--card);border:2px solid var(--gold);border-radius:14px;
@@ -233,7 +236,8 @@ const I18N = {
     setName:'Poner nombre', changeName:'Cambiar nombre', clearName:'Volver al nombre original',
     personName:'Nombre de la persona', groupLabel:'Nombre del grupo',
     nameFor:'Nombre para', familyName:'Nombre de la familia', partnerName:'Nombre de tu pareja',
-    savePrompt:'Escribe un mensaje primero', deleteConfirm:'¿Borrar este grupo y todos sus mensajes?'
+    savePrompt:'Escribe un mensaje primero', deleteConfirm:'¿Borrar este grupo y todos sus mensajes?',
+    addPerson:'Añadir persona', personNamePh:'Nombre (ej. Laura, Los vecinos…)', add:'Añadir', personAdded:'Persona añadida ✅', personDeleted:'Persona borrada', enterPerson:'Escribe un nombre', personExists:'Ya tienes a alguien con ese nombre', deletePerson:'Borrar persona', deletePersonConfirm:'¿Borrar a «{n}» con todos sus mensajes y su número?'
   },
   en: {
     shareLabel:'Share on WhatsApp', shareText:'I recommend What! 💕 Ready-made messages to share love, greetings and good moments with one tap: https://easylandx.github.io/what/', install:'＋ Install app', iosHelp:'To install: tap Share ⎋ → “Add to Home Screen”.', composerTitle:'✍️ Your message',
@@ -264,7 +268,8 @@ const I18N = {
     setName:'Set name', changeName:'Change name', clearName:'Restore original name',
     personName:'Person’s name', groupLabel:'Group name',
     nameFor:'Name for', familyName:'Family name', partnerName:'Your partner’s name',
-    savePrompt:'Write a message first', deleteConfirm:'Delete this group and all its messages?'
+    savePrompt:'Write a message first', deleteConfirm:'Delete this group and all its messages?',
+    addPerson:'Add person', personNamePh:'Name (e.g. Laura, The neighbours…)', add:'Add', personAdded:'Person added ✅', personDeleted:'Person deleted', enterPerson:'Enter a name', personExists:'You already have someone with that name', deletePerson:'Delete person', deletePersonConfirm:'Delete “{n}” with all their messages and number?'
   }
 };
 let language = localStorage.getItem('whatpro_language') === 'en' ? 'en' : 'es';
@@ -751,6 +756,13 @@ function withFam(t){
   return ['mi ' + fam, 'querida ' + fam].map(put).find(x => !hasFour(x)) || out;
 }
 const NUMS = { sing:{ icon:'👤', label:'Singular' }, plur:{ icon:'👥', label:'Plural' } };
+/* personas adicionales (botón +): se guardan en el navegador */
+let people = store_get('whatpro_people', []);
+if(!Array.isArray(people)) people = [];
+people = people.filter(p => p && typeof p.id === 'string' && typeof p.name === 'string' && p.name.trim());
+const isPerson = id => typeof id === 'string' && id.indexOf('p_') === 0 && people.some(p => p.id === id);
+const personOf = id => people.find(p => p.id === id);
+const savePeople = () => store.set('whatpro_people', people);
 let num = store_get('whatpro_num','sing') === 'plur' ? 'plur' : 'sing';
 
 const $ = id => document.getElementById(id);
@@ -830,9 +842,9 @@ function toast(msg){
   clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 2600);
 }
 
-const catName = id => id === 'padres' ? displayWho(who) : id === 'familia' && fam ? fam : id === 'mujer' && love ? love : id === 'amigos' ? (otherNames[num] || (language === 'en' ? tr('others') + ' (' + tr(num === 'sing' ? 'singular' : 'plural') + ')' : DATA[id].name + ' (' + NUMS[num].label + ')')) : (language === 'en' ? tr(CATEGORY_KEYS[id]) : DATA[id].name);
+const catName = id => isPerson(id) ? personOf(id).name : id === 'padres' ? displayWho(who) : id === 'familia' && fam ? fam : id === 'mujer' && love ? love : id === 'amigos' ? (otherNames[num] || (language === 'en' ? tr('others') + ' (' + tr(num === 'sing' ? 'singular' : 'plural') + ')' : DATA[id].name + ' (' + NUMS[num].label + ')')) : (language === 'en' ? tr(CATEGORY_KEYS[id]) : DATA[id].name);
 const agree = (t, pl) => t.replace(/\[([^\]|]*)\|([^\]]*)\]/g, (m, x, y) => pl ? y : x);
-const catIcon = id => id === 'padres' ? WHO[who].icon : DATA[id].icon;
+const catIcon = id => isPerson(id) ? (personOf(id).pl ? '👥' : '🙂') : id === 'padres' ? WHO[who].icon : DATA[id].icon;
 
 
 /* Mensajes predefinidos en inglés. Se mantienen los mismos grupos y el mismo orden. */
@@ -984,11 +996,11 @@ function englishPresetGroups(c){
     amigos: otherNames[num] || (num === 'plur' ? 'everyone' : 'you'),
     responder: ''
   };
-  const target = namesByCategory[c] || '';
+  const target = isPerson(c) ? personOf(c).name : (namesByCategory[c] || '');
   const groups = {};
   const source = c === 'responder'
     ? ['Rápidas','Cariñosas','Ánimo']
-    : c === 'amigos'
+    : (c === 'amigos' || isPerson(c))
       ? ['Saludos','Quedar','Agradecer','Buenos días','Buenas noches','Día a día','Agradecimiento','Salud y cuidados','Apoyo','Humor']
       : Object.keys(EN_PRESETS).filter(g => !['Saludos','Quedar','Agradecer','Rápidas','Cariñosas','Ánimo'].includes(g));
   source.forEach(g => {
@@ -1000,6 +1012,11 @@ function englishPresetGroups(c){
 function presetGroups(c){
   if(language === 'en') return englishPresetGroups(c);
   const out = {};
+  if(isPerson(c)){
+    const p = personOf(c);
+    Object.keys(DATA.amigos.groups).forEach(g => { out[g] = DATA.amigos.groups[g].map(t => addName(agree(t, !!p.pl), p.name)); });
+    return out;
+  }
   if(c === 'amigos'){
     Object.keys(DATA.amigos.groups).forEach(g => { out[g] = DATA.amigos.groups[g].map(t => addName(agree(t, num === 'plur'), otherNames[num])); });
     return out;
@@ -1066,9 +1083,124 @@ function saveMsg(text){
   return true;
 }
 
+/* ---------- PERSONAS ADICIONALES (+) ---------- */
+function removePerson(id){
+  const p = personOf(id); if(!p) return;
+  if(!confirm(tr('deletePersonConfirm').replace('{n}', p.name))) return;
+  const prefixes = [groupsKey(id), phoneKey(id), 'whatpro_msgs_' + id + '::'];
+  const del = [];
+  for(let i = 0; i < localStorage.length; i++){
+    const k = localStorage.key(i);
+    if(k && prefixes.some(x => k === x || k.indexOf('whatpro_msgs_' + id + '::') === 0)) del.push(k);
+  }
+  del.forEach(k => store.del(k));
+  people = people.filter(x => x.id !== id); savePeople();
+  if(cat === id){ cat = 'amigos'; group = groupNames()[0]; loadPhone(); }
+  ddOpen = false; render(); toast(tr('personDeleted'));
+}
+
+function addPerson(name, pl){
+  name = String(name || '').trim().slice(0, 30);
+  if(!name){ toast(tr('enterPerson')); return false; }
+  if(people.some(p => p.name.toLowerCase() === name.toLowerCase())){ toast(tr('personExists')); return false; }
+  const id = 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  people.push({ id, name, pl: !!pl });
+  savePeople();
+  const saved = store.get('whatpro_people', []);
+  if(!Array.isArray(saved) || !saved.some(p => p.id === id)){ people.pop(); toast(tr('storageError')); return false; }
+  cat = id; ddOpen = false; group = groupNames()[0]; loadPhone(); render();
+  toast(tr('personAdded'));
+  return true;
+}
+
+function renderPeopleTabs(cats){
+  people.forEach(p => {
+    const id = p.id;
+    const wrap = document.createElement('div'); wrap.className = 'dd';
+    const b = document.createElement('button');
+    b.className = 'tab' + (id === cat ? ' active' : '');
+    b.textContent = catIcon(id) + ' ' + p.name + ' ▾';
+    b.setAttribute('aria-haspopup','listbox'); b.setAttribute('aria-expanded', ddOpen === id ? 'true' : 'false');
+    b.onclick = e => {
+      e.stopPropagation();
+      if(cat !== id){ cat = id; group = groupNames()[0]; loadPhone(); ddOpen = id; }
+      else ddOpen = ddOpen === id ? false : id;
+      render();
+    };
+    wrap.appendChild(b);
+    if(ddOpen === id){
+      const menu = document.createElement('div'); menu.className = 'dd-menu'; menu.setAttribute('role','listbox');
+      const options = [
+        { key:'sing', text:NUMS.sing.icon + ' ' + tr('singular'), sel:!p.pl },
+        { key:'plur', text:NUMS.plur.icon + ' ' + tr('plural'), sel:!!p.pl },
+        { key:'rename', text:'✏️ ' + tr('personName'), sel:false },
+        { key:'delete', text:'🗑 ' + tr('deletePerson'), sel:false }
+      ];
+      options.forEach(opt => {
+        const o = document.createElement('button');
+        o.className = 'dd-item' + (opt.sel ? ' sel' : '');
+        o.textContent = opt.text;
+        o.onclick = e => {
+          e.stopPropagation();
+          if(opt.key === 'delete'){ removePerson(id); return; }
+          if(opt.key === 'rename'){
+            const name = prompt(tr('personName') + ':', p.name);
+            if(name !== null){
+              const v = name.trim().slice(0, 30);
+              if(v && !people.some(x => x.id !== id && x.name.toLowerCase() === v.toLowerCase())) p.name = v;
+            }
+          } else { p.pl = opt.key === 'plur'; }
+          savePeople();
+          ddOpen = false;
+          if(groupNames().indexOf(group) === -1) group = groupNames()[0];
+          loadPhone(); render();
+        };
+        menu.appendChild(o);
+      });
+      wrap.appendChild(menu);
+    }
+    cats.appendChild(wrap);
+    const m = wrap.querySelector('.dd-menu');
+    if(m && m.getBoundingClientRect().right > document.documentElement.clientWidth - 8) m.classList.add('right');
+  });
+
+  const plus = document.createElement('button');
+  plus.type = 'button'; plus.className = 'tab add-person'; plus.textContent = '+';
+  plus.title = tr('addPerson'); plus.setAttribute('aria-label', tr('addPerson'));
+  plus.setAttribute('aria-expanded', 'false');
+  plus.onclick = e => {
+    e.stopPropagation();
+    const existing = cats.querySelector('.person-form');
+    if(existing){ existing.remove(); plus.setAttribute('aria-expanded','false'); return; }
+    const form = document.createElement('div'); form.className = 'group-create person-form';
+    const inp = document.createElement('input');
+    inp.type = 'text'; inp.maxLength = 30; inp.placeholder = tr('personNamePh'); inp.setAttribute('aria-label', tr('addPerson'));
+    const sel = document.createElement('select'); sel.setAttribute('aria-label', tr('singular') + ' / ' + tr('plural'));
+    [['sing', NUMS.sing.icon + ' ' + tr('singular')], ['plur', NUMS.plur.icon + ' ' + tr('plural')]].forEach(([v, t]) => {
+      const op = document.createElement('option'); op.value = v; op.textContent = t; sel.appendChild(op);
+    });
+    const ok = document.createElement('button'); ok.type = 'button'; ok.textContent = tr('add');
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'cancel'; cancel.textContent = tr('cancel');
+    const submit = () => { if(addPerson(inp.value, sel.value === 'plur')) return; inp.focus(); };
+    ok.onclick = submit;
+    inp.addEventListener('keydown', ev => {
+      if(ev.key === 'Enter'){ ev.preventDefault(); submit(); }
+      if(ev.key === 'Escape'){ form.remove(); plus.setAttribute('aria-expanded','false'); }
+    });
+    cancel.onclick = () => { form.remove(); plus.setAttribute('aria-expanded','false'); };
+    form.addEventListener('click', ev => ev.stopPropagation());
+    form.append(inp, sel, ok, cancel);
+    cats.appendChild(form);
+    plus.setAttribute('aria-expanded','true');
+    inp.focus();
+  };
+  cats.appendChild(plus);
+}
+
 function renderTabs(){
   const cats = $('cats'); cats.innerHTML = '';
   ORDER.forEach(id=>{
+    if(id === 'responder') renderPeopleTabs(cats);
     const b = document.createElement('button');
     b.className = 'tab' + (id===cat ? ' active':'');
     if(id === 'padres' || id === 'familia' || id === 'amigos' || id === 'mujer'){
