@@ -145,6 +145,10 @@
   .finder-fav{flex:0 0 auto;border:2px solid var(--gold);background:var(--bg-dark);color:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:.95rem;cursor:pointer}
   .finder-fav.active{background:var(--gold);color:var(--ink);font-weight:700}
   .finder-info{color:#DFF3F0;font-size:.82rem;padding-left:8px;padding-top:4px}
+  /* botones de acción: colores propios para distinguirlos de las pastillas */
+  #cats .tab.add-person{background:#fff;color:#0B6E6E;border-color:#fff;border-style:solid;font-weight:800}
+  .top-data-tools #importContacts{background:#CDE8FF;color:#10302F;border-color:#CDE8FF}
+  .top-data-tools #resetAll{background:#FFD9D6;color:#9B2222;border-color:#FFD9D6}
 
   .panel{
     background:var(--card);border:2px solid var(--gold);border-radius:14px;
@@ -1269,7 +1273,7 @@ function addPerson(name, pl){
   if(!name){ toast(tr('enterPerson')); return false; }
   if(people.some(p => p.name.toLowerCase() === name.toLowerCase())){ toast(tr('personExists')); return false; }
   const id = 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-  people.push({ id, name, pl: !!pl });
+  people.push({ id, name, pl: !!pl, man: true });
   savePeople();
   const saved = store.get('whatpro_people', []);
   if(!Array.isArray(saved) || !saved.some(p => p.id === id)){ people.pop(); toast(tr('storageError')); return false; }
@@ -1365,7 +1369,7 @@ function renderPlusButton(cats){
     cancel.onclick = () => { form.remove(); plus.setAttribute('aria-expanded','false'); };
     form.addEventListener('click', ev => ev.stopPropagation());
     form.append(inp, sel, ok, cancel);
-    cats.appendChild(form);
+    cats.insertBefore(form, tools.nextSibling);
     plus.setAttribute('aria-expanded','true');
     inp.focus();
   };
@@ -1379,7 +1383,11 @@ function renderPlusButton(cats){
 function renderTabs(){
   const cats = $('cats'); cats.innerHTML = '';
   const match = makeMatcher();
-  fullOrder().forEach(id=>{
+  const ord = fullOrder();
+  const nonP = ord.filter(id => !isPerson(id));
+  const manual = ord.filter(id => isPerson(id) && personOf(id).man);
+  const imported = ord.filter(id => isPerson(id) && !personOf(id).man);
+  const drawTab = id=>{
     const n0 = cats.children.length;
     if(isPerson(id)){
       const p = personOf(id);
@@ -1476,8 +1484,10 @@ function renderTabs(){
       cats.appendChild(b);
     }
     tagTab(cats, n0, id);
-  });
+  };
+  nonP.forEach(drawTab);
   renderPlusButton(cats);
+  manual.concat(imported).forEach(drawTab);
   /* con un filtro activo no se arrastra: así el orden guardado nunca se altera */
   if(!finderQuery.trim() && !favOnly) enableReorder(cats);
   const gr = $('groups'); gr.innerHTML = '';
