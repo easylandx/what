@@ -37,6 +37,11 @@
   header h1 span{color:var(--gold-light)}
   .install-app{margin-top:12px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:650;cursor:pointer}
   .install-app[hidden]{display:none}
+  .header-tools{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px;min-height:0}
+  .lang-toggle{position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 9px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;z-index:2}
+  .lang-toggle svg{width:22px;height:15px;display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  @media(max-width:420px){.brand{justify-content:flex-start;padding-right:96px}.brand h1{font-size:1.9rem}.lang-toggle{right:0}.brand-icon{width:48px;height:48px}}
+  .lang-toggle:focus-visible{outline:3px solid #fff;outline-offset:3px}
   header p{color:#DFF3F0;margin-top:4px}
   .gold-line{height:3px;background:var(--gold);border-radius:3px;margin:12px auto 0;width:90px}
 
@@ -127,8 +132,23 @@
     <div class="brand">
       <img src="./icon-192.webp" alt="" class="brand-icon">
       <h1>What</h1>
+      <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch to English" title="Switch to English">
+        <svg id="langFlag" viewBox="0 0 60 40" role="img" aria-label="United Kingdom">
+          <clipPath id="flagClip"><rect width="60" height="40" rx="3"/></clipPath>
+          <g clip-path="url(#flagClip)">
+            <path fill="#012169" d="M0 0h60v40H0z"/>
+            <path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/>
+            <path stroke="#C8102E" stroke-width="3.2" d="M0 0l60 40M60 0L0 40"/>
+            <path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/>
+            <path stroke="#C8102E" stroke-width="7" d="M30 0v40M0 20h60"/>
+          </g>
+        </svg>
+        <span id="langLabel">English</span>
+      </button>
     </div>
-    <button id="installApp" class="install-app" type="button" hidden>＋ Instalar app</button>
+    <div class="header-tools">
+      <button id="installApp" class="install-app" type="button" hidden>＋ Instalar app</button>
+    </div>
     <div class="gold-line"></div>
   </div>
 </header>
@@ -138,7 +158,7 @@
   <nav class="tabs subtabs" id="groups" aria-label="Grupos"></nav>
 
   <section class="panel">
-    <h2>✍️ Tu mensaje</h2>
+    <h2 id="composerTitle">✍️ Tu mensaje</h2>
     <textarea id="composer" placeholder="Toca un mensaje de la lista o escribe el tuyo…"></textarea>
     <div class="row">
       <input id="phone" type="tel" inputmode="numeric" placeholder="Número con código de país (opcional) · ej. 34600111222">
@@ -159,6 +179,103 @@
 <script>
 /* ---------- DATOS ---------- */
 const EMO = '🍀🌹🥰🌹🍀';
+
+const I18N = {
+  es: {
+    install:'＋ Instalar app', composerTitle:'✍️ Tu mensaje',
+    composerPlaceholder:'Toca un mensaje de la lista o escribe el tuyo…',
+    phonePlaceholder:'Número con código de país (opcional) · ej. 34600111222',
+    send:'Abrir WhatsApp con este mensaje ➤', saveMine:'＋ Guardar como mío', copy:'Copiar',
+    categories:'Categorías', groups:'Grupos', newGroup:'＋ Nuevo',
+    groupName:'Nombre del grupo', create:'Crear', cancel:'Cancelar',
+    addOwn:'Añadir mensaje propio', deleteGroup:'🗑 Borrar grupo',
+    addMessagePlaceholder:'Escribe tu mensaje (con emojis) y pulsa Guardar',
+    save:'Guardar', empty:'Este grupo está vacío. Pulsa + para añadir tu primer mensaje.',
+    tapEdit:'Toca para editar abajo', delete:'Borrar',
+    hintMobile:'En el móvil se abre directamente la app de WhatsApp. Sin número, eliges el contacto dentro de WhatsApp.',
+    hintDesktop:'En el ordenador se abre directamente WhatsApp Web. Sin número, eliges el contacto allí. WhatsApp siempre pide pulsar Enviar tú mismo.',
+    noMessage:'Escribe o elige un mensaje primero', opening:'Abriendo el chat… pulsa Enviar ➤',
+    chooseContact:'Elige el contacto en WhatsApp y pulsa Enviar ➤',
+    nothingCopy:'Nada que copiar', copied:'Mensaje copiado ✅', copyFailed:'No se pudo copiar',
+    saved:'Guardado arriba en', groupCreated:'Grupo creado ✅', groupDeleted:'Grupo borrado',
+    groupExists:'Ya existe un grupo con ese nombre', enterGroup:'Escribe un nombre para el grupo',
+    storageError:'No se pudo guardar. Comprueba el almacenamiento del navegador.',
+    confirmDelete:'¿Borrar el grupo', installed:'What ya está instalada ❤️',
+    parents:'Padres', family:'Familia', couple:'Pareja', others:'Otros', reply:'Responder',
+    mother:'Mamá', father:'Papá', motherFather:'Mamá y Papá', grandmother:'Abuelita', grandfather:'Abuelito', grandparents:'Abuelitos', rename:'Cambiar nombre',
+    morning:'Buenos días', night:'Buenas noches', daily:'Día a día', thanks:'Agradecimiento',
+    health:'Salud y cuidados', support:'Apoyo', humor:'Humor', greetings:'Saludos',
+    meet:'Quedar', thank:'Agradecer', quick:'Rápidas', affectionate:'Cariñosas', cheer:'Ánimo',
+    singular:'Singular', plural:'Plural', person:'una persona', group:'un grupo',
+    setName:'Poner nombre', changeName:'Cambiar nombre', clearName:'Volver al nombre original',
+    personName:'Nombre de la persona', groupLabel:'Nombre del grupo',
+    nameFor:'Nombre para', familyName:'Nombre de la familia', partnerName:'Nombre de tu pareja',
+    savePrompt:'Escribe un mensaje primero', deleteConfirm:'¿Borrar este grupo y todos sus mensajes?'
+  },
+  en: {
+    install:'＋ Install app', composerTitle:'✍️ Your message',
+    composerPlaceholder:'Choose a message from the list or write your own…',
+    phonePlaceholder:'Phone number with country code (optional) · e.g. 447700900123',
+    send:'Open WhatsApp with this message ➤', saveMine:'＋ Save as my message', copy:'Copy',
+    categories:'Categories', groups:'Groups', newGroup:'＋ New',
+    groupName:'Group name', create:'Create', cancel:'Cancel',
+    addOwn:'Add your own message', deleteGroup:'🗑 Delete group',
+    addMessagePlaceholder:'Write your message (with emojis) and press Save',
+    save:'Save', empty:'This group is empty. Press + to add your first message.',
+    tapEdit:'Tap to edit below', delete:'Delete',
+    hintMobile:'On your phone, the WhatsApp app opens directly. Without a number, choose the contact in WhatsApp.',
+    hintDesktop:'On your computer, WhatsApp Web opens directly. Without a number, choose the contact there. WhatsApp always asks you to press Send yourself.',
+    noMessage:'Write or choose a message first', opening:'Opening chat… press Send ➤',
+    chooseContact:'Choose the contact in WhatsApp and press Send ➤',
+    nothingCopy:'Nothing to copy', copied:'Message copied ✅', copyFailed:'Could not copy',
+    saved:'Saved at the top of', groupCreated:'Group created ✅', groupDeleted:'Group deleted',
+    groupExists:'A group with that name already exists', enterGroup:'Enter a name for the group',
+    storageError:'Could not save. Check your browser storage.',
+    confirmDelete:'Delete the group', installed:'What is now installed ❤️',
+    parents:'Parents', family:'Family', couple:'Partner', others:'Others', reply:'Replies',
+    mother:'Mother', father:'Father', motherFather:'Mother & Father', grandmother:'Grandma', grandfather:'Grandpa', grandparents:'Grandparents', rename:'Change name',
+    morning:'Good morning', night:'Good night', daily:'Everyday', thanks:'Thanks',
+    health:'Health & care', support:'Support', humor:'Humour', greetings:'Greetings',
+    meet:'Making plans', thank:'Thanking', quick:'Quick replies', affectionate:'Affectionate', cheer:'Encouragement',
+    singular:'Singular', plural:'Plural', person:'one person', group:'a group',
+    setName:'Set name', changeName:'Change name', clearName:'Restore original name',
+    personName:'Person’s name', groupLabel:'Group name',
+    nameFor:'Name for', familyName:'Family name', partnerName:'Your partner’s name',
+    savePrompt:'Write a message first', deleteConfirm:'Delete this group and all its messages?'
+  }
+};
+let language = localStorage.getItem('whatpro_language') === 'en' ? 'en' : 'es';
+const tr = key => (I18N[language] && I18N[language][key]) || I18N.es[key] || key;
+const GROUP_KEYS = {
+  'Buenos días':'morning','Buenas noches':'night','Día a día':'daily',
+  'Agradecimiento':'thanks','Salud y cuidados':'health','Apoyo':'support',
+  'Humor':'humor','Saludos':'greetings','Quedar':'meet','Agradecer':'thank',
+  'Rápidas':'quick','Cariñosas':'affectionate','Ánimo':'cheer'
+};
+const CATEGORY_KEYS = {padres:'parents',familia:'family',mujer:'couple',amigos:'others',responder:'reply'};
+const WHO_KEYS = {'Mamá':'mother','Papá':'father','Mamá y Papá':'motherFather','Abuelita':'grandmother','Abuelito':'grandfather','Abuelitos':'grandparents'};
+const displayWho = w => names[w] || (language === 'en' ? tr(WHO_KEYS[w]) : w);
+const displayGroup = g => language === 'en' ? (tr(GROUP_KEYS[g]) || g) : g;
+function updateLanguage(){
+  document.documentElement.lang = language;
+  const en = language === 'en';
+  $('langLabel').textContent = en ? 'Español' : 'English';
+  $('langToggle').setAttribute('aria-label', en ? 'Cambiar a español' : 'Switch to English');
+  $('langToggle').title = en ? 'Cambiar a español' : 'Switch to English';
+  $('langFlag').innerHTML = en
+    ? '<rect width="60" height="40" rx="3" fill="#AA151B"/><path fill="#F1BF00" d="M0 10h60v20H0z"/>'
+    : '<clipPath id="flagClip"><rect width="60" height="40" rx="3"/></clipPath><g clip-path="url(#flagClip)"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#C8102E" stroke-width="3.2" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#C8102E" stroke-width="7" d="M30 0v40M0 20h60"/></g>';
+  $('installApp').textContent = tr('install');
+  $('composerTitle').textContent = tr('composerTitle');
+  $('composer').placeholder = tr('composerPlaceholder');
+  $('phone').placeholder = tr('phonePlaceholder');
+  $('sendMain').textContent = tr('send');
+  $('saveCustom').textContent = tr('saveMine');
+  $('copyBtn').textContent = tr('copy');
+  $('cats').setAttribute('aria-label', tr('categories'));
+  $('groups').setAttribute('aria-label', tr('groups'));
+}
+
 
 const DATA = {
   padres:{ name:'Padres', icon:'👨‍👩‍👧', tpl:{
@@ -664,7 +781,7 @@ function digits(s){ return (s||'').replace(/\D/g,''); }
 
 function sendWhatsApp(text){
   text = (text||'').trim();
-  if(!text){ toast('Escribe o elige un mensaje primero'); return; }
+  if(!text){ toast(tr('noMessage')); return; }
   const phone = digits($('phone').value);
   const q = (phone ? 'phone=' + phone + '&' : '') + 'text=' + encodeURIComponent(text);
 
@@ -678,7 +795,7 @@ function sendWhatsApp(text){
   } else {
     window.open('https://web.whatsapp.com/send?' + q, 'zapmimo_whatsapp_web');
   }
-  toast(phone ? 'Abriendo el chat… pulsa Enviar ➤' : 'Elige el contacto en WhatsApp y pulsa Enviar ➤');
+  toast(phone ? tr('opening') : tr('chooseContact'));
 }
 
 /* ---------- INTERFAZ ---------- */
@@ -687,11 +804,153 @@ function toast(msg){
   clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 2600);
 }
 
-const catName = id => id === 'padres' ? disp(who) : id === 'familia' && fam ? fam : id === 'mujer' && love ? love : id === 'amigos' ? (otherNames[num] || DATA[id].name + ' (' + NUMS[num].label + ')') : DATA[id].name;
+const catName = id => id === 'padres' ? displayWho(who) : id === 'familia' && fam ? fam : id === 'mujer' && love ? love : id === 'amigos' ? (otherNames[num] || (language === 'en' ? tr('others') + ' (' + tr(num === 'sing' ? 'singular' : 'plural') + ')' : DATA[id].name + ' (' + NUMS[num].label + ')')) : (language === 'en' ? tr(CATEGORY_KEYS[id]) : DATA[id].name);
 const agree = (t, pl) => t.replace(/\[([^\]|]*)\|([^\]]*)\]/g, (m, x, y) => pl ? y : x);
 const catIcon = id => id === 'padres' ? WHO[who].icon : DATA[id].icon;
 
+
+/* Mensajes predefinidos en inglés. Se mantienen los mismos grupos y el mismo orden. */
+const EN_PRESETS = {
+  'Buenos días':[
+    'Good morning, {target}! ☀️ Wishing you a wonderful day 🥰💕',
+    'A big hug to start the day, {target}! 🤗❤️',
+    'Hope your morning is full of good things ☀️🌷',
+    'Sending you lots of love and positive energy today 💕✨',
+    'Rise and shine! Have a lovely day 🌞☕',
+    'Just stopping by to say hello and send you a big hug 😘'
+  ],
+  'Buenas noches':[
+    'Good night, {target}! 🌙 Sleep well and sweet dreams ❤️😴',
+    'Wishing you a peaceful and lovely night ✨🌙',
+    'Sending you a big goodnight hug 🤗💕',
+    'Rest well and wake up smiling tomorrow 🌟',
+    'Sweet dreams! Lots of love 😘💤',
+    'See you tomorrow. Have a beautiful night ❤️'
+  ],
+  'Día a día':[
+    'Hope you have a lovely day, {target}! 🥰',
+    'I’ll give you a call shortly 📞😘',
+    'Take good care and enjoy your day ❤️',
+    'If you need anything, just let me know. I’m here for you 🤗',
+    'I’ve arrived safely. All is well here 🏠😊',
+    'Sending you a big hug and lots of love 💕'
+  ],
+  'Agradecimiento':[
+    'Thank you for your kindness. You made my day! ☀️❤️',
+    'Thank you for always being there 🤗💕',
+    'What a lovely gesture. Thank you so much! 🥰',
+    'I really appreciate every little thing you do ❤️🙏',
+    'Thank you! That means a lot to me 😊',
+    'So grateful to have you in my life 🌟',
+    'It’s wonderful to have you close. A big hug 😘',
+    'Sending love and gratitude your way ❤️🌷'
+  ],
+  'Salud y cuidados':[
+    'Take good care of yourself ❤️ Your wellbeing matters most 🤗',
+    'Have you eaten? Hope you enjoy your meal! 😊🍎',
+    'Wishing you a day full of energy and wellbeing ☀️💚',
+    'Remember to take a little time for yourself 🌷',
+    'Keep hydrated and take it easy 💧🥰',
+    'Sending you a hug and my very best wishes ❤️',
+    'Hope you’re feeling great today! 🌞',
+    'Look after yourself. A big kiss 😘💚'
+  ],
+  'Apoyo':[
+    'I’m with you, sending positive energy and lots of love 💪❤️',
+    'You can always count on me 🤗',
+    'Sending you a huge hug and lots of affection 🥰',
+    'One step at a time. Every little step counts 🌱',
+    'Keep going! You’ve got this ☀️',
+    'I’m here whenever you need someone to talk to ❤️',
+    'I believe in you. Have a wonderful day! 🌟',
+    'Sending you strength, hope and a big hug 💚'
+  ],
+  'Humor':[
+    'Why did the scarecrow win an award? Because he was outstanding in his field! 🌾😂',
+    'I told my computer I needed a break. It said: “No problem, I’ll go to sleep.” 💻😄',
+    'What do you call a bear with no teeth? A gummy bear! 🐻😂',
+    'Why don’t eggs tell jokes? They might crack up! 🥚🤣',
+    'What do you call a fake noodle? An impasta! 🍝😄',
+    'Why was the maths book sad? It had too many problems! 📚😂'
+  ],
+  'Saludos':[
+    'Hello, {target}! Just stopping by to send you a smile 😊',
+    'A big hello and a warm hug! 🤗',
+    'Thinking of you and wishing you a lovely day 🌷',
+    'Sending good vibes your way ☀️💕',
+    'Hope everything is going wonderfully for you!',
+    'A little message to remind you that I’m thinking of you ❤️'
+  ],
+  'Quedar':[
+    'Shall we meet up soon? It would be lovely to see you 😊',
+    'Are you free one of these days? Let’s catch up ☕',
+    'Fancy doing something fun together? 🎉',
+    'Let me know when you’re available. Big hug!',
+    'It’s been too long! We should arrange a get-together 😘',
+    'Would you like to meet for a coffee sometime? ☕'
+  ],
+  'Agradecer':[
+    'Thanks so much! I really appreciate it ❤️',
+    'That was so thoughtful of you. Thank you! 🥰',
+    'I’m very grateful. Sending you a big hug 🤗',
+    'Thank you for thinking of me. It means a lot 💕',
+    'You made me smile. Thank you! 😊',
+    'Many thanks for everything! 🌷'
+  ],
+  'Rápidas':[
+    'Absolutely! 😊',
+    'Of course! ❤️',
+    'Sounds good to me! 👍',
+    'Thank you so much! 🙏',
+    'I’ll let you know shortly 📞',
+    'Perfect, speak soon! 😘',
+    'Sending you a big hug 🤗',
+    'Have a lovely day! ☀️'
+  ],
+  'Cariñosas':[
+    'Sending you a huge hug and lots of love ❤️🤗',
+    'You’re always in my thoughts 🥰',
+    'A big kiss and all my affection 😘💕',
+    'So lucky to have you in my life ❤️',
+    'Sending you warmth, love and a big smile 🌷',
+    'You mean a lot to me. Never forget that 💖',
+    'A little message full of love just for you 💌',
+    'Lots of hugs and kisses! 🤗😘'
+  ],
+  'Ánimo':[
+    'You’ve got this! I’m cheering you on 💪❤️',
+    'One step at a time. You’re doing great 🌱',
+    'Believe in yourself. I certainly do! 🌟',
+    'Sending you strength and positive thoughts 🤗',
+    'You are stronger than you think 💚',
+    'Keep your spirits up. Better days are ahead ☀️',
+    'I’m here for you, every step of the way ❤️',
+    'A big hug and lots of encouragement! 🙌'
+  ]
+};
+function englishPresetGroups(c){
+  const namesByCategory = {
+    padres: displayWho(who),
+    familia: fam || 'family',
+    mujer: love || 'love',
+    amigos: otherNames[num] || (num === 'plur' ? 'everyone' : 'you'),
+    responder: ''
+  };
+  const target = namesByCategory[c] || '';
+  const groups = {};
+  const source = c === 'responder'
+    ? ['Rápidas','Cariñosas','Ánimo']
+    : c === 'amigos'
+      ? ['Saludos','Quedar','Agradecer','Buenos días','Buenas noches','Día a día','Agradecimiento','Salud y cuidados','Apoyo','Humor']
+      : Object.keys(EN_PRESETS).filter(g => !['Saludos','Quedar','Agradecer','Rápidas','Cariñosas','Ánimo'].includes(g));
+  source.forEach(g => {
+    groups[g] = (EN_PRESETS[g] || []).map(m => m.replace(/\{target\}/g, target || 'there'));
+  });
+  return groups;
+}
+
 function presetGroups(c){
+  if(language === 'en') return englishPresetGroups(c);
   const out = {};
   if(c === 'amigos'){
     Object.keys(DATA.amigos.groups).forEach(g => { out[g] = DATA.amigos.groups[g].map(t => addName(agree(t, num === 'plur'), otherNames[num])); });
@@ -720,9 +979,9 @@ function loadPhone(){ $('phone').value = store.get(phoneKey(ck()), ''); }
 
 function addGroup(name){
   name = String(name || '').trim();
-  if(!name){ toast('Escribe un nombre para el grupo'); return false; }
+  if(!name){ toast(tr('enterGroup')); return false; }
   if(groupNames().some(g => g.toLowerCase() === name.toLowerCase())){
-    toast('Ya existe un grupo con ese nombre'); return false;
+    toast(tr('groupExists')); return false;
   }
   const key = groupsKey(ck());
   const list = customGroups().filter(g => typeof g === 'string');
@@ -732,30 +991,30 @@ function addGroup(name){
   // Comprueba que el navegador ha guardado realmente el grupo.
   const saved = store.get(key, []);
   if(!Array.isArray(saved) || !saved.includes(name)){
-    toast('No se pudo guardar. Comprueba el almacenamiento del navegador.');
+    toast(tr('storageError'));
     return false;
   }
   group = name;
   ddOpen = false;
   render();
-  toast('Grupo creado ✅');
+  toast(tr('groupCreated'));
   return true;
 }
 
 function deleteGroup(){
   if(!isCustomGroup(group)) return;
-  if(!confirm('¿Borrar el grupo "' + group + '" y todos sus mensajes?')) return;
+  if(!confirm(language === 'en' ? tr('deleteConfirm') : '¿Borrar el grupo "' + group + '" y todos sus mensajes?')) return;
   store.set(groupsKey(ck()), customGroups().filter(g => g !== group));
   store.del(msgsKey(ck(), group));
-  group = groupNames()[0]; render(); toast('Grupo borrado');
+  group = groupNames()[0]; render(); toast(tr('groupDeleted'));
 }
 
 function saveMsg(text){
   text = (text||'').trim();
-  if(!text){ toast('Escribe un mensaje primero'); return false; }
+  if(!text){ toast(tr('savePrompt')); return false; }
   const list = store.get(msgsKey(ck(), group), []);
   list.unshift(text); store.set(msgsKey(ck(), group), list);
-  toast('Guardado arriba en "' + group + '" ✅');
+  toast(language === 'en' ? tr('saved') + ' "' + displayGroup(group) + '" ✅' : 'Guardado arriba en "' + group + '" ✅');
   return true;
 }
 
@@ -778,21 +1037,21 @@ function renderTabs(){
       if(ddOpen === id){
         const menu = document.createElement('div'); menu.className = 'dd-menu'; menu.setAttribute('role','listbox');
         const options = id === 'padres'
-          ? WHO_LIST.map(w => ({ key:w, text:WHO[w].icon + ' ' + disp(w), sel:w === who }))
-              .concat([{ key:'rename', text:'✏️ Cambiar nombre de «' + disp(who) + '»', sel:false }])
-              .concat(names[who] ? [{ key:'rename-clear', text:'✖ Volver a «' + who + '»', sel:false }] : [])
+          ? WHO_LIST.map(w => ({ key:w, text:WHO[w].icon + ' ' + displayWho(w), sel:w === who }))
+              .concat([{ key:'rename', text:'✏️ ' + tr('rename') + ' ' + (language === 'en' ? displayWho(who) : 'de «' + disp(who) + '»'), sel:false }])
+              .concat(names[who] ? [{ key:'rename-clear', text:'✖ ' + (language === 'en' ? 'Restore ' : 'Volver a «') + who + (language === 'en' ? '' : '»'), sel:false }] : [])
           : id === 'familia'
-          ? [{ key:'set', text:'✏️ ' + (fam ? 'Cambiar nombre' : 'Poner nombre'), sel:false }]
-              .concat(fam ? [{ key:'clear', text:'✖ Volver a «familia»', sel:false }] : [])
+          ? [{ key:'set', text:'✏️ ' + (fam ? tr('changeName') : tr('setName')), sel:false }]
+              .concat(fam ? [{ key:'clear', text:'✖ ' + (language === 'en' ? 'Restore “Family”' : 'Volver a «familia»'), sel:false }] : [])
           : id === 'mujer'
-          ? [{ key:'set', text:'✏️ ' + (love ? 'Cambiar nombre' : 'Poner nombre'), sel:false }]
-              .concat(love ? [{ key:'clear', text:'✖ Volver a «amor»', sel:false }] : [])
-          : Object.keys(NUMS).map(n => ({ key:n, text:NUMS[n].icon + ' ' + NUMS[n].label + ' · ' + (otherNames[n] || (n === 'sing' ? 'una persona' : 'un grupo')), sel:n === num }))
+          ? [{ key:'set', text:'✏️ ' + (love ? tr('changeName') : tr('setName')), sel:false }]
+              .concat(love ? [{ key:'clear', text:'✖ ' + (language === 'en' ? 'Restore “Partner”' : 'Volver a «amor»'), sel:false }] : [])
+          : Object.keys(NUMS).map(n => ({ key:n, text:NUMS[n].icon + ' ' + tr(n === 'sing' ? 'singular' : 'plural') + ' · ' + (otherNames[n] || tr(n === 'sing' ? 'person' : 'group')), sel:n === num }))
               .concat([
-                { key:'name-sing', text:'✏️ Nombre de la persona', sel:false },
-                { key:'name-plur', text:'✏️ Nombre del grupo', sel:false }
+                { key:'name-sing', text:'✏️ ' + tr('personName'), sel:false },
+                { key:'name-plur', text:'✏️ ' + tr('groupLabel'), sel:false }
               ])
-              .concat(otherNames[num] ? [{ key:'name-clear', text:'✖ Quitar «' + otherNames[num] + '»', sel:false }] : []);
+              .concat(otherNames[num] ? [{ key:'name-clear', text:'✖ ' + (language === 'en' ? 'Remove “' + otherNames[num] + '”' : 'Quitar «' + otherNames[num] + '»'), sel:false }] : []);
         options.forEach(opt=>{
           const o = document.createElement('button');
           o.className = 'dd-item' + (opt.sel ? ' sel' : '');
@@ -802,7 +1061,7 @@ function renderTabs(){
             if(id === 'padres'){
               if(opt.key === 'rename-clear'){ delete names[who]; store.set('whatpro_names', names); }
               else if(opt.key === 'rename'){
-                const name = prompt('Nombre para «' + who + '» (ej. Mami, Yaya, Papá Juan):', disp(who));
+                const name = prompt((language === 'en' ? 'Name for ' : 'Nombre para «') + displayWho(who) + (language === 'en' ? ' (e.g. Mum, Grandma, Dad John):' : '» (ej. Mami, Yaya, Papá Juan):'), disp(who));
                 if(name !== null){
                   const v = name.trim().slice(0, 30);
                   if(v && v !== who) names[who] = v; else delete names[who];
@@ -814,7 +1073,7 @@ function renderTabs(){
             else if(id === 'familia'){
               if(opt.key === 'clear'){ fam = ''; store.del('whatpro_familia'); }
               else {
-                const name = prompt('Nombre de la familia (ej. Familia García, Los primos):', fam);
+                const name = prompt(tr('familyName') + ' (e.g. The García family):', fam);
                 if(name !== null){ fam = name.trim().slice(0, 30); store.set('whatpro_familia', fam); }
               }
             }
@@ -822,7 +1081,7 @@ function renderTabs(){
               if(opt.key === 'name-clear'){ otherNames[num] = ''; store.del('whatpro_other_' + num); }
               else if(opt.key.indexOf('name-') === 0){
                 const n = opt.key.slice(5);
-                const name = prompt(n === 'sing' ? 'Nombre de la persona:' : 'Nombre del grupo:', otherNames[n]);
+                const name = prompt(n === 'sing' ? tr('personName') + ':' : tr('groupLabel') + ':', otherNames[n]);
                 if(name !== null){
                   otherNames[n] = name.trim().slice(0, 30); store.set('whatpro_other_' + n, otherNames[n]);
                   num = n; store.set('whatpro_num', num);
@@ -832,7 +1091,7 @@ function renderTabs(){
             }
             else if(opt.key === 'clear'){ love = ''; store.del('whatpro_pareja'); }
             else {
-              const name = prompt('Nombre de tu pareja:', love);
+              const name = prompt(tr('partnerName') + ':', love);
               if(name !== null){ love = name.trim().slice(0, 30); store.set('whatpro_pareja', love); }
             }
             ddOpen = false;
@@ -856,12 +1115,12 @@ function renderTabs(){
   groupNames().forEach(g=>{
     const b = document.createElement('button');
     b.className = 'tab' + (g===group ? ' active':'');
-    b.textContent = g;
+    b.textContent = displayGroup(g);
     b.onclick = ()=>{ group = g; ddOpen = false; render(); };
     gr.appendChild(b);
   });
   const add = document.createElement('button');
-  add.className = 'tab add'; add.textContent = '＋ Nuevo'; add.title = 'Crear un grupo nuevo';
+  add.className = 'tab add'; add.textContent = tr('newGroup'); add.title = tr('newGroup');
   add.setAttribute('aria-expanded', 'false');
   add.onclick = ()=>{
     const existing = gr.querySelector('.group-create');
@@ -869,10 +1128,10 @@ function renderTabs(){
     const form = document.createElement('div');
     form.className = 'group-create';
     const inp = document.createElement('input');
-    inp.type = 'text'; inp.maxLength = 40; inp.placeholder = 'Nombre del grupo';
-    inp.setAttribute('aria-label','Nombre del nuevo grupo');
-    const create = document.createElement('button'); create.type = 'button'; create.textContent = 'Crear';
-    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = 'Cancelar'; cancel.className = 'cancel';
+    inp.type = 'text'; inp.maxLength = 40; inp.placeholder = tr('groupName');
+    inp.setAttribute('aria-label',tr('groupName'));
+    const create = document.createElement('button'); create.type = 'button'; create.textContent = tr('create');
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = tr('cancel'); cancel.className = 'cancel';
     const submit = ()=>{
       if(addGroup(inp.value)) return;
       inp.focus();
@@ -894,13 +1153,13 @@ function renderTabs(){
 function addMsg(container, text, mine, idx){
   const row = document.createElement('div'); row.className = 'msg' + (mine ? ' mine' : '');
   const t = document.createElement('div'); t.className = 'txt'; t.textContent = text;
-  t.title = 'Toca para editar abajo';
+  t.title = tr('tapEdit');
   t.onclick = ()=>{ $('composer').value = text; $('composer').focus(); window.scrollTo({top:0,behavior:'smooth'}); };
-  const go = document.createElement('button'); go.className = 'go'; go.textContent = 'Enviar ➤';
+  const go = document.createElement('button'); go.className = 'go'; go.textContent = language === 'en' ? 'Send ➤' : 'Enviar ➤';
   go.onclick = ()=> sendWhatsApp(text);
   row.appendChild(t);
   if(mine){
-    const d = document.createElement('button'); d.className='del'; d.textContent='✕'; d.title='Borrar';
+    const d = document.createElement('button'); d.className='del'; d.textContent='✕'; d.title=tr('delete');
     d.onclick = ()=>{
       const list = store.get(msgsKey(ck(), group), []); list.splice(idx,1); store.set(msgsKey(ck(), group), list); renderList();
     };
@@ -914,22 +1173,22 @@ function renderList(){
   const box = $('list'); box.innerHTML = '';
 
   const head = document.createElement('div'); head.className = 'list-head';
-  const h = document.createElement('h2'); h.textContent = catIcon(cat) + ' ' + catName(cat) + ' · ' + group;
+  const h = document.createElement('h2'); h.textContent = catIcon(cat) + ' ' + catName(cat) + ' · ' + displayGroup(group);
   head.appendChild(h);
   const btns = document.createElement('div'); btns.className = 'head-btns';
   if(isCustomGroup(group)){
-    const del = document.createElement('button'); del.className = 'small-del'; del.textContent = '🗑 Borrar grupo';
+    const del = document.createElement('button'); del.className = 'small-del'; del.textContent = tr('deleteGroup');
     del.onclick = deleteGroup; btns.appendChild(del);
   }
   const plus = document.createElement('button'); plus.className = 'plus'; plus.textContent = '+';
-  plus.title = 'Añadir mensaje propio'; plus.setAttribute('aria-label','Añadir mensaje propio');
+  plus.title = tr('addOwn'); plus.setAttribute('aria-label',tr('addOwn'));
   btns.appendChild(plus);
   head.appendChild(btns);
   box.appendChild(head);
 
   const addrow = document.createElement('div'); addrow.className = 'addrow';
-  const inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = 'Escribe tu mensaje (con emojis) y pulsa Guardar';
-  const ok = document.createElement('button'); ok.className = 'btn btn-gold'; ok.textContent = 'Guardar';
+  const inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = tr('addMessagePlaceholder');
+  const ok = document.createElement('button'); ok.className = 'btn btn-gold'; ok.textContent = tr('save');
   const doSave = ()=>{ if(saveMsg(inp.value)) renderList(); };
   ok.onclick = doSave;
   inp.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); doSave(); } });
@@ -945,15 +1204,13 @@ function renderList(){
 
   if(!mine.length && !preset.length){
     const e = document.createElement('p'); e.className = 'empty';
-    e.textContent = 'Este grupo está vacío. Pulsa + para añadir tu primer mensaje.';
+    e.textContent = tr('empty');
     box.appendChild(e);
   }
 }
 
 function renderHint(){
-  $('hint').textContent = isMobile
-    ? 'En el móvil se abre directamente la app de WhatsApp. Sin número, eliges el contacto dentro de WhatsApp.'
-    : 'En el ordenador se abre directamente WhatsApp Web. Sin número, eliges el contacto allí. WhatsApp siempre pide pulsar Enviar tú mismo.';
+  $('hint').textContent = isMobile ? tr('hintMobile') : tr('hintDesktop');
 }
 
 function render(){ renderTabs(); renderList(); renderHint(); }
@@ -961,8 +1218,8 @@ function render(){ renderTabs(); renderList(); renderHint(); }
 /* ---------- EVENTOS ---------- */
 $('sendMain').onclick = ()=> sendWhatsApp($('composer').value);
 $('copyBtn').onclick = async ()=>{
-  const v = $('composer').value; if(!v){ toast('Nada que copiar'); return; }
-  try{ await navigator.clipboard.writeText(v); toast('Mensaje copiado ✅'); }catch(e){ toast('No se pudo copiar'); }
+  const v = $('composer').value; if(!v){ toast(tr('nothingCopy')); return; }
+  try{ await navigator.clipboard.writeText(v); toast(tr('copied')); }catch(e){ toast(tr('copyFailed')); }
 };
 $('saveCustom').onclick = ()=>{ if(saveMsg($('composer').value)) renderList(); };
 $('phone').addEventListener('input', ()=> store.set(phoneKey(ck()), $('phone').value));
@@ -970,7 +1227,16 @@ $('phone').addEventListener('input', ()=> store.set(phoneKey(ck()), $('phone').v
 document.addEventListener('click', ()=>{ if(ddOpen){ ddOpen = false; render(); } });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && ddOpen){ ddOpen = false; render(); } });
 
+$('langToggle').addEventListener('click', (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+  language = language === 'es' ? 'en' : 'es';
+  try { localStorage.setItem('whatpro_language', language); } catch (e) {}
+  updateLanguage();
+  render();
+});
 loadPhone();
+updateLanguage();
 render();
 
 /* ---------- PWA: instalación y uso sin conexión ---------- */
@@ -991,7 +1257,7 @@ installButton.addEventListener('click', async () => {
 });
 window.addEventListener('appinstalled', () => {
   installButton.hidden = true;
-  toast('What ya está instalada ❤️');
+  toast(tr('installed'));
 });
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
   window.addEventListener('load', () => {
