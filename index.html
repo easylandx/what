@@ -274,6 +274,7 @@
     <div class="row">
       <button class="btn btn-wa" id="sendMain">Abrir WhatsApp con este mensaje ➤</button>
       <button class="btn btn-gold" id="saveCustom">＋ Guardar como mío</button>
+      <button class="btn btn-line" id="diceBtn" type="button" title="Elegir un mensaje al azar" aria-label="Elegir un mensaje al azar">🎲</button>
       <button class="btn btn-line" id="copyBtn">Copiar</button>
     </div>
     <p class="hint" id="hint"></p>
@@ -344,7 +345,7 @@ const I18N = {
     hintDesktop:'En el ordenador se abre directamente WhatsApp Web. Sin número, eliges el contacto allí. WhatsApp siempre pide pulsar Enviar tú mismo.',
     noMessage:'Escribe o elige un mensaje primero', opening:'Abriendo el chat… pulsa Enviar ➤',
     chooseContact:'Elige el contacto en WhatsApp y pulsa Enviar ➤',
-    nothingCopy:'Nada que copiar', copied:'Mensaje copiado ✅', copyFailed:'No se pudo copiar',
+    nothingCopy:'Nada que copiar', diceTitle:'Elegir un mensaje al azar', diceEmpty:'Este grupo no tiene mensajes', copied:'Mensaje copiado ✅', copyFailed:'No se pudo copiar',
     saved:'Guardado arriba en', groupCreated:'Grupo creado ✅', groupDeleted:'Grupo borrado',
     groupExists:'Ya existe un grupo con ese nombre', enterGroup:'Escribe un nombre para el grupo',
     storageError:'No se pudo guardar. Comprueba el almacenamiento del navegador.',
@@ -391,7 +392,7 @@ const I18N = {
     hintDesktop:'On your computer, WhatsApp Web opens directly. Without a number, choose the contact there. WhatsApp always asks you to press Send yourself.',
     noMessage:'Write or choose a message first', opening:'Opening chat… press Send ➤',
     chooseContact:'Choose the contact in WhatsApp and press Send ➤',
-    nothingCopy:'Nothing to copy', copied:'Message copied ✅', copyFailed:'Could not copy',
+    nothingCopy:'Nothing to copy', diceTitle:'Pick a random message', diceEmpty:'This group has no messages', copied:'Message copied ✅', copyFailed:'Could not copy',
     saved:'Saved at the top of', groupCreated:'Group created ✅', groupDeleted:'Group deleted',
     groupExists:'A group with that name already exists', enterGroup:'Enter a name for the group',
     storageError:'Could not save. Check your browser storage.',
@@ -455,6 +456,7 @@ function updateLanguage(){
   $('sendMain').textContent = tr('send');
   $('saveCustom').textContent = tr('saveMine');
   $('copyBtn').textContent = tr('copy');
+  $('diceBtn').title = tr('diceTitle'); $('diceBtn').setAttribute('aria-label', tr('diceTitle'));
   $('importContacts').textContent = tr('importButton'); $('exportContacts').textContent = tr('exportButton');
   $('exportTitle').textContent = tr('exportTitle'); $('exportClose').setAttribute('aria-label', tr('helpClose'));
   $('exportVcfT').textContent = tr('exportVcfT'); $('exportVcfD').textContent = tr('exportVcfD');
@@ -2027,6 +2029,15 @@ $('copyBtn').onclick = async ()=>{
   try{ await navigator.clipboard.writeText(v); toast(tr('copied')); }catch(e){ toast(tr('copyFailed')); }
 };
 $('saveCustom').onclick = ()=>{ if(saveMsg($('composer').value)) renderList(); };
+$('diceBtn').onclick = ()=>{
+  const pool = store.get(msgsKey(ck(), group), []).concat(presetGroups(cat)[group] || []);
+  if(!pool.length){ toast(tr('diceEmpty')); return; }
+  const cur = $('composer').value;
+  const options = pool.length > 1 ? pool.filter(m => m !== cur) : pool;
+  $('composer').value = options[Math.floor(Math.random() * options.length)];
+  $('composer').focus();
+  window.scrollTo({top:0,behavior:'smooth'});
+};
 $('phone').addEventListener('input', ()=> store.set(phoneKey(ck()), $('phone').value));
 
 document.addEventListener('click', ()=>{ if(ddOpen){ ddOpen = false; render(); } });
