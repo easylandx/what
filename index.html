@@ -148,6 +148,12 @@
   /* botones de acción: colores propios para distinguirlos de las pastillas */
   #cats .tab.add-person{background:#fff;color:#0B6E6E;border-color:#fff;border-style:solid;font-weight:800}
   .top-data-tools #importContacts{background:#CDE8FF;color:#10302F;border-color:#CDE8FF}
+  .export-opt{display:block;width:100%;text-align:left;margin-top:10px;padding:12px 14px;border:1.5px solid var(--gold);border-radius:12px;background:#FFFCF1;color:var(--ink);font:inherit;cursor:pointer}
+  .export-opt:first-child{margin-top:0}
+  .export-opt:hover,.export-opt:focus-visible{background:#FFF1C2}
+  .export-opt strong{display:block}
+  .export-opt span{display:block;font-size:.85rem;color:var(--muted);margin-top:2px}
+  .top-data-tools #exportContacts{background:#CDEFD8;color:#10302F;border-color:#CDEFD8}
   .top-data-tools #resetAll{background:#FFD9D6;color:#9B2222;border-color:#FFD9D6}
 
   .panel{
@@ -272,6 +278,7 @@
 </main>
 <div hidden aria-hidden="true">
   <button class="btn btn-line" id="importContacts" type="button">＋ Importar</button>
+  <button class="btn btn-line" id="exportContacts" type="button">⇩ Exportar</button>
   <button class="btn danger-btn" id="resetAll" type="button">Borrar todo</button>
 </div>
 
@@ -289,6 +296,16 @@
         <button class="btn btn-line" id="importCancel" type="button">Cancelar</button>
         <button class="btn btn-gold" id="importDo" type="button" disabled>Importar seleccionados</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<div class="import-ov" id="exportOv" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+  <div class="import-box">
+    <div class="help-head"><h2 id="exportTitle">Exportar</h2><button class="help-x" id="exportClose" type="button" aria-label="Cerrar">✕</button></div>
+    <div class="import-body">
+      <button class="export-opt" id="exportVcf" type="button"><strong id="exportVcfT">Contactos (VCF)</strong><span id="exportVcfD">Nombres y teléfonos, para abrirlos en la agenda del móvil.</span></button>
+      <button class="export-opt" id="exportJson" type="button"><strong id="exportJsonT">Copia completa (JSON)</strong><span id="exportJsonD">Todo What: contactos, mensajes propios, grupos, favoritos y orden. Se restaura desde «Importar».</span></button>
     </div>
   </div>
 </div>
@@ -345,11 +362,13 @@ const I18N = {
       ['Personas y categorías','Padres: Mamá, Papá, Abuelitos… Puedes cambiar los nombres. Familia y Pareja: personaliza cada pastilla con el nombre que quieras. Otros: mensajes para cualquier persona, en singular o plural. Responder: respuestas rápidas. Pulsa + para añadir personas. Cada una tendrá sus propios mensajes, grupos y número. Puedes cambiar el nombre, alternar entre singular y plural o borrar la pastilla.'],
       ['Personalizar y ordenar','Arrastra las pastillas para cambiar su orden. En ordenador, usa el ratón; en móvil, mantenlas pulsadas. También puedes usar Alt + ← / →. El orden se guarda automáticamente. «＋ Guardar como mío» guarda el texto del cuadro. Pulsa + junto al título para añadir un mensaje o «＋ Nuevo» para crear un grupo. Tus creaciones aparecen primero con una franja dorada. Pulsa ✕ para borrarlas.'],
       ['Idioma, compartir e instalar','La bandera cambia entre español e inglés. El icono de compartir permite enviar What por WhatsApp. Si aparece «Instalar app», puedes instalarla en tu dispositivo. En iPhone: Compartir → Añadir a pantalla de inicio.'],
-      ['Importar y resetear','Puedes importar contactos desde archivos VCF, CSV o JSON. Revisa la lista antes de añadirlos. El botón «Borrar y resetear todo» elimina los datos de What guardados en este navegador.'] ,
+      ['Importar y resetear','Puedes importar contactos desde archivos VCF, CSV o JSON. Revisa la lista antes de añadirlos. Con «⇩ Exportar» descargas tus contactos con teléfono en un archivo VCF, que puedes abrir en tu agenda o volver a importar en What; la copia completa (JSON) incluye también mensajes, grupos, favoritos y orden, y se restaura desde «＋ Importar». El botón «Borrar y resetear todo» elimina los datos de What guardados en este navegador.'] ,
       ['Buscar y favoritos','Cuando importas muchos contactos aparece un buscador sobre las pastillas: escribe parte del nombre o del número y se filtran al instante. Para marcar un favorito, abre el menú ▾ de su pastilla y elige «Marcar como favorito»; el botón ⭐ junto al buscador muestra solo tus favoritos. Los filtros solo cambian lo que ves: tus datos y el orden se mantienen.'],
       ['Tus datos','Todo se guarda únicamente en este dispositivo y navegador: personas, mensajes, números y orden. No se envía a ningún servidor ni se sincroniza entre móvil y ordenador.']
     ],
     reorderTitle:'Mantén pulsado y arrastra para cambiar el orden', reorderHint:'Puedes cambiar el orden de las pastillas de arriba arrastrándolas (en el móvil, mantén pulsada una y arrástrala).', addPerson:'Añadir persona', personNamePh:'Nombre (ej. Laura, Los vecinos…)', add:'Añadir', personAdded:'Persona añadida ✅', personDeleted:'Persona borrada', enterPerson:'Escribe un nombre', personExists:'Ya tienes a alguien con ese nombre', deletePerson:'Borrar persona', deletePersonConfirm:'¿Borrar a «{n}» con todos sus mensajes y su número?',
+    exportTitle:'Exportar', exportVcfT:'Contactos (VCF)', exportVcfD:'Nombres y teléfonos, para abrirlos en la agenda del móvil.', exportJsonT:'Copia completa (JSON)', exportJsonD:'Todo What: contactos, mensajes propios, grupos, favoritos y orden. Se restaura desde «Importar».', exportBackupDone:'Copia completa guardada ✅', exportBackupNone:'Todavía no hay datos que guardar', restoreFound:'Copia completa de What detectada ({d}, {n} datos). Al restaurarla se sustituirán los datos actuales.', restoreButton:'Restaurar copia', restoreConfirm:'¿Restaurar esta copia? Se sustituirán todos los datos actuales de What en este navegador.', restoreDone:'Copia restaurada. Recargando…', restoreBad:'Este archivo no es una copia válida de What.',
+    exportButton:'⇩ Exportar', exportDone:'Contactos exportados: {n}', exportNone:'No hay contactos con teléfono para exportar',
     searchPh:'Buscar contacto o teléfono…', searchLabel:'Buscar contactos', searchClear:'Borrar búsqueda', favFilter:'Mostrar solo favoritos', favAdd:'Marcar como favorito', favRemove:'Quitar de favoritos', finderCount:'{n} de {t} contactos', finderNone:'Ningún contacto coincide'
   },
   en: {
@@ -390,11 +409,13 @@ const I18N = {
       ['People and categories','Parents: Mother, Father, Grandparents… You can rename them. Family and Partner: give each pill any name you like. Others: messages for anyone, singular or plural. Replies: quick responses. Press + to add people. Each person has their own messages, groups and phone number. You can rename a pill, switch between singular and plural, or delete it.'],
       ['Customise and organise','Drag the pills to change their order. On a computer, use the mouse; on a phone, press and hold. You can also use Alt + ← / →. The order is saved automatically. “＋ Save as my message” saves the text in the message box. Press + beside the list title to add a message, or “＋ New” to create a group. Your creations appear first with a gold stripe. Press ✕ to delete them.'],
       ['Language, sharing and installation','The flag switches between English and Spanish. The share icon lets you send What via WhatsApp. If “Install app” appears, you can install it on your device. On iPhone: Share → Add to Home Screen.'],
-      ['Import and reset','Import contacts from VCF, CSV or JSON files and review the list before adding them. The “Delete and reset everything” button erases What data saved in this browser.'],
+      ['Import and reset','Import contacts from VCF, CSV or JSON files and review the list before adding them. “⇩ Export” downloads your contacts with a phone number as a VCF file you can open in your address book or import back into What; the full backup (JSON) also includes messages, groups, favourites and order, and is restored from “＋ Import”. The “Delete and reset everything” button erases What data saved in this browser.'],
       ['Search and favourites','When you import lots of contacts, a search box appears above the pills: type part of a name or number and they filter instantly. To mark a favourite, open the pill’s ▾ menu and choose “Mark as favourite”; the ⭐ button beside the search shows only your favourites. Filters only change what you see: your data and order stay as they are.'],
       ['Your data','Everything is saved only on this device and browser: people, messages, numbers and order. Nothing is sent to a server or synced between your phone and computer.']
     ],
     reorderTitle:'Press and hold, then drag to reorder', reorderHint:'You can reorder the pills at the top by dragging them (on a phone, press and hold one, then drag).', addPerson:'Add person', personNamePh:'Name (e.g. Laura, The neighbours…)', add:'Add', personAdded:'Person added ✅', personDeleted:'Person deleted', enterPerson:'Enter a name', personExists:'You already have someone with that name', deletePerson:'Delete person', deletePersonConfirm:'Delete “{n}” with all their messages and number?',
+    exportTitle:'Export', exportVcfT:'Contacts (VCF)', exportVcfD:'Names and phone numbers, to open in your phone’s address book.', exportJsonT:'Full backup (JSON)', exportJsonD:'All of What: contacts, your own messages, groups, favourites and order. Restore it from “Import”.', exportBackupDone:'Full backup saved ✅', exportBackupNone:'There is no data to save yet', restoreFound:'Full What backup detected ({d}, {n} items). Restoring it replaces the current data.', restoreButton:'Restore backup', restoreConfirm:'Restore this backup? All current What data in this browser will be replaced.', restoreDone:'Backup restored. Reloading…', restoreBad:'This file is not a valid What backup.',
+    exportButton:'⇩ Export', exportDone:'Contacts exported: {n}', exportNone:'There are no contacts with a phone number to export',
     searchPh:'Search contact or phone…', searchLabel:'Search contacts', searchClear:'Clear search', favFilter:'Show favourites only', favAdd:'Mark as favourite', favRemove:'Remove from favourites', finderCount:'{n} of {t} contacts', finderNone:'No contacts match'
   }
 };
@@ -429,7 +450,10 @@ function updateLanguage(){
   $('sendMain').textContent = tr('send');
   $('saveCustom').textContent = tr('saveMine');
   $('copyBtn').textContent = tr('copy');
-  $('importContacts').textContent = tr('importButton'); $('resetAll').textContent = tr('resetButton');
+  $('importContacts').textContent = tr('importButton'); $('exportContacts').textContent = tr('exportButton');
+  $('exportTitle').textContent = tr('exportTitle'); $('exportClose').setAttribute('aria-label', tr('helpClose'));
+  $('exportVcfT').textContent = tr('exportVcfT'); $('exportVcfD').textContent = tr('exportVcfD');
+  $('exportJsonT').textContent = tr('exportJsonT'); $('exportJsonD').textContent = tr('exportJsonD'); $('resetAll').textContent = tr('resetButton');
   $('importDropText').textContent = tr('dropFile'); $('selectAllText').textContent = tr('selectAll');
   $('importTitle').textContent = tr('importTitle'); $('importIntro').textContent = tr('importIntro'); $('prefixLabel').textContent = tr('prefixLabel');
   $('importCancel').textContent = tr('importCancel'); $('importDo').textContent = tr('importDo'); $('importClose').setAttribute('aria-label', tr('importCancel'));
@@ -933,6 +957,7 @@ let num = store_get('whatpro_num','sing') === 'plur' ? 'plur' : 'sing';
 const $ = id => document.getElementById(id);
 // Conserva las referencias aunque renderTabs vacíe el contenedor #cats.
 const IMPORT_CONTACTS_BUTTON = $('importContacts');
+const EXPORT_CONTACTS_BUTTON = $('exportContacts');
 const RESET_ALL_BUTTON = $('resetAll');
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v===null? d : JSON.parse(v);}catch(e){return d;} },
@@ -1377,7 +1402,7 @@ function renderPlusButton(cats){
   const tools = document.createElement('span'); tools.className = 'top-data-tools';
   // Los botones se guardan en referencias estables: tras cats.innerHTML='' ya no
   // están en el DOM y getElementById devolvería null.
-  tools.append(IMPORT_CONTACTS_BUTTON, RESET_ALL_BUTTON); cats.appendChild(tools);
+  tools.append(IMPORT_CONTACTS_BUTTON, EXPORT_CONTACTS_BUTTON, RESET_ALL_BUTTON); cats.appendChild(tools);
 }
 
 function renderTabs(){
@@ -1730,6 +1755,7 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('helpOv')
 
 /* ---------- IMPORTAR CONTACTOS Y RESETEAR ---------- */
 let importRows = [];
+let pendingBackup = null; /* copia completa detectada en el archivo elegido */
 function normalizePhone(raw, prefix){
   let value = String(raw || '').trim();
   if(!value) return '';
@@ -1804,6 +1830,7 @@ function parseJsonContacts(text){
   return out;
 }
 function openImport(){
+  pendingBackup=null; $('importDo').textContent=tr('importDo');
   importRows=[]; $('contactFile').value=''; $('importPreview').innerHTML=''; $('importPreview').hidden=true;
   $('selectAllWrap').hidden=true; $('selectAllContacts').checked=false; $('selectAllContacts').indeterminate=false;
   $('importStatus').textContent=tr('chooseFile'); $('importDo').disabled=true;
@@ -1835,6 +1862,19 @@ async function processContactFile(file){
   if(!file) return;
   try{
     const text=await file.text(); const ext=(file.name.split('.').pop()||'').toLowerCase();
+    pendingBackup=null; $('importDo').textContent=tr('importDo');
+    if(ext==='json'){
+      let j=null; try{ j=JSON.parse(text); }catch(e){}
+      if(j && j.app==='What' && j.type==='backup' && j.items && typeof j.items==='object'){
+        const keys=Object.keys(j.items).filter(k=>/^(whatpro_|zapmimo_)/.test(k) && typeof j.items[k]==='string');
+        importRows=[]; $('importPreview').innerHTML=''; $('importPreview').hidden=true; $('selectAllWrap').hidden=true;
+        if(!keys.length){ $('importStatus').textContent=tr('restoreBad'); $('importDo').disabled=true; return; }
+        pendingBackup={items:j.items,keys};
+        $('importStatus').textContent=tr('restoreFound').replace('{d}',String(j.date||'').slice(0,10)||'—').replace('{n}',String(keys.length));
+        $('importDo').textContent=tr('restoreButton'); $('importDo').disabled=false;
+        return;
+      }
+    }
     let raw=ext==='vcf'||ext==='vcard'?parseVcf(text):ext==='csv'?parseCsv(text):ext==='json'?parseJsonContacts(text):[];
     const prefix=$('countryPrefix').value.replace(/\D/g,'');
     const seen=new Set(); importRows=[];
@@ -1867,7 +1907,25 @@ dropZone.addEventListener('drop',e=>{
   const file=e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
   if(file){ $('contactFile').value=''; processContactFile(file); }
 });
+function restoreBackup(){
+  if(!pendingBackup || !confirm(tr('restoreConfirm'))) return;
+  const old=[];
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);
+    if(k && (k.startsWith('whatpro_') || k.startsWith('zapmimo_'))) old.push([k,localStorage.getItem(k)]);
+  }
+  try{
+    old.forEach(([k])=>localStorage.removeItem(k));
+    pendingBackup.keys.forEach(k=>localStorage.setItem(k,pendingBackup.items[k]));
+  }catch(err){
+    /* si algo falla, se devuelven los datos que había */
+    try{ pendingBackup.keys.forEach(k=>localStorage.removeItem(k)); old.forEach(([k,v])=>localStorage.setItem(k,v)); }catch(e2){}
+    toast(tr('storageError')); return;
+  }
+  pendingBackup=null; closeImport(); toast(tr('restoreDone')); setTimeout(()=>location.reload(),650);
+}
 $('importDo').addEventListener('click',()=>{
+  if(pendingBackup){ restoreBackup(); return; }
   let added=0, skipped=0, firstAddedId=null, firstAddedPhone='';
   importRows.filter(x=>x.checked).forEach(c=>{
     const duplicate=people.some(p=>p.name.toLowerCase()===c.name.toLowerCase() || digits(store.get(phoneKey(p.id),''))===c.phone);
@@ -1904,6 +1962,57 @@ $('resetAll').addEventListener('click',()=>{
   remove.forEach(k=>localStorage.removeItem(k));
   toast(tr('resetDone')); setTimeout(()=>location.reload(),650);
 });
+
+/* ---------- EXPORTAR CONTACTOS (VCF) ---------- */
+function exportContacts(){
+  const rows = [], seen = new Set();
+  const add = (name, ph) => {
+    const d = digits(String(ph || '')), n = String(name || '').trim();
+    if(!n || d.length < 7 || d.length > 15) return;
+    const k = n.toLowerCase() + '|' + d;
+    if(seen.has(k)) return;
+    seen.add(k); rows.push({ name:n, phone:d });
+  };
+  WHO_LIST.forEach(w => add(displayWho(w), store.get(phoneKey('padres.' + w), '')));
+  add(catName('familia'), store.get(phoneKey('familia'), ''));
+  add(catName('mujer'), store.get(phoneKey('mujer'), ''));
+  add(otherNames.sing || otherNames.plur || (language === 'en' ? tr('others') : DATA.amigos.name), store.get(phoneKey('amigos'), ''));
+  const ord = fullOrder().filter(isPerson);
+  ord.filter(id => personOf(id).man).concat(ord.filter(id => !personOf(id).man))
+     .forEach(id => add(personOf(id).name, store.get(phoneKey(id), '')));
+  if(!rows.length){ toast(tr('exportNone')); return; }
+  const esc = v => String(v).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+  const text = rows.map(r => ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + esc(r.name), 'N:;' + esc(r.name) + ';;;', 'TEL;TYPE=CELL:+' + r.phone, 'END:VCARD'].join('\r\n')).join('\r\n') + '\r\n';
+  const url = URL.createObjectURL(new Blob([text], { type:'text/vcard;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = 'what-contactos-' + new Date().toISOString().slice(0, 10) + '.vcf';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast(tr('exportDone').replace('{n}', String(rows.length)));
+}
+function exportBackup(){
+  const items = {};
+  for(let i = 0; i < localStorage.length; i++){
+    const k = localStorage.key(i);
+    if(k && (k.startsWith('whatpro_') || k.startsWith('zapmimo_'))) items[k] = localStorage.getItem(k);
+  }
+  if(!Object.keys(items).length){ toast(tr('exportBackupNone')); return; }
+  const text = JSON.stringify({ app:'What', type:'backup', version:1, date:new Date().toISOString(), items }, null, 1);
+  const url = URL.createObjectURL(new Blob([text], { type:'application/json;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = 'what-copia-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast(tr('exportBackupDone'));
+}
+function openExport(){ $('exportOv').classList.add('show'); $('exportVcf').focus(); }
+function closeExport(){ $('exportOv').classList.remove('show'); }
+$('exportContacts').addEventListener('click', openExport);
+$('exportClose').addEventListener('click', closeExport);
+$('exportOv').addEventListener('click', e => { if(e.target === $('exportOv')) closeExport(); });
+$('exportVcf').addEventListener('click', () => { closeExport(); exportContacts(); });
+$('exportJson').addEventListener('click', () => { closeExport(); exportBackup(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('exportOv').classList.contains('show')) closeExport(); });
 
 /* ---------- EVENTOS ---------- */
 $('sendMain').onclick = ()=> sendWhatsApp($('composer').value);
