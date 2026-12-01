@@ -31,16 +31,17 @@
   }
   .wrap{max-width:760px;margin:0 auto;padding-left:16px;padding-right:16px}
   header{padding-top:28px;padding-bottom:14px;text-align:center;color:#fff}
-  .brand{display:flex;align-items:center;justify-content:center;gap:12px}
-  .brand-icon{width:54px;height:54px;border-radius:14px;object-fit:cover}
+  .brand{display:flex;align-items:center;justify-content:center;gap:12px;position:relative}
+  .brand-home{display:flex;align-items:center;flex:0 0 auto}
+  .brand-icon{width:54px;height:54px;border-radius:14px;object-fit:cover;display:block}
   header h1{font-size:2.2rem;letter-spacing:.5px}
   header h1 span{color:var(--gold-light)}
   .install-app{margin-top:12px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:650;cursor:pointer}
   .install-app[hidden]{display:none}
   .header-tools{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px;min-height:0}
-  .lang-toggle{position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 9px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;z-index:2}
+  .lang-toggle{position:static;transform:none;display:inline-flex;align-items:center;gap:6px;margin-left:2px;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 9px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;z-index:2;flex:0 0 auto}
   .lang-toggle svg{width:22px;height:15px;display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
-  @media(max-width:420px){.brand{justify-content:flex-start;padding-right:96px}.brand h1{font-size:1.9rem}.lang-toggle{right:0}.brand-icon{width:48px;height:48px}}
+  @media(max-width:420px){.brand{justify-content:center;gap:8px}.brand h1{font-size:1.9rem}.lang-toggle{font-size:.76rem;padding:6px 7px}.brand-icon{width:44px;height:44px}}
   .lang-toggle:focus-visible{outline:3px solid #fff;outline-offset:3px}
   header p{color:#DFF3F0;margin-top:4px}
   .gold-line{height:3px;background:var(--gold);border-radius:3px;margin:12px auto 0;width:90px}
@@ -130,7 +131,9 @@
 <header>
   <div class="wrap">
     <div class="brand">
-      <img src="./icon-192.webp" alt="" class="brand-icon">
+      <a class="brand-home" href="https://easylandx.github.io/" aria-label="EasyLandX">
+        <img src="./icon-192.webp" alt="EasyLandX" class="brand-icon">
+      </a>
       <h1>What</h1>
       <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch to English" title="Switch to English">
         <svg id="langFlag" viewBox="0 0 60 40" role="img" aria-label="United Kingdom">
@@ -817,7 +820,9 @@ const EN_PRESETS = {
     'Hope your morning is full of good things ☀️🌷',
     'Sending you lots of love and positive energy today 💕✨',
     'Rise and shine! Have a lovely day 🌞☕',
-    'Just stopping by to say hello and send you a big hug 😘'
+    'Just stopping by to say hello and send you a big hug 😘',
+    'Wishing you a beautiful morning and a day full of smiles 🌷😊',
+    'Have a fantastic day, {target}! Sending you a big hug ☀️🤗'
   ],
   'Buenas noches':[
     'Good night, {target}! 🌙 Sleep well and sweet dreams ❤️😴',
@@ -825,7 +830,9 @@ const EN_PRESETS = {
     'Sending you a big goodnight hug 🤗💕',
     'Rest well and wake up smiling tomorrow 🌟',
     'Sweet dreams! Lots of love 😘💤',
-    'See you tomorrow. Have a beautiful night ❤️'
+    'See you tomorrow. Have a beautiful night ❤️',
+    'May your night be calm, happy and full of lovely dreams 🌙💖',
+    'A warm hug and lots of kisses before bedtime 😘🌟'
   ],
   'Día a día':[
     'Hope you have a lovely day, {target}! 🥰',
@@ -833,7 +840,9 @@ const EN_PRESETS = {
     'Take good care and enjoy your day ❤️',
     'If you need anything, just let me know. I’m here for you 🤗',
     'I’ve arrived safely. All is well here 🏠😊',
-    'Sending you a big hug and lots of love 💕'
+    'Sending you a big hug and lots of love 💕',
+    'Lots of love and big hugs for you 🤗💕',
+    'Have a happy day! Hope everything goes wonderfully 🌷😊'
   ],
   'Agradecimiento':[
     'Thank you for your kindness. You made my day! ☀️❤️',
@@ -843,7 +852,9 @@ const EN_PRESETS = {
     'Thank you! That means a lot to me 😊',
     'So grateful to have you in my life 🌟',
     'It’s wonderful to have you close. A big hug 😘',
-    'Sending love and gratitude your way ❤️🌷'
+    'Sending love and gratitude your way ❤️🌷',
+    'Thank you for sharing these moments with me 🥰',
+    'I feel lucky to have you in my life. Lots of love ❤️'
   ],
   'Salud y cuidados':[
     'Take good care of yourself ❤️ Your wellbeing matters most 🤗',
@@ -853,7 +864,9 @@ const EN_PRESETS = {
     'Keep hydrated and take it easy 💧🥰',
     'Sending you a hug and my very best wishes ❤️',
     'Hope you’re feeling great today! 🌞',
-    'Look after yourself. A big kiss 😘💚'
+    'Look after yourself. A big kiss 😘💚',
+    'May every day bring you good health and happy moments 🍀',
+    'Wishing you a peaceful day filled with wellbeing 🌸'
   ],
   'Apoyo':[
     'I’m with you, sending positive energy and lots of love 💪❤️',
@@ -863,7 +876,9 @@ const EN_PRESETS = {
     'Keep going! You’ve got this ☀️',
     'I’m here whenever you need someone to talk to ❤️',
     'I believe in you. Have a wonderful day! 🌟',
-    'Sending you strength, hope and a big hug 💚'
+    'Sending you strength, hope and a big hug 💚',
+    'The important thing is to enjoy every moment 🍀',
+    'You can do it! Sending you a hug full of love and encouragement 🙌'
   ],
   'Humor':[
     'Why did the scarecrow win an award? Because he was outstanding in his field! 🌾😂',
@@ -871,7 +886,11 @@ const EN_PRESETS = {
     'What do you call a bear with no teeth? A gummy bear! 🐻😂',
     'Why don’t eggs tell jokes? They might crack up! 🥚🤣',
     'What do you call a fake noodle? An impasta! 🍝😄',
-    'Why was the maths book sad? It had too many problems! 📚😂'
+    'Why was the maths book sad? It had too many problems! 📚😂',
+    'Why did the bicycle fall over? It was two-tired! 🚲🤣',
+    'What do you call cheese that isn’t yours? Nacho cheese! 🧀😄',
+    'Why did the coffee call the police? It got mugged! ☕😂',
+    'What did one wall say to the other? I’ll meet you at the corner! 🧱😄'
   ],
   'Saludos':[
     'Hello, {target}! Just stopping by to send you a smile 😊',
@@ -879,7 +898,9 @@ const EN_PRESETS = {
     'Thinking of you and wishing you a lovely day 🌷',
     'Sending good vibes your way ☀️💕',
     'Hope everything is going wonderfully for you!',
-    'A little message to remind you that I’m thinking of you ❤️'
+    'A little message to remind you that I’m thinking of you ❤️',
+    'Wishing you all the best and sending a big hug 🌟',
+    'Lovely to hear from you! Hope you’re doing well 😊'
   ],
   'Quedar':[
     'Shall we meet up soon? It would be lovely to see you 😊',
@@ -887,7 +908,9 @@ const EN_PRESETS = {
     'Fancy doing something fun together? 🎉',
     'Let me know when you’re available. Big hug!',
     'It’s been too long! We should arrange a get-together 😘',
-    'Would you like to meet for a coffee sometime? ☕'
+    'Would you like to meet for a coffee sometime? ☕',
+    'Tell me what time works best for you and we’ll arrange it 👍',
+    'I’m nearly there. See you in a few minutes! 🚗'
   ],
   'Agradecer':[
     'Thanks so much! I really appreciate it ❤️',
@@ -895,7 +918,9 @@ const EN_PRESETS = {
     'I’m very grateful. Sending you a big hug 🤗',
     'Thank you for thinking of me. It means a lot 💕',
     'You made me smile. Thank you! 😊',
-    'Many thanks for everything! 🌷'
+    'Many thanks for everything! 🌷',
+    'Thanks for your time and for being so thoughtful 🙌',
+    'It was a pleasure. Thank you again! 🌟'
   ],
   'Rápidas':[
     'Absolutely! 😊',
