@@ -1,6 +1,6 @@
 {
-  "name": "WhatApp",
-  "short_name": "WhatApp",
+  "name": "What",
+  "short_name": "What",
   "description": "Create and send personalized automatic WhatsApp messages easily and efficiently.",
   "id": "https://easylandx.github.io/what/",
   "start_url": "./",
