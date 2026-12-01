@@ -85,6 +85,10 @@
   .group-create button{border:1px solid var(--gold);border-radius:999px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer;background:var(--gold);color:var(--ink)}
   .group-create .cancel{background:transparent;color:var(--gold-light)}
   .group-create select{padding:8px 10px;border:1px solid var(--gold);border-radius:999px;font:inherit;background:#fff;color:var(--ink)}
+  #cats .tab{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .dragging-src{opacity:.35}
+  .tab-ghost{position:fixed;z-index:60;margin:0;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.35);transform:scale(1.06);white-space:nowrap}
+  body.reordering,body.reordering *{cursor:grabbing!important}
   .person-form{flex-basis:100%;padding-left:0;padding-right:0}
   .tab.add-person{border-style:dashed;color:var(--gold-light);font-weight:700;font-size:1.1rem;padding-left:16px;padding-right:16px}
 
@@ -237,7 +241,7 @@ const I18N = {
     personName:'Nombre de la persona', groupLabel:'Nombre del grupo',
     nameFor:'Nombre para', familyName:'Nombre de la familia', partnerName:'Nombre de tu pareja',
     savePrompt:'Escribe un mensaje primero', deleteConfirm:'¿Borrar este grupo y todos sus mensajes?',
-    addPerson:'Añadir persona', personNamePh:'Nombre (ej. Laura, Los vecinos…)', add:'Añadir', personAdded:'Persona añadida ✅', personDeleted:'Persona borrada', enterPerson:'Escribe un nombre', personExists:'Ya tienes a alguien con ese nombre', deletePerson:'Borrar persona', deletePersonConfirm:'¿Borrar a «{n}» con todos sus mensajes y su número?'
+    reorderTitle:'Mantén pulsado y arrastra para cambiar el orden', reorderHint:'Puedes cambiar el orden de las pastillas de arriba arrastrándolas (en el móvil, mantén pulsada una y arrástrala).', addPerson:'Añadir persona', personNamePh:'Nombre (ej. Laura, Los vecinos…)', add:'Añadir', personAdded:'Persona añadida ✅', personDeleted:'Persona borrada', enterPerson:'Escribe un nombre', personExists:'Ya tienes a alguien con ese nombre', deletePerson:'Borrar persona', deletePersonConfirm:'¿Borrar a «{n}» con todos sus mensajes y su número?'
   },
   en: {
     shareLabel:'Share on WhatsApp', shareText:'I recommend What! 💕 Ready-made messages to share love, greetings and good moments with one tap: https://easylandx.github.io/what/', install:'＋ Install app', iosHelp:'To install: tap Share ⎋ → “Add to Home Screen”.', composerTitle:'✍️ Your message',
@@ -269,7 +273,7 @@ const I18N = {
     personName:'Person’s name', groupLabel:'Group name',
     nameFor:'Name for', familyName:'Family name', partnerName:'Your partner’s name',
     savePrompt:'Write a message first', deleteConfirm:'Delete this group and all its messages?',
-    addPerson:'Add person', personNamePh:'Name (e.g. Laura, The neighbours…)', add:'Add', personAdded:'Person added ✅', personDeleted:'Person deleted', enterPerson:'Enter a name', personExists:'You already have someone with that name', deletePerson:'Delete person', deletePersonConfirm:'Delete “{n}” with all their messages and number?'
+    reorderTitle:'Press and hold, then drag to reorder', reorderHint:'You can reorder the pills at the top by dragging them (on a phone, press and hold one, then drag).', addPerson:'Add person', personNamePh:'Name (e.g. Laura, The neighbours…)', add:'Add', personAdded:'Person added ✅', personDeleted:'Person deleted', enterPerson:'Enter a name', personExists:'You already have someone with that name', deletePerson:'Delete person', deletePersonConfirm:'Delete “{n}” with all their messages and number?'
   }
 };
 let language = localStorage.getItem('whatpro_language') === 'en' ? 'en' : 'es';
@@ -763,6 +767,14 @@ people = people.filter(p => p && typeof p.id === 'string' && typeof p.name === '
 const isPerson = id => typeof id === 'string' && id.indexOf('p_') === 0 && people.some(p => p.id === id);
 const personOf = id => people.find(p => p.id === id);
 const savePeople = () => store.set('whatpro_people', people);
+/* orden de las pastillas superiores (personalizable arrastrando) */
+function baseOrder(){ const o = []; ORDER.forEach(id => { o.push(id); if(id === 'amigos') people.forEach(p => o.push(p.id)); }); return o; }
+function fullOrder(){
+  const base = baseOrder(), saved = store_get('whatpro_order', []), out = [];
+  if(Array.isArray(saved)) saved.forEach(id => { if(base.indexOf(id) !== -1 && out.indexOf(id) === -1) out.push(id); });
+  base.forEach(id => { if(out.indexOf(id) === -1) out.push(id); });
+  return out;
+}
 let num = store_get('whatpro_num','sing') === 'plur' ? 'plur' : 'sing';
 
 const $ = id => document.getElementById(id);
@@ -1108,13 +1120,19 @@ function addPerson(name, pl){
   savePeople();
   const saved = store.get('whatpro_people', []);
   if(!Array.isArray(saved) || !saved.some(p => p.id === id)){ people.pop(); toast(tr('storageError')); return false; }
+  if(store.get('whatpro_order', null)){
+    const o = fullOrder().filter(x => x !== id); let k = -1;
+    o.forEach((x, i) => { if(x === 'amigos' || isPerson(x)) k = i; });
+    o.splice(k + 1, 0, id); store.set('whatpro_order', o);
+  }
   cat = id; ddOpen = false; group = groupNames()[0]; loadPhone(); render();
   toast(tr('personAdded'));
   return true;
 }
 
-function renderPeopleTabs(cats){
-  people.forEach(p => {
+function tagTab(cats, n0, id){ if(cats.children[n0]) cats.children[n0].dataset.id = id; }
+function renderPersonTab(cats, p){
+  {
     const id = p.id;
     const wrap = document.createElement('div'); wrap.className = 'dd';
     const b = document.createElement('button');
@@ -1162,8 +1180,10 @@ function renderPeopleTabs(cats){
     cats.appendChild(wrap);
     const m = wrap.querySelector('.dd-menu');
     if(m && m.getBoundingClientRect().right > document.documentElement.clientWidth - 8) m.classList.add('right');
-  });
+  }
+}
 
+function renderPlusButton(cats){
   const plus = document.createElement('button');
   plus.type = 'button'; plus.className = 'tab add-person'; plus.textContent = '+';
   plus.title = tr('addPerson'); plus.setAttribute('aria-label', tr('addPerson'));
@@ -1199,8 +1219,9 @@ function renderPeopleTabs(cats){
 
 function renderTabs(){
   const cats = $('cats'); cats.innerHTML = '';
-  ORDER.forEach(id=>{
-    if(id === 'responder') renderPeopleTabs(cats);
+  fullOrder().forEach(id=>{
+    const n0 = cats.children.length;
+    if(isPerson(id)){ renderPersonTab(cats, personOf(id)); tagTab(cats, n0, id); return; }
     const b = document.createElement('button');
     b.className = 'tab' + (id===cat ? ' active':'');
     if(id === 'padres' || id === 'familia' || id === 'amigos' || id === 'mujer'){
@@ -1290,7 +1311,10 @@ function renderTabs(){
       b.onclick = ()=>{ cat = id; ddOpen = false; group = groupNames()[0]; loadPhone(); render(); };
       cats.appendChild(b);
     }
+    tagTab(cats, n0, id);
   });
+  renderPlusButton(cats);
+  enableReorder(cats);
   const gr = $('groups'); gr.innerHTML = '';
   groupNames().forEach(g=>{
     const b = document.createElement('button');
@@ -1390,10 +1414,93 @@ function renderList(){
 }
 
 function renderHint(){
-  $('hint').textContent = isMobile ? tr('hintMobile') : tr('hintDesktop');
+  $('hint').textContent = (isMobile ? tr('hintMobile') : tr('hintDesktop')) + ' ' + tr('reorderHint');
 }
 
 function render(){ renderTabs(); renderList(); renderHint(); }
+
+/* ---------- REORDENAR PASTILLAS SUPERIORES (arrastrar) ---------- */
+let tabDragged = false;
+function saveTabOrder(cats){
+  store.set('whatpro_order', [].slice.call(cats.children).filter(c => c.dataset.id).map(c => c.dataset.id));
+}
+function enableReorder(cats){
+  const items = () => [].slice.call(cats.children).filter(c => c.dataset.id);
+  items().forEach(el => {
+    const btn = el.tagName === 'BUTTON' ? el : el.querySelector('button.tab');
+    if(!btn) return;
+    btn.title = tr('reorderTitle');
+    btn.addEventListener('contextmenu', e => e.preventDefault());
+    /* teclado: Alt + ← / → */
+    btn.addEventListener('keydown', e => {
+      if(!e.altKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      e.preventDefault();
+      const list = items(), i = list.indexOf(el), j = i + (e.key === 'ArrowLeft' ? -1 : 1);
+      if(j < 0 || j >= list.length) return;
+      if(j < i) list[j].before(el); else list[j].after(el);
+      saveTabOrder(cats); btn.focus();
+    });
+    btn.addEventListener('pointerdown', e => {
+      if(e.button !== undefined && e.button > 0) return;
+      tabDragged = false;
+      const touch = e.pointerType !== 'mouse';
+      const sx = e.clientX, sy = e.clientY;
+      let lx = sx, ly = sy, active = false, ghost = null, timer = null, ox = 0, oy = 0;
+      const block = ev => { if(active) ev.preventDefault(); };
+      const start = () => {
+        active = true; tabDragged = true;
+        const r = btn.getBoundingClientRect();
+        ghost = btn.cloneNode(true); ghost.classList.add('tab-ghost'); ghost.removeAttribute('title');
+        ghost.style.width = r.width + 'px';
+        ox = lx - r.left; oy = ly - r.top;
+        ghost.style.left = (lx - ox) + 'px'; ghost.style.top = (ly - oy) + 'px';
+        document.body.appendChild(ghost);
+        el.classList.add('dragging-src'); document.body.classList.add('reordering');
+        if(ddOpen){ ddOpen = false; [].slice.call(cats.querySelectorAll('.dd-menu')).forEach(m => m.remove()); }
+        try{ btn.setPointerCapture(e.pointerId); }catch(err){}
+        if(navigator.vibrate) navigator.vibrate(12);
+      };
+      const move = ev => {
+        lx = ev.clientX; ly = ev.clientY;
+        if(!active){
+          if(Math.hypot(lx - sx, ly - sy) > (touch ? 10 : 6)){
+            if(touch){ finish(); return; } else start();
+          } else return;
+        }
+        ghost.style.left = (lx - ox) + 'px'; ghost.style.top = (ly - oy) + 'px';
+        const hit = items().filter(x => x !== el).find(x => {
+          const q = x.getBoundingClientRect();
+          return lx >= q.left && lx <= q.right && ly >= q.top && ly <= q.bottom;
+        });
+        if(hit){
+          const q = hit.getBoundingClientRect();
+          if(lx < q.left + q.width / 2) hit.before(el); else hit.after(el);
+        }
+      };
+      function finish(){
+        clearTimeout(timer);
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', finish);
+        window.removeEventListener('pointercancel', finish);
+        document.removeEventListener('touchmove', block);
+        if(active){
+          active = false;
+          if(ghost) ghost.remove();
+          el.classList.remove('dragging-src'); document.body.classList.remove('reordering');
+          try{ btn.releasePointerCapture(e.pointerId); }catch(err){}
+          saveTabOrder(cats);
+          setTimeout(() => { tabDragged = false; }, 350);
+        }
+      }
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', finish);
+      window.addEventListener('pointercancel', finish);
+      document.addEventListener('touchmove', block, { passive:false });
+      if(touch) timer = setTimeout(start, 380);
+    });
+  });
+}
+$('cats').addEventListener('click', e => { if(tabDragged){ e.stopPropagation(); e.preventDefault(); } }, true);
 
 /* ---------- EVENTOS ---------- */
 $('sendMain').onclick = ()=> sendWhatsApp($('composer').value);
