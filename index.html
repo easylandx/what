@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#00d928">
 <meta name="description" content="What: mensajes preparados para compartir cariño, saludos y buenos momentos.">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.webp">
-<link rel="apple-touch-icon" href="./icon-192.webp">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
 <title>What</title>
 <style>
   :root{
@@ -1287,7 +1287,7 @@ window.addEventListener('appinstalled', () => {
 });
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('No se pudo activar el modo sin conexión:', err));
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(err => console.warn('No se pudo activar el modo sin conexión:', err));
   });
 }
 
