@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#00d928">
+<meta name="description" content="What: mensajes preparados para compartir cariño, saludos y buenos momentos.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.webp">
+<link rel="apple-touch-icon" href="./icon-192.webp">
+<title>What</title>
+<style>
+  :root{
+    --bg:#0B6E6E;
+    --bg-dark:#084F55;
+    --card:#FFFFFF;
+    --ink:#10302F;
+    --muted:#4E6B69;
+    --gold:#D4AF37;
+    --gold-light:#F0C040;
+    --gold-deep:#C9A84C;
+    --wa:#1FA855;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    line-height:1.45;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding-left:16px;padding-right:16px}
+  header{padding-top:28px;padding-bottom:14px;text-align:center;color:#fff}
+  .brand{display:flex;align-items:center;justify-content:center;gap:12px}
+  .brand-icon{width:54px;height:54px;border-radius:14px;object-fit:cover}
+  header h1{font-size:2.2rem;letter-spacing:.5px}
+  header h1 span{color:var(--gold-light)}
+  .install-app{margin-top:12px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:650;cursor:pointer}
+  .install-app[hidden]{display:none}
+  header p{color:#DFF3F0;margin-top:4px}
+  .gold-line{height:3px;background:var(--gold);border-radius:3px;margin:12px auto 0;width:90px}
+
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:6px}
+  .tab{
+    border:2px solid var(--gold);background:var(--bg-dark);color:#fff;
+    padding:8px 14px;border-radius:999px;font-size:.95rem;cursor:pointer;
+  }
+  .tab.active{background:var(--gold);color:var(--ink);font-weight:700}
+  .subtabs .tab{border-width:1px;font-size:.88rem;padding:6px 12px;background:transparent}
+  .subtabs .tab.active{background:var(--gold-light)}
+  .dd{position:relative}
+  .dd-menu{
+    position:absolute;top:calc(100% + 6px);left:0;z-index:20;min-width:200px;max-width:calc(100vw - 32px);
+    background:#fff;border:2px solid var(--gold);border-radius:12px;padding:6px;
+    box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:2px;
+  }
+  .dd-menu.right{left:auto;right:0}
+  .dd-item{background:#fff;border:none;border-radius:8px;padding:10px 12px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+  .dd-item:hover{background:#FFF8DD}
+  .dd-item.sel{background:#FFF3C4;font-weight:700}
+  .subtabs .tab.add{border-style:dashed;color:var(--gold-light);font-weight:700}
+  .group-create{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:10px}
+  .group-create input{width:180px;max-width:55vw;padding:8px 10px;border:1px solid var(--gold);border-radius:999px;font:inherit}
+  .group-create button{border:1px solid var(--gold);border-radius:999px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer;background:var(--gold);color:var(--ink)}
+  .group-create .cancel{background:transparent;color:var(--gold-light)}
+
+  .panel{
+    background:var(--card);border:2px solid var(--gold);border-radius:14px;
+    padding:16px;margin-top:14px;
+  }
+  .panel h2{font-size:1.05rem;margin-bottom:10px}
+  textarea{
+    width:100%;min-height:96px;resize:vertical;padding:10px;border-radius:10px;
+    border:1.5px solid #B9CFCC;font:inherit;font-size:1.05rem;
+  }
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+  .row input{
+    flex:1;min-width:200px;padding:10px;border-radius:10px;border:1.5px solid #B9CFCC;font:inherit;
+  }
+  .btn{
+    border:none;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;
+  }
+  .btn-wa{background:var(--wa);color:#fff;flex:1;min-width:220px;font-size:1.05rem}
+  .btn-gold{background:var(--gold);color:var(--ink)}
+  .btn-line{background:#fff;color:var(--ink);border:1.5px solid var(--gold)}
+  .hint{font-size:.82rem;color:var(--muted);margin-top:8px}
+
+  .list-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
+  .list-head h2{margin:0}
+  .head-btns{display:flex;gap:8px}
+  .plus{
+    background:var(--gold);color:var(--ink);border:none;border-radius:999px;
+    width:38px;height:38px;font-size:1.5rem;font-weight:700;line-height:1;cursor:pointer;
+  }
+  .small-del{background:#fff;color:#a33;border:1.5px solid #a33;border-radius:999px;padding:6px 12px;font:inherit;font-size:.82rem;cursor:pointer}
+  .addrow{display:none;gap:8px;margin:8px 0 4px}
+  .addrow.show{display:flex}
+  .addrow input{flex:1;min-width:0;padding:10px;border-radius:10px;border:1.5px solid var(--gold);font:inherit}
+
+  .msg{
+    display:flex;gap:10px;align-items:center;justify-content:space-between;
+    border:1px solid #D7E5E3;border-radius:10px;padding:10px 12px;margin-top:8px;background:#FBFEFD;
+  }
+  .msg.mine{border-left:5px solid var(--gold);background:#FFFBEA}
+  .msg .txt{flex:1;cursor:pointer;word-break:break-word}
+  .msg .txt:hover{color:#0B6E6E}
+  .msg .go{
+    background:var(--wa);color:#fff;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:700;
+  }
+  .msg .del{background:none;border:none;color:#a33;cursor:pointer;font-size:1.1rem}
+  .sec-title{margin-top:16px;font-weight:700;color:var(--muted);font-size:.9rem}
+  .empty{color:var(--muted);font-size:.9rem;margin-top:8px}
+
+  #toast{
+    position:fixed;left:50%;bottom:20px;transform:translateX(-50%);
+    background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:opacity .25s;font-size:.9rem;max-width:90vw;text-align:center;
+  }
+  #toast.show{opacity:1}
+  footer{color:#DFF3F0;text-align:center;font-size:.8rem;padding-top:22px;padding-bottom:30px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="./icon-192.webp" alt="" class="brand-icon">
+      <h1>What</h1>
+    </div>
+    <button id="installApp" class="install-app" type="button" hidden>＋ Instalar app</button>
+    <div class="gold-line"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" id="cats" aria-label="Categorías"></nav>
+  <nav class="tabs subtabs" id="groups" aria-label="Grupos"></nav>
+
+  <section class="panel">
+    <h2>✍️ Tu mensaje</h2>
+    <textarea id="composer" placeholder="Toca un mensaje de la lista o escribe el tuyo…"></textarea>
+    <div class="row">
+      <input id="phone" type="tel" inputmode="numeric" placeholder="Número con código de país (opcional) · ej. 34600111222">
+    </div>
+    <div class="row">
+      <button class="btn btn-wa" id="sendMain">Abrir WhatsApp con este mensaje ➤</button>
+      <button class="btn btn-gold" id="saveCustom">＋ Guardar como mío</button>
+      <button class="btn btn-line" id="copyBtn">Copiar</button>
+    </div>
+    <p class="hint" id="hint"></p>
+  </section>
+
+  <section class="panel" id="list"></section>
+</main>
+
+<div id="toast"></div>
+
+<script>
+/* ---------- DATOS ---------- */
+const EMO = '🍀🌹🥰🌹🍀';
+
+const DATA = {
+  padres:{ name:'Padres', icon:'👨‍👩‍👧', tpl:{
+    'Buenos días':[
+      'Buenos días {n} ☀️ Que [tengas|tengáis] un día genial 🥰💕💕🥰☀️',
+      'Buenos días {n} 😘 Muchos besos enormes ' + EMO,
+      '{n}, que [tengas|tengáis] una mañana estupenda 🌞 💕😘😘💕🌞',
+      '¡Saludos mañaneros, {n}! 😘 Que [tengas|tengáis] un día precioso 🌷💕💕🌷😘',
+      '¡Vamos arriba, {n}! ☕🥐 Mucho ánimo hoy 🤗🥐☕',
+      '¡Qué alegría saludar a {n}! 🙏 Muchos abrazos y besos enormes ❤️🤗🤗❤️🙏',
+      'Arrancamos el día con ganas, {n} 🌅 Un fuerte abrazo 🥰🍀🍀🥰🌅',
+      '¡Feliz día, {n}! 😍 Que hoy vaya de maravilla 💕💕📞😍'
+    ],
+    'Buenas noches':[
+      'Buenas noches {n} 🌙 Muchos besitos enormes ❤️😴😴❤️🌙',
+      'Buenas noches {n} ' + EMO,
+      '¡Feliz noche, {n}! 🙏✨ Mil besos 💕✨🙏',
+      'Hasta mañana, {n} 😘 Un besazo enorme 🌟💤💤🌟😘',
+      'Ya tengo un sueño enorme, {n} 🛌💤 🥰💤🛌',
+      'Noche muy tranquila y feliz, {n} ⭐ 🤗❤️❤️🤗⭐',
+      'Un abrazo de buenas noches, {n} 🌙🍀 😘🍀🌙',
+      'Hasta mañana, muchos besos grandes, {n} 🙏 📞💕💕📞🙏'
+    ],
+    'Día a día':[
+      'Que disfrutes de un día precioso, {n} 🥰 💕🤗🤗💕🥰',
+      'Enseguida llamo por teléfono, {n} 📞😘🥰😘📞',
+      '[Come|Comed] bien, {n} 🍽️ Mucha salud siempre ❤️🤗🤗❤️🍽️',
+      '{n}, si [necesitas|necesitáis] algo, [dímelo|decídmelo] 🤗 y ayudo enseguida 💕🙏💕🤗',
+      'Ya he llegado muy bien, {n} ✅🏠 Por aquí, con calma 😘🏠✅',
+      'Muchos besos, {n} ❤️🥰🍀🥰❤️',
+      '{n}, abrazos y besos enormes 🤗💕😘💕🤗',
+      'Feliz día {n} 🌷🎁 Un abrazo grande 😍🎁🌷'
+    ],
+
+    'Agradecimiento':[
+      '¡Gracias por tu cariño! [Me alegras|Nos alegráis] el día ☀️❤️',
+      'Gracias por acompañarme con tanto cariño 🤗💕',
+      '¡Qué bonito detalle! Gracias 🥰',
+      '[Te agradezco|Os agradezco] cada gesto y cada sonrisa ❤️🙏',
+      '¡Gracias! Me ha hecho ilusión 😊',
+      'Gracias por pensar en mí. Un abrazo enorme 🤗',
+      'Da gusto contar [contigo|con vosotros]. ¡Gracias! 🌟',
+      'Gracias por compartir estos momentos conmigo 🥰',
+      '¡Qué alegría [tenerte|teneros] cerca! Un beso enorme 😘',
+      'Con mucho cariño y gratitud para [ti|vosotros] ❤️🌷'
+    ],
+    'Salud y cuidados':[
+      '[Cuídate|Cuidaos] mucho ❤️ Lo más importante es que [estés|estéis] bien 🤗',
+      '¿[Has|Habéis] comido bien? ¡Que aproveche! 😊🍎',
+      'Que [tengas|tengáis] un día lleno de energía y bienestar ☀️💚',
+      '[Disfruta|Disfrutad] de un momento para [ti|vosotros] 🌷',
+      '¡A beber agüita durante el día! 💧🥰',
+      '[Te mando|Os mando] un abrazo lleno de cariño y buenos deseos ❤️',
+      '¡Que hoy [te encuentres|os encontréis] estupendamente! 🌞',
+      '¡A [cuidarse|cuidaros] mucho! Un beso enorme 😘💚',
+      'Que cada día venga lleno de salud y buenos momentos 🍀',
+      '[Te deseo|Os deseo] una jornada tranquila y llena de bienestar 🌸'
+    ],
+    'Apoyo':[
+      '[Te acompaño|Os acompaño] con energía positiva y mucho cariño 💪❤️',
+      '[Cuenta|Contad] conmigo, siempre es bonito ayudarnos 🤗',
+      '[Te mando|Os mando] un abrazo enorme y mucho cariño 🥰',
+      'Paso a paso, disfrutando de cada pequeño avance 🌱',
+      '¡Mucho ánimo! Seguro que [vas a disfrutar|vais a disfrutar] del camino ☀️',
+      'Aquí [tienes|tenéis] a alguien con quien compartir lo que [quieras|queráis] ❤️',
+      'Confío en [ti|vosotros]. ¡A por un día estupendo! 🌟',
+      '[Te mando|Os mando] fuerza, ilusión y un abrazo enorme 💚',
+      'Lo importante es disfrutar de cada momento 🍀',
+      '¡[Tú puedes|Vosotros podéis]! [Te mando|Os mando] un abrazo lleno de cariño 🙌'
+    ],
+    'Humor':[
+      '—¿Qué le dice un jardinero a otro? —¡Disfrutemos mientras podamos! 🌱😂',
+      '—¿Cuál es el animal más antiguo? —La cebra, ¡porque está en blanco y negro! 🦓😄',
+      '—¿Qué hace una abeja en el gimnasio? —¡Zum-ba! 🐝💃',
+      '—¿Qué le dice un semáforo a otro? —¡Mírame, que me estoy cambiando! 🚦😂',
+      '—¿Por qué los pájaros vuelan hacia el sur? —¡Porque andando tardarían demasiado! 🐦😄',
+      '—¿Qué hace una vaca cuando sale el sol? —¡Sombra! 🐮☀️',
+      '—¿Qué le dice un techo a otro? —¡Techo de menos! 🏠❤️',
+      '—¿Cuál es el colmo de un electricista? —Que su mujer se llame Luz y sus hijos le sigan la corriente. ⚡😂',
+      '—¿Qué le dice un pez a otro? —¡Nada, nada! 🐟😄',
+      '—¿Qué hace un ordenador cuando tiene frío? —¡Cierra Windows! 💻🤣'
+    ]
+  }},
+  familia:{ name:'Familia', icon:'👨‍👩‍👧‍👦', groups:{
+    'Buenos días':[
+      'Buenos días familia ☀️❤️ Que tengáis un día genial 🙌❤️☀️',
+      '¡Buenos días, familia! 🌞☕ ¡Vamos con ganas! 💪☕🌞',
+      '¡Saludos mañaneros para la familia! 🍀🍀🍀 🤗🤗🍀🍀🍀',
+      '¡Qué alegría saludaros! 🌷🥰 Os quiero mucho 😘🥰🌷',
+      'Arrancamos con muchas ganas, familia 🌅 Cuidaos mucho 🤗❤️❤️🤗🌅',
+      '¡Arriba, familia! 🙌 Va a ser un gran día ❤️😍😍❤️🙌',
+      '¡Que tengáis feliz día, familia! ☕🥐 🎉🥐☕',
+      'Que tengáis una mañana estupenda 😍 🤗💕💕🤗😍'
+    ],
+    'Buenas noches':[
+      'Buenas noches familia 🌙😴 Hasta mañana ❤️😴🌙',
+      'Buenas noches familia 🙏✨ Os quiero mucho 💕✨🙏',
+      '¡Feliz noche, familia! 🌟 Mañana hablamos 😘🙏🙏😘🌟',
+      'Ya tengo un sueño enorme 🥰🍀 Hasta mañana 🛌🍀🥰',
+      'Noche muy tranquila y feliz 💤 ❤️😘😘❤️💤',
+      'Un abrazo de buenas noches, familia 🙏 🌙🤗🤗🌙🙏',
+      'Hasta mañana, muchos besos grandes ⭐😴 😘😴⭐',
+      'Hasta mañana, os quiero mucho ' + EMO
+    ],
+    'Día a día':[
+      'Os mando abrazos y besos enormes 🥰 Que vaya genial 💕🤗🤗💕🥰',
+      'He llegado bien y con tranquilidad ✅🏠😘🏠✅',
+      'Os quiero mucho ❤️🥰🍀🥰❤️',
+      'Avisadme cuando lleguéis 🚗✅🙏✅🚗',
+      'Feliz domingo familia ☀️🍽️ ¡A disfrutar! 😍🍽️☀️',
+      'Muchas gracias, familia 🙏❤️🥰❤️🙏',
+      'Os llamo 📞😘🥰😘📞',
+      'Abrazos y besos para vosotros 🤗💕😘💕🤗'
+    ],
+    'Agradecimiento':[
+      '¡Gracias por tu cariño! [Me alegras|Nos alegráis] el día ☀️❤️',
+      'Gracias por acompañarme con tanto cariño 🤗💕',
+      '¡Qué bonito detalle! Gracias 🥰',
+      '[Te agradezco|Os agradezco] cada gesto y cada sonrisa ❤️🙏',
+      '¡Gracias! Me ha hecho ilusión 😊',
+      'Gracias por pensar en mí. Un abrazo enorme 🤗',
+      'Da gusto contar [contigo|con vosotros]. ¡Gracias! 🌟',
+      'Gracias por compartir estos momentos conmigo 🥰',
+      '¡Qué alegría [tenerte|teneros] cerca! Un beso enorme 😘',
+      'Con mucho cariño y gratitud para [ti|vosotros] ❤️🌷'
+    ],
+    'Salud y cuidados':[
+      '[Cuídate|Cuidaos] mucho ❤️ Lo más importante es que [estés|estéis] bien 🤗',
+      '¿[Has|Habéis] comido bien? ¡Que aproveche! 😊🍎',
+      'Que [tengas|tengáis] un día lleno de energía y bienestar ☀️💚',
+      '[Disfruta|Disfrutad] de un momento para [ti|vosotros] 🌷',
+      '¡A beber agüita durante el día! 💧🥰',
+      '[Te mando|Os mando] un abrazo lleno de cariño y buenos deseos ❤️',
+      '¡Que hoy [te encuentres|os encontréis] estupendamente! 🌞',
+      '¡A [cuidarse|cuidaros] mucho! Un beso enorme 😘💚',
+      'Que cada día venga lleno de salud y buenos momentos 🍀',
+      '[Te deseo|Os deseo] una jornada tranquila y llena de bienestar 🌸'
+    ],
+    'Apoyo':[
+      '[Te acompaño|Os acompaño] con energía positiva y mucho cariño 💪❤️',
+      '[Cuenta|Contad] conmigo, siempre es bonito ayudarnos 🤗',
+      '[Te mando|Os mando] un abrazo enorme y mucho cariño 🥰',
+      'Paso a paso, disfrutando de cada pequeño avance 🌱',
+      '¡Mucho ánimo! Seguro que [vas a disfrutar|vais a disfrutar] del camino ☀️',
+      'Aquí [tienes|tenéis] a alguien con quien compartir lo que [quieras|queráis] ❤️',
+      'Confío en [ti|vosotros]. ¡A por un día estupendo! 🌟',
+      '[Te mando|Os mando] fuerza, ilusión y un abrazo enorme 💚',
+      'Lo importante es disfrutar de cada momento 🍀',
+      '¡[Tú puedes|Vosotros podéis]! [Te mando|Os mando] un abrazo lleno de cariño 🙌'
+    ],
+    'Humor':[
+      '—¿Qué le dice un jardinero a otro? —¡Disfrutemos mientras podamos! 🌱😂',
+      '—¿Cuál es el animal más antiguo? —La cebra, ¡porque está en blanco y negro! 🦓😄',
+      '—¿Qué hace una abeja en el gimnasio? —¡Zum-ba! 🐝💃',
+      '—¿Qué le dice un semáforo a otro? —¡Mírame, que me estoy cambiando! 🚦😂',
+      '—¿Por qué los pájaros vuelan hacia el sur? —¡Porque andando tardarían demasiado! 🐦😄',
+      '—¿Qué hace una vaca cuando sale el sol? —¡Sombra! 🐮☀️',
+      '—¿Qué le dice un techo a otro? —¡Techo de menos! 🏠❤️',
+      '—¿Cuál es el colmo de un electricista? —Que su mujer se llame Luz y sus hijos le sigan la corriente. ⚡😂',
+      '—¿Qué le dice un pez a otro? —¡Nada, nada! 🐟😄',
+      '—¿Qué hace un ordenador cuando tiene frío? —¡Cierra Windows! 💻🤣'
+    ]
+  }},
+  mujer:{ name:'Pareja', icon:'💑', groups:{
+    'Buenos días':[
+      'Buenos días amor ☀️ Que tengas un día genial 😘❤️❤️😘☀️',
+      'Buenos días, amor 🌞 Que tengas un día tranquilo 😊👍👍😊🌞',
+      'Arrancamos el día con ganas, amor ☕ 💪😊😊💪☕',
+      '¡Que tengas muy buena mañana, amor! 🌅 Que vaya bien 😘👍👍😘🌅',
+      '¡Qué alegría tan grande, amor! 😘 🍀✨✨🍀😘',
+      '¡Feliz día, amor! Muchos besos ' + EMO,
+      'Que tengas una mañana estupenda ☀️ 😘🤗🤗😘☀️',
+      '¡Arriba, amor! 😊 ¡A por ello! 💪🌞🌞💪😊'
+    ],
+    'Buenas noches':[
+      'Buenas noches amor 🌙 Mil besos 😘❤️❤️😘🌙',
+      'Hasta mañana, muchos besos grandes 🌟 😍💕💕😍🌟',
+      '¡Feliz noche, amor! Mil besos ' + EMO,
+      'Ya tengo un sueño enorme, amor 🌙 😘💤💤😘🌙',
+      'Noche muy tranquila y feliz 😘 🌙✨✨🌙😘',
+      'Hasta mañana, amor ⭐ Nos espera otro gran día 🥰❤️❤️🥰⭐',
+      'Un abrazo de buenas noches 🌙 😘🤗🤗😘🌙',
+      'Nos vemos muy pronto, amor 🌙 Un fuerte abrazo ❤️😘😘❤️🌙'
+    ],
+    'Día a día':[
+      'Muchos besos, amor ❤️😍🥰😍❤️',
+      'Un abrazo enorme 💭❤️😘❤️💭',
+      'Tengo ganas de abrazos, amor 😢❤️💭❤️😢',
+      'Esta noche llamo por teléfono, amor 📞😘🥰😘📞',
+      'Ya he llegado bien, amor ✅🏠 Muchos besitos 😘🏠✅',
+      'Nos vemos por la noche 😘👍😊👍😘',
+      'Que vaya 😍 muy bien, amor 💖🥰💖😍',
+      'Avísame cuando llegues a casa 🥰😍❤️😍🥰'
+    ],
+
+    'Agradecimiento':[
+      '¡Gracias por tu cariño, amor! Me alegras el día ☀️❤️',
+      'Gracias por acompañarme con tanto cariño 🤗💕',
+      '¡Qué bonito detalle! Gracias 🥰',
+      'Te agradezco cada gesto y cada sonrisa ❤️🙏',
+      '¡Gracias! Me ha hecho ilusión 😊',
+      'Gracias por pensar en mí. Un abrazo enorme 🤗',
+      'Da gusto contar contigo. ¡Gracias! 🌟',
+      'Gracias por compartir estos momentos conmigo 🥰',
+      '¡Qué alegría tenerte cerca! Un beso enorme 😘',
+      'Con mucho cariño y gratitud para ti ❤️🌷'
+    ],
+    'Salud y cuidados':[
+      'Cuídate mucho, amor ❤️ Lo más importante es que estés bien 🤗',
+      '¿Has comido bien? ¡Que aproveche! 😊🍎',
+      'Que tengas un día lleno de energía y bienestar ☀️💚',
+      'Disfruta de un momento para ti 🌷',
+      'A beber agüita durante el día 💧🥰',
+      'Te mando un abrazo lleno de cariño y buenos deseos ❤️',
+      '¡Que hoy te encuentres estupendamente! 🌞',
+      '¡A cuidarse mucho! Un beso enorme 😘💚',
+      'Que cada día venga lleno de salud y buenos momentos 🍀',
+      'Te deseo una jornada tranquila y llena de bienestar 🌸'
+    ],
+    'Apoyo':[
+      'Te acompaño con energía positiva y mucho cariño 💪❤️',
+      'Cuenta conmigo, siempre es bonito ayudarnos 🤗',
+      'Te mando un abrazo enorme y mucho cariño 🥰',
+      'Paso a paso, disfrutando de cada pequeño avance 🌱',
+      '¡Mucho ánimo! Seguro que vas a disfrutar del camino ☀️',
+      'Aquí tienes a alguien con quien compartir lo que quieras ❤️',
+      'Confío en ti. ¡A por un día estupendo! 🌟',
+      'Te mando fuerza, ilusión y un abrazo enorme 💚',
+      'Lo importante es disfrutar de cada momento 🍀',
+      '¡Tú puedes! Te mando un abrazo lleno de cariño 🙌'
+    ],
+    'Humor':[
+      '—¿Qué le dice un jardinero a otro? —¡Disfrutemos mientras podamos! 🌱😂',
+      '—¿Cuál es el animal más antiguo? —La cebra, ¡porque está en blanco y negro! 🦓😄',
+      '—¿Qué hace una abeja en el gimnasio? —¡Zum-ba! 🐝💃',
+      '—¿Qué le dice un semáforo a otro? —¡Mírame, que me estoy cambiando! 🚦😂',
+      '—¿Por qué los pájaros vuelan hacia el sur? —¡Porque andando tardarían demasiado! 🐦😄',
+      '—¿Qué hace una vaca cuando sale el sol? —¡Sombra! 🐮☀️',
+      '—¿Qué le dice un techo a otro? —¡Techo de menos! 🏠❤️',
+      '—¿Cuál es el colmo de un electricista? —Que su mujer se llame Luz y sus hijos le sigan la corriente. ⚡😂',
+      '—¿Qué le dice un pez a otro? —¡Nada, nada! 🐟😄',
+      '—¿Qué hace un ordenador cuando tiene frío? —¡Cierra Windows! 💻🤣'
+    ]
+  }},
+  amigos:{ name:'Otros', icon:'🤝', groups:{
+    'Saludos':[
+      '¡Hola[|, gente]! Un abrazo enorme y muchos besos 😊👋🤗👋😊',
+      '¡Buenos días! ☀️ Que [tengas|tengáis] una jornada genial 💪😊',
+      '¡Un fuerte abrazo! 🙌 Que vaya de maravilla 😊😊🙌',
+      'Buenas noches 🌙 Que [descanses|descanséis] muy bien 😴✨',
+      '¡Feliz cumpleaños! 🎂🎉🎈 Un abrazo enorme [para ti|para vosotros] 🤗🥳',
+      '¡Que [tengas|tengáis] un feliz fin de semana! 🎊😎',
+      'Abrazos y besos [para ti|para vosotros] 🤗✨😊',
+      '¡Cuánto tiempo! Me alegra saber de [ti|vosotros] 😍🙌😊'
+    ],
+    'Quedar':[
+      'Quedamos para tomar algo cuando [te venga|os venga] bien 😊👍',
+      'Nos vemos 🙌 [Dime|Decidme] la hora que mejor [te venga|os venga] 👍😊',
+      'Ya casi llego 🚗💨 Enseguida [nos vemos|nos vemos] 😊',
+      'Llego en unos 10 minutos ⏰🚗💨',
+      'Ya estoy aquí 📍 ¡[Ven|Venid] cuando [puedas|podáis]! 😊👋',
+      'Ya voy de camino 🙏 Enseguida nos vemos 🏃💨',
+      'Seguimos en contacto 📞😊👍',
+      '¡Genial! Quedamos así 👍🤝🎉'
+    ],
+    'Agradecer':[
+      '¡Muchas gracias [por tu ayuda|por vuestra ayuda]! 🙏😊🤗',
+      'Recibido ✅ Gracias por [tu mensaje|vuestro mensaje] 🙏👍',
+      'Mil gracias, lo agradezco mucho ❤️🙏',
+      'Gracias por [tu tiempo|vuestro tiempo] y por el detalle 🤗🙌',
+      '¡Perfecto! Gracias [de verdad|por vuestra ayuda] 👍👌🙏',
+      'Qué detalle tan bonito [has|habéis] tenido 🥰💕',
+      'Gracias por [estar pendiente|estar pendientes] 😊🙏',
+      '¡Gracias! Ha sido un placer [contar contigo|contar con vosotros] 💪🌟'
+    ],
+    'Buenos días':[
+      '¡Buenos días! ☀️ Que [tengas|tengáis] un día estupendo 🥰🌷',
+      '¡Feliz mañana! 🌞 Que [disfrutes|disfrutéis] mucho de la jornada 😊',
+      'Un saludo mañanero y un abrazo [para ti|para vosotros] ☀️🤗',
+      'Que [empieces|empecéis] el día con alegría y buena energía 🌅💚',
+      '¡A por un día genial! 💪 Que [te acompañe|os acompañe] la ilusión ☀️',
+      'Te envío un saludo lleno de cariño [y energía|y energía para el grupo] 🌸'
+    ],
+    'Buenas noches':[
+      'Buenas noches 🌙 Que [descanses|descanséis] estupendamente 😴❤️',
+      '¡Feliz noche! ✨ Un abrazo [para ti|para vosotros] 🤗🌙',
+      'Que [duermas|durmáis] muy bien y mañana llegue con alegría 🌟',
+      'Hasta mañana 😊 Que [tengas|tengáis] una noche tranquila 🌙',
+      'Un beso y un abrazo [para ti|para vosotros] 😘🤗',
+      'Cerramos el día con una sonrisa. ¡Buenas noches! 🌙😊'
+    ],
+    'Día a día':[
+      'Que [disfrutes|disfrutéis] mucho de la jornada 🥰🌷',
+      'Cuando [llegues|lleguéis], avisa[me|dme] 📍😊',
+      'Por aquí, con buen ánimo y un abrazo [para ti|para vosotros] 🤗',
+      'Que [te vaya|os vaya] genial con los planes de hoy ☀️',
+      'Un saludo y mis mejores deseos [para ti|para vosotros] 🌸',
+      'Seguimos en contacto. ¡Un abrazo grande! 📞🤗',
+      'Me alegra saber que [estás|estáis] disfrutando del día 😊💚'
+    ],
+    'Agradecimiento':[
+      '¡Gracias por [tu cariño|vuestro cariño]! Me alegra mucho ☀️❤️',
+      'Gracias por [acompañarme|acompañarnos] con tanta cercanía 🤗💕',
+      '¡Qué bonito detalle! Gracias por [pensar en mí|acordaros de nosotros] 🥰',
+      'Agradezco mucho [tu gesto|vuestro gesto] ❤️🙏',
+      '¡Gracias! Me ha hecho mucha ilusión 😊',
+      'Gracias por compartir [este momento|estos momentos] conmigo 🥰',
+      'Da gusto contar [contigo|con vosotros]. ¡Gracias! 🌟',
+      'Un abrazo lleno de gratitud [para ti|para vosotros] ❤️🌷'
+    ],
+    'Salud y cuidados':[
+      '[Cuídate|Cuidaos] mucho ❤️ Que [te encuentres|os encontréis] estupendamente 🤗',
+      'Que [tengas|tengáis] mucha energía y bienestar durante el día ☀️💚',
+      'Un abrazo y mis mejores deseos de salud [para ti|para vosotros] 🌷',
+      'A [cuidarse|cuidaros] y disfrutar de una jornada agradable 💧🥰',
+      'Que [te sientas|os sintáis] con mucha vitalidad y buen ánimo 🌞',
+      'Te envío mucho cariño y buenos deseos [para ti|para vosotros] ❤️',
+      'Que cada jornada venga acompañada de salud y alegría 🍀',
+      'Un abrazo grande y mucha energía positiva 💚'
+    ],
+    'Apoyo':[
+      '[Cuenta|Contad] conmigo para lo que [necesites|necesitéis] 🤗❤️',
+      'Te envío mucho ánimo y un abrazo [para ti|para vosotros] 💪❤️',
+      'Aquí [tienes|tenéis] apoyo y buena energía siempre 🌟',
+      'Paso a paso, con ilusión y confianza 🌱',
+      '¡Mucho ánimo! Seguro que [disfrutarás|disfrutaréis] del camino ☀️',
+      'Me encantará [ayudarte|ayudaros] en lo que haga falta 🤝',
+      'Confío en [ti|vosotros]. ¡A por una jornada estupenda! 🌟',
+      'Un abrazo lleno de fuerza, ilusión y cariño 💚'
+    ],
+    'Humor':[
+      '—¿Qué le dice un jardinero a otro? —¡Disfrutemos mientras podamos! 🌱😂',
+      '—¿Cuál es el animal más antiguo? —La cebra, ¡porque está en blanco y negro! 🦓😄',
+      '—¿Qué hace una abeja en el gimnasio? —¡Zum-ba! 🐝💃',
+      '—¿Qué le dice un semáforo a otro? —¡Mírame, que me estoy cambiando! 🚦😂',
+      '—¿Por qué los pájaros vuelan hacia el sur? —¡Porque andando tardarían demasiado! 🐦😄',
+      '—¿Qué hace una vaca cuando sale el sol? —¡Sombra! 🐮☀️',
+      '—¿Qué le dice un techo a otro? —¡Techo de menos! 🏠❤️',
+      '—¿Cuál es el colmo de un electricista? —Que su mujer se llame Luz y sus hijos le sigan la corriente. ⚡😂',
+      '—¿Qué le dice un pez a otro? —¡Nada, nada! 🐟😄',
+      '—¿Qué hace un ordenador cuando tiene frío? —¡Cierra Windows! 💻🤣'
+    ]
+  }},
+  responder:{ name:'Responder', icon:'↩️', groups:{
+    'Rápidas':[
+      '👍👍👍',
+      'Recibido ✅ gracias 🙏👍👍🙏✅',
+      'Gracias 🙏🙏🙏🙏🙏🥰🙏🙏🙏🙏🙏',
+      'Vale 👌 perfecto 👍👍👍👍👍👌',
+      'Amén 🙏🙏🙏🙏🙏🥰🙏🙏🙏🙏🙏',
+      '10 minutos ⏰⏰⏰',
+      'Llamo enseguida 😘📞😘',
+      'Ahora escribo ✍️📱👍📱✍️'
+    ],
+    'Cariñosas':[
+      'Un abrazo 🥰🍀💕😘😊😘💕🍀🥰',
+      'Yo también 😍❤️😍',
+      'Besitos 😘😘😘😘😘🥰😘😘😘😘😘',
+      'Abrazos y besos 🤗😘🤗',
+      '🍀🍀🍀🍀🍀',
+      '😍😍😍😍😍',
+      '🥰🥰🥰🥰🥰',
+      'Igualmente ❤️🙏🥰😘😊😘🥰🙏❤️'
+    ],
+    'Ánimo':[
+      '¡Ánimo, tú puedes! 💪🔥👏🔥💪',
+      'Mucha suerte, de verdad, campeón 🍀🤞🌟🤞🍀',
+      '¡Enhorabuena! 🎉👏🥳🙌🥰🙌🥳👏🎉',
+      'Te mando un abrazo lleno de cariño 🤗💕🙏💕🤗',
+      'Me alegro muchísimo 😍🙌🎉🙌😍',
+      'Cuenta conmigo para lo que sea 🤝💪❤️💪🤝',
+      'Qué alegría tan grande me das 🎉😍👏😍🎉',
+      'Seguro que saldrá genial ✨🙌😊🙌✨'
+    ]
+  }}
+};
+
+/* ---------- PADRES / ABUELOS (personalizable) ---------- */
+const WHO_LIST = ['Mamá','Papá','Mamá y Papá','Abuelita','Abuelito','Abuelitos'];
+const WHO = {
+  'Mamá':        { icon:'👩‍👧',  pl:false },
+  'Papá':        { icon:'👨‍👧',  pl:false },
+  'Mamá y Papá': { icon:'👨‍👩‍👧', pl:true },
+  'Abuelita':    { icon:'👵',    pl:false },
+  'Abuelito':    { icon:'👴',    pl:false },
+  'Abuelitos':   { icon:'👵👴',  pl:true }
+};
+/* {n} = nombre · [singular|plural] = concordancia */
+function fill(t, w){
+  const i = WHO[w];
+  const base = t.replace(/\[([^\]|]*)\|([^\]]*)\]/g, (m, x, y) => i.pl ? y : x);
+  const n = disp(w);
+  const make = x => base.replace(/\{n\}/g, () => x);
+  const out = make(n);
+  if(!hasFour(out)) return out;
+  return ['mi ' + n, 'mi querido ' + n].map(make).find(x => !hasFour(x)) || out;
+}
+
+/* ---------- ESTADO ---------- */
+const ORDER = ['padres','familia','mujer','amigos','responder'];
+let cat = 'padres';
+let who = WHO[store_get('whatpro_who','Mamá')] ? store_get('whatpro_who','Mamá') : 'Mamá';
+let group = 'Buenos días';
+let ddOpen = false; /* false | 'padres' | 'familia' | 'amigos' | 'mujer' */
+let names = store_get('whatpro_names', {}); /* nombres personalizados de Padres/Abuelos */
+if(!names || typeof names !== 'object' || Array.isArray(names)) names = {};
+const disp = w => names[w] || w;
+let fam = String(store_get('whatpro_familia','') || ''); /* nombre de la familia */
+let love = String(store_get('whatpro_pareja','') || ''); /* nombre de la pareja */
+/* nombres de "Otros": uno para la persona y otro para el grupo */
+const otherNames = {
+  sing: String(store_get('whatpro_other_sing','') || ''),
+  plur: String(store_get('whatpro_other_plur','') || '')
+};
+/* ¿alguna frase (o el mensaje entero) tiene 4 palabras? */
+const countWords = t => (t.match(/[\p{L}\p{N}]+/gu) || []).length;
+const hasFour = t => [t].concat(t.split(/[\p{Extended_Pictographic}️‍.!?¡¿]+/u)).some(x => countWords(x) === 4);
+/* pone el nombre antes del primer emoji, sin dejar frases de 4 palabras */
+function addName(t, name){
+  if(!name) return t;
+  t = t.replace(/, chicos(?= )/, ''); /* con nombre, «chicos» sobra */
+  const i = t.search(/\p{Extended_Pictographic}/u);
+  const head = (i < 0 ? t : t.slice(0, i)).trim();
+  const tail = i < 0 ? '' : ' ' + t.slice(i);
+  const end = (head.match(/[!?.]+$/) || [''])[0];
+  const low = t.replace(/\p{L}/u, c => c.toLowerCase());
+  const options = [
+    head.slice(0, head.length - end.length) + ', ' + name + end + tail,
+    'Hola ' + name + ', ' + low,
+    'Oye, hola ' + name + ', ' + low
+  ];
+  return options.find(o => !hasFour(o)) || options[0];
+}
+/* en Pareja el nombre sustituye a «amor»; si una frase queda en 4 palabras se usa «mi Nombre» */
+function withName(t){
+  if(!love) return t;
+  const put = n => t.replace(/(mi )?\bamor\b/gi, () => n);
+  const out = put(love);
+  return hasFour(out) ? put('mi ' + love) : out;
+}
+/* en Familia el nombre sustituye a «familia» / «la familia» */
+function withFam(t){
+  if(!fam) return t;
+  const put = n => t.replace(/\b(la )?familia\b/gi, () => n);
+  const out = put(fam);
+  if(!hasFour(out)) return out;
+  return ['mi ' + fam, 'querida ' + fam].map(put).find(x => !hasFour(x)) || out;
+}
+const NUMS = { sing:{ icon:'👤', label:'Singular' }, plur:{ icon:'👥', label:'Plural' } };
+let num = store_get('whatpro_num','sing') === 'plur' ? 'plur' : 'sing';
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v===null? d : JSON.parse(v);}catch(e){return d;} },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+function store_get(k, d){ try{ const v = localStorage.getItem(k); return v===null? d : JSON.parse(v);}catch(e){return d;} }
+
+/* clave efectiva: en "Padres" cada persona (Mamá, Papá, Abuelita…) tiene sus propios datos */
+const ck = () => cat === 'padres' ? 'padres.' + who : cat;
+const phoneKey  = c => 'zapmimo_phone_' + c;
+const groupsKey = c => 'whatpro_groups_' + c;
+const msgsKey   = (c,g) => 'whatpro_msgs_' + c + '::' + g;
+const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+/* ---------- MIGRACIONES ---------- */
+(function migrate(){
+  const firstGroup = c => (c==='madre' || c==='padre') ? 'Buenos días' : Object.keys(DATA[c].groups)[0];
+  /* 1) mensajes propios de la primera versión */
+  ['madre','padre','familia','mujer','amigos','responder'].forEach(c=>{
+    const old = store.get('zapmimo_custom_' + c, []);
+    if(old.length){
+      const k = msgsKey(c, firstGroup(c));
+      store.set(k, old.concat(store.get(k, [])));
+    }
+    store.del('zapmimo_custom_' + c);
+  });
+  /* 2) Mamá y Papá separados → categoría Padres */
+  const OLD = { madre:'Mamá', padre:'Papá' };
+  Object.keys(OLD).forEach(oc=>{
+    const nk = 'padres.' + OLD[oc];
+    const ph = store.get(phoneKey(oc), null);
+    if(ph !== null && store.get(phoneKey(nk), null) === null) store.set(phoneKey(nk), ph);
+    store.del(phoneKey(oc));
+    const gl = store.get(groupsKey(oc), []);
+    if(gl.length) store.set(groupsKey(nk), store.get(groupsKey(nk), []).concat(gl));
+    store.del(groupsKey(oc));
+    ['Buenos días','Buenas noches','Día a día'].concat(gl).forEach(g=>{
+      const m = store.get(msgsKey(oc, g), []);
+      if(m.length) store.set(msgsKey(nk, g), m.concat(store.get(msgsKey(nk, g), [])));
+      store.del(msgsKey(oc, g));
+    });
+  });
+  /* 3) grupo "Ocupado" de Responder ya no existe: sus mensajes propios pasan a "Rápidas" */
+  const oc = store.get(msgsKey('responder','Ocupado'), []);
+  if(oc.length) store.set(msgsKey('responder','Rápidas'), oc.concat(store.get(msgsKey('responder','Rápidas'), [])));
+  store.del(msgsKey('responder','Ocupado'));
+})();
+
+/* ---------- ENVÍO ---------- */
+function digits(s){ return (s||'').replace(/\D/g,''); }
+
+function sendWhatsApp(text){
+  text = (text||'').trim();
+  if(!text){ toast('Escribe o elige un mensaje primero'); return; }
+  const phone = digits($('phone').value);
+  const q = (phone ? 'phone=' + phone + '&' : '') + 'text=' + encodeURIComponent(text);
+
+  if(isMobile){
+    window.location.href = 'whatsapp://send?' + q;
+    setTimeout(() => {
+      if(!document.hidden){
+        window.location.href = 'https://wa.me/' + (phone||'') + '?text=' + encodeURIComponent(text);
+      }
+    }, 1800);
+  } else {
+    window.open('https://web.whatsapp.com/send?' + q, 'zapmimo_whatsapp_web');
+  }
+  toast(phone ? 'Abriendo el chat… pulsa Enviar ➤' : 'Elige el contacto en WhatsApp y pulsa Enviar ➤');
+}
+
+/* ---------- INTERFAZ ---------- */
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+const catName = id => id === 'padres' ? disp(who) : id === 'familia' && fam ? fam : id === 'mujer' && love ? love : id === 'amigos' ? (otherNames[num] || DATA[id].name + ' (' + NUMS[num].label + ')') : DATA[id].name;
+const agree = (t, pl) => t.replace(/\[([^\]|]*)\|([^\]]*)\]/g, (m, x, y) => pl ? y : x);
+const catIcon = id => id === 'padres' ? WHO[who].icon : DATA[id].icon;
+
+function presetGroups(c){
+  const out = {};
+  if(c === 'amigos'){
+    Object.keys(DATA.amigos.groups).forEach(g => { out[g] = DATA.amigos.groups[g].map(t => addName(agree(t, num === 'plur'), otherNames[num])); });
+    return out;
+  }
+  if(c === 'familia'){
+    Object.keys(DATA.familia.groups).forEach(g => {
+      out[g] = DATA.familia.groups[g].map(t => withFam(agree(t, num === 'plur')));
+    });
+    return out;
+  }
+  if(c === 'mujer'){
+    Object.keys(DATA.mujer.groups).forEach(g => { out[g] = DATA.mujer.groups[g].map(withName); });
+    return out;
+  }
+  if(c !== 'padres') return DATA[c].groups;
+  Object.keys(DATA.padres.tpl).forEach(g => { out[g] = DATA.padres.tpl[g].map(t => fill(t, who)); });
+  return out;
+}
+
+function customGroups(){ return store.get(groupsKey(ck()), []); }
+function groupNames(){ return Object.keys(presetGroups(cat)).concat(customGroups()); }
+function isCustomGroup(g){ return customGroups().indexOf(g) !== -1; }
+
+function loadPhone(){ $('phone').value = store.get(phoneKey(ck()), ''); }
+
+function addGroup(name){
+  name = String(name || '').trim();
+  if(!name){ toast('Escribe un nombre para el grupo'); return false; }
+  if(groupNames().some(g => g.toLowerCase() === name.toLowerCase())){
+    toast('Ya existe un grupo con ese nombre'); return false;
+  }
+  const key = groupsKey(ck());
+  const list = customGroups().filter(g => typeof g === 'string');
+  list.push(name);
+  store.set(key, list);
+
+  // Comprueba que el navegador ha guardado realmente el grupo.
+  const saved = store.get(key, []);
+  if(!Array.isArray(saved) || !saved.includes(name)){
+    toast('No se pudo guardar. Comprueba el almacenamiento del navegador.');
+    return false;
+  }
+  group = name;
+  ddOpen = false;
+  render();
+  toast('Grupo creado ✅');
+  return true;
+}
+
+function deleteGroup(){
+  if(!isCustomGroup(group)) return;
+  if(!confirm('¿Borrar el grupo "' + group + '" y todos sus mensajes?')) return;
+  store.set(groupsKey(ck()), customGroups().filter(g => g !== group));
+  store.del(msgsKey(ck(), group));
+  group = groupNames()[0]; render(); toast('Grupo borrado');
+}
+
+function saveMsg(text){
+  text = (text||'').trim();
+  if(!text){ toast('Escribe un mensaje primero'); return false; }
+  const list = store.get(msgsKey(ck(), group), []);
+  list.unshift(text); store.set(msgsKey(ck(), group), list);
+  toast('Guardado arriba en "' + group + '" ✅');
+  return true;
+}
+
+function renderTabs(){
+  const cats = $('cats'); cats.innerHTML = '';
+  ORDER.forEach(id=>{
+    const b = document.createElement('button');
+    b.className = 'tab' + (id===cat ? ' active':'');
+    if(id === 'padres' || id === 'familia' || id === 'amigos' || id === 'mujer'){
+      const wrap = document.createElement('div'); wrap.className = 'dd';
+      b.textContent = catIcon(id) + ' ' + catName(id) + ' ▾';
+      b.setAttribute('aria-haspopup','listbox'); b.setAttribute('aria-expanded', ddOpen === id ? 'true' : 'false');
+      b.onclick = e => {
+        e.stopPropagation();
+        if(cat !== id){ cat = id; group = groupNames()[0]; loadPhone(); ddOpen = id; }
+        else ddOpen = ddOpen === id ? false : id;
+        render();
+      };
+      wrap.appendChild(b);
+      if(ddOpen === id){
+        const menu = document.createElement('div'); menu.className = 'dd-menu'; menu.setAttribute('role','listbox');
+        const options = id === 'padres'
+          ? WHO_LIST.map(w => ({ key:w, text:WHO[w].icon + ' ' + disp(w), sel:w === who }))
+              .concat([{ key:'rename', text:'✏️ Cambiar nombre de «' + disp(who) + '»', sel:false }])
+              .concat(names[who] ? [{ key:'rename-clear', text:'✖ Volver a «' + who + '»', sel:false }] : [])
+          : id === 'familia'
+          ? [{ key:'set', text:'✏️ ' + (fam ? 'Cambiar nombre' : 'Poner nombre'), sel:false }]
+              .concat(fam ? [{ key:'clear', text:'✖ Volver a «familia»', sel:false }] : [])
+          : id === 'mujer'
+          ? [{ key:'set', text:'✏️ ' + (love ? 'Cambiar nombre' : 'Poner nombre'), sel:false }]
+              .concat(love ? [{ key:'clear', text:'✖ Volver a «amor»', sel:false }] : [])
+          : Object.keys(NUMS).map(n => ({ key:n, text:NUMS[n].icon + ' ' + NUMS[n].label + ' · ' + (otherNames[n] || (n === 'sing' ? 'una persona' : 'un grupo')), sel:n === num }))
+              .concat([
+                { key:'name-sing', text:'✏️ Nombre de la persona', sel:false },
+                { key:'name-plur', text:'✏️ Nombre del grupo', sel:false }
+              ])
+              .concat(otherNames[num] ? [{ key:'name-clear', text:'✖ Quitar «' + otherNames[num] + '»', sel:false }] : []);
+        options.forEach(opt=>{
+          const o = document.createElement('button');
+          o.className = 'dd-item' + (opt.sel ? ' sel' : '');
+          o.textContent = opt.text;
+          o.onclick = e => {
+            e.stopPropagation();
+            if(id === 'padres'){
+              if(opt.key === 'rename-clear'){ delete names[who]; store.set('whatpro_names', names); }
+              else if(opt.key === 'rename'){
+                const name = prompt('Nombre para «' + who + '» (ej. Mami, Yaya, Papá Juan):', disp(who));
+                if(name !== null){
+                  const v = name.trim().slice(0, 30);
+                  if(v && v !== who) names[who] = v; else delete names[who];
+                  store.set('whatpro_names', names);
+                }
+              }
+              else { who = opt.key; store.set('whatpro_who', who); }
+            }
+            else if(id === 'familia'){
+              if(opt.key === 'clear'){ fam = ''; store.del('whatpro_familia'); }
+              else {
+                const name = prompt('Nombre de la familia (ej. Familia García, Los primos):', fam);
+                if(name !== null){ fam = name.trim().slice(0, 30); store.set('whatpro_familia', fam); }
+              }
+            }
+            else if(id === 'amigos'){
+              if(opt.key === 'name-clear'){ otherNames[num] = ''; store.del('whatpro_other_' + num); }
+              else if(opt.key.indexOf('name-') === 0){
+                const n = opt.key.slice(5);
+                const name = prompt(n === 'sing' ? 'Nombre de la persona:' : 'Nombre del grupo:', otherNames[n]);
+                if(name !== null){
+                  otherNames[n] = name.trim().slice(0, 30); store.set('whatpro_other_' + n, otherNames[n]);
+                  num = n; store.set('whatpro_num', num);
+                }
+              }
+              else { num = opt.key; store.set('whatpro_num', num); }
+            }
+            else if(opt.key === 'clear'){ love = ''; store.del('whatpro_pareja'); }
+            else {
+              const name = prompt('Nombre de tu pareja:', love);
+              if(name !== null){ love = name.trim().slice(0, 30); store.set('whatpro_pareja', love); }
+            }
+            ddOpen = false;
+            if(groupNames().indexOf(group) === -1) group = groupNames()[0];
+            loadPhone(); render();
+          };
+          menu.appendChild(o);
+        });
+        wrap.appendChild(menu);
+      }
+      cats.appendChild(wrap);
+      const m = wrap.querySelector('.dd-menu');
+      if(m && m.getBoundingClientRect().right > document.documentElement.clientWidth - 8) m.classList.add('right');
+    } else {
+      b.textContent = catIcon(id) + ' ' + catName(id);
+      b.onclick = ()=>{ cat = id; ddOpen = false; group = groupNames()[0]; loadPhone(); render(); };
+      cats.appendChild(b);
+    }
+  });
+  const gr = $('groups'); gr.innerHTML = '';
+  groupNames().forEach(g=>{
+    const b = document.createElement('button');
+    b.className = 'tab' + (g===group ? ' active':'');
+    b.textContent = g;
+    b.onclick = ()=>{ group = g; ddOpen = false; render(); };
+    gr.appendChild(b);
+  });
+  const add = document.createElement('button');
+  add.className = 'tab add'; add.textContent = '＋ Nuevo'; add.title = 'Crear un grupo nuevo';
+  add.setAttribute('aria-expanded', 'false');
+  add.onclick = ()=>{
+    const existing = gr.querySelector('.group-create');
+    if(existing){ existing.remove(); add.setAttribute('aria-expanded','false'); return; }
+    const form = document.createElement('div');
+    form.className = 'group-create';
+    const inp = document.createElement('input');
+    inp.type = 'text'; inp.maxLength = 40; inp.placeholder = 'Nombre del grupo';
+    inp.setAttribute('aria-label','Nombre del nuevo grupo');
+    const create = document.createElement('button'); create.type = 'button'; create.textContent = 'Crear';
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = 'Cancelar'; cancel.className = 'cancel';
+    const submit = ()=>{
+      if(addGroup(inp.value)) return;
+      inp.focus();
+    };
+    create.onclick = submit;
+    inp.addEventListener('keydown', e=>{
+      if(e.key === 'Enter'){ e.preventDefault(); submit(); }
+      if(e.key === 'Escape'){ form.remove(); add.setAttribute('aria-expanded','false'); }
+    });
+    cancel.onclick = ()=>{ form.remove(); add.setAttribute('aria-expanded','false'); };
+    form.append(inp, create, cancel);
+    gr.appendChild(form);
+    add.setAttribute('aria-expanded','true');
+    inp.focus();
+  };
+  gr.appendChild(add);
+}
+
+function addMsg(container, text, mine, idx){
+  const row = document.createElement('div'); row.className = 'msg' + (mine ? ' mine' : '');
+  const t = document.createElement('div'); t.className = 'txt'; t.textContent = text;
+  t.title = 'Toca para editar abajo';
+  t.onclick = ()=>{ $('composer').value = text; $('composer').focus(); window.scrollTo({top:0,behavior:'smooth'}); };
+  const go = document.createElement('button'); go.className = 'go'; go.textContent = 'Enviar ➤';
+  go.onclick = ()=> sendWhatsApp(text);
+  row.appendChild(t);
+  if(mine){
+    const d = document.createElement('button'); d.className='del'; d.textContent='✕'; d.title='Borrar';
+    d.onclick = ()=>{
+      const list = store.get(msgsKey(ck(), group), []); list.splice(idx,1); store.set(msgsKey(ck(), group), list); renderList();
+    };
+    row.appendChild(d);
+  }
+  row.appendChild(go);
+  container.appendChild(row);
+}
+
+function renderList(){
+  const box = $('list'); box.innerHTML = '';
+
+  const head = document.createElement('div'); head.className = 'list-head';
+  const h = document.createElement('h2'); h.textContent = catIcon(cat) + ' ' + catName(cat) + ' · ' + group;
+  head.appendChild(h);
+  const btns = document.createElement('div'); btns.className = 'head-btns';
+  if(isCustomGroup(group)){
+    const del = document.createElement('button'); del.className = 'small-del'; del.textContent = '🗑 Borrar grupo';
+    del.onclick = deleteGroup; btns.appendChild(del);
+  }
+  const plus = document.createElement('button'); plus.className = 'plus'; plus.textContent = '+';
+  plus.title = 'Añadir mensaje propio'; plus.setAttribute('aria-label','Añadir mensaje propio');
+  btns.appendChild(plus);
+  head.appendChild(btns);
+  box.appendChild(head);
+
+  const addrow = document.createElement('div'); addrow.className = 'addrow';
+  const inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = 'Escribe tu mensaje (con emojis) y pulsa Guardar';
+  const ok = document.createElement('button'); ok.className = 'btn btn-gold'; ok.textContent = 'Guardar';
+  const doSave = ()=>{ if(saveMsg(inp.value)) renderList(); };
+  ok.onclick = doSave;
+  inp.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); doSave(); } });
+  addrow.appendChild(inp); addrow.appendChild(ok);
+  box.appendChild(addrow);
+  plus.onclick = ()=>{ addrow.classList.toggle('show'); if(addrow.classList.contains('show')) inp.focus(); };
+
+  const mine = store.get(msgsKey(ck(), group), []);
+  mine.forEach((m,i)=> addMsg(box, m, true, i));
+
+  const preset = presetGroups(cat)[group] || [];
+  preset.forEach(m => addMsg(box, m, false));
+
+  if(!mine.length && !preset.length){
+    const e = document.createElement('p'); e.className = 'empty';
+    e.textContent = 'Este grupo está vacío. Pulsa + para añadir tu primer mensaje.';
+    box.appendChild(e);
+  }
+}
+
+function renderHint(){
+  $('hint').textContent = isMobile
+    ? 'En el móvil se abre directamente la app de WhatsApp. Sin número, eliges el contacto dentro de WhatsApp.'
+    : 'En el ordenador se abre directamente WhatsApp Web. Sin número, eliges el contacto allí. WhatsApp siempre pide pulsar Enviar tú mismo.';
+}
+
+function render(){ renderTabs(); renderList(); renderHint(); }
+
+/* ---------- EVENTOS ---------- */
+$('sendMain').onclick = ()=> sendWhatsApp($('composer').value);
+$('copyBtn').onclick = async ()=>{
+  const v = $('composer').value; if(!v){ toast('Nada que copiar'); return; }
+  try{ await navigator.clipboard.writeText(v); toast('Mensaje copiado ✅'); }catch(e){ toast('No se pudo copiar'); }
+};
+$('saveCustom').onclick = ()=>{ if(saveMsg($('composer').value)) renderList(); };
+$('phone').addEventListener('input', ()=> store.set(phoneKey(ck()), $('phone').value));
+
+document.addEventListener('click', ()=>{ if(ddOpen){ ddOpen = false; render(); } });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && ddOpen){ ddOpen = false; render(); } });
+
+loadPhone();
+render();
+
+/* ---------- PWA: instalación y uso sin conexión ---------- */
+let deferredInstallPrompt = null;
+const installButton = document.getElementById('installApp');
+
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installButton.hidden = false;
+});
+installButton.addEventListener('click', async () => {
+  if(!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installButton.hidden = true;
+});
+window.addEventListener('appinstalled', () => {
+  installButton.hidden = true;
+  toast('What ya está instalada ❤️');
+});
+if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('No se pudo activar el modo sin conexión:', err));
+  });
+}
+
+</script>
+</body>
+</html>
