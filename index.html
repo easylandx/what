@@ -2056,15 +2056,26 @@ async function fetchAIMessage(strict){
   const night = group === 'Buenas noches';
   const bannedRe = en ? /\brest(s|ed|ing)?\b/i : /descans/i;
   const avoid = night ? (en ? ' Do NOT use the word "rest" (nor "rest well", "get some rest", "restful"); use other wishes such as sleep well, sweet dreams or good night.' : ' NO uses la palabra "descansar" ni sus formas (descanses, descansa, descanso); usa otros deseos como duerme bien, dulces sueños o buenas noches.') : '';
+  // Tres estilos de chiste; se elige uno al azar en cada clic
+  const HUMOR_STYLES = en ? [
+    'STYLE: SHORT PUN. One or two sentences at most, built on a clever wordplay (double meaning, sound-alike words or an unexpected twist on a word).',
+    'STYLE: SITUATIONAL. A bit longer (3 to 5 short sentences): set up an everyday scene or a tiny dialogue (a waiter, a doctor, two friends, a kid, a taxi driver...) and finish with an unexpected twist.',
+    'STYLE: ABSURD HUMOUR, the "bad but good" kind. One or two sentences with deadpan, nonsensical logic that is so silly it becomes funny.'
+  ] : [
+    'ESTILO: CORTO Y JUEGO DE PALABRAS. Una o dos frases como máximo, basado en un juego de palabras ingenioso (doble sentido, palabras que suenan igual o un giro inesperado con el significado de una palabra).',
+    'ESTILO: DE SITUACIÓN. Un poco más largo (de 3 a 5 frases cortas): plantea una escena cotidiana o un pequeño diálogo (un camarero, un médico, dos amigos, un niño, un taxista...) y remata con un giro final inesperado.',
+    'ESTILO: HUMOR ABSURDO, de los "malos pero buenos". Una o dos frases con una lógica disparatada y dicha muy en serio, tan absurda que acaba teniendo gracia.'
+  ];
+  const hStyle = isHumor ? HUMOR_STYLES[Math.floor(Math.random()*HUMOR_STYLES.length)] : '';
   const system = isHumor
     ? (en
-      ? 'You are a funny friend who tells short, clean, family-friendly jokes to send on WhatsApp, in English. Reply with ONLY the joke: a setup and a punchline (a question and its answer, or a one-liner), 1 to 3 short sentences, ending with 1 to 2 laughing emojis. It must be an actual joke with a punchline, not a greeting or a kind message. No quotes, no markdown, no preface, no explanations.'
-      : 'Eres un amigo gracioso que cuenta chistes cortos, limpios y aptos para toda la familia para enviar por WhatsApp, en español de España. Responde SOLO con el chiste: planteamiento y remate (pregunta y respuesta, o una frase), de 1 a 3 frases cortas, terminando con 1 o 2 emojis de risa. Tiene que ser un chiste de verdad con remate, no un saludo ni un mensaje cariñoso. Sin comillas, sin markdown, sin introducción, sin explicaciones.')
+      ? 'You are a very witty comedian who writes original jokes to send on WhatsApp, in English. Reply with ONLY the joke: no quotes, no markdown, no preface, no explanation. It must be a real joke with a surprising punchline, clean and family-friendly. Avoid overused classic jokes everyone already knows and never add a moral. End with 1 or 2 laughing emojis.'
+      : 'Eres un humorista con mucha gracia que escribe chistes originales para enviar por WhatsApp, en español de España. Responde SOLO con el chiste: sin comillas, sin markdown, sin introducción y sin explicaciones. Tiene que ser un chiste de verdad con un remate sorprendente, limpio y apto para toda la familia. Evita los chistes manidos que todo el mundo conoce y no añadas moraleja. Termina con 1 o 2 emojis de risa.')
     : (en
       ? 'You write short, warm, ready-to-send WhatsApp messages in English. Reply with ONLY the message text: 1 to 3 short sentences, natural and friendly, with 1 to 3 fitting emojis. No quotes, no markdown, no preface, no explanations.'
       : 'Escribes mensajes de WhatsApp cortos, cálidos y listos para enviar, en español de España. Responde SOLO con el texto del mensaje: de 1 a 3 frases cortas, naturales y cariñosas, con 1 a 3 emojis adecuados. Sin comillas, sin markdown, sin introducción, sin explicaciones.');
   const user = isHumor
-    ? (en ? 'Tell me a new, original, funny joke (not a classic everyone knows). ' : 'Cuéntame un chiste nuevo, original y gracioso (que no sea un clásico muy conocido). ')
+    ? (en ? 'Tell me a new, original and really funny joke (not a classic everyone knows). ' : 'Cuéntame un chiste nuevo, original y muy gracioso (que no sea un clásico muy conocido). ') + hStyle
       + (en ? ' Write it entirely in English.' : ' Escríbelo completamente en español.')
     + (strict ? (en ? ' IMPORTANT: your previous answer was in the wrong language. Use ONLY English.' : ' IMPORTANTE: tu respuesta anterior estaba en el idioma equivocado. Usa SOLO español, nada de inglés.') : '')
     + ' (#' + Math.floor(Math.random()*1e6) + ')'
@@ -2101,7 +2112,7 @@ async function fetchAIMessage(strict){
       const sp = looksSpanish(a);
       if((!en && !sp) || (en && /[¿¡ñáéíóú]/i.test(a)) || (night && bannedRe.test(a))) return fetchAIMessage(true);
     }
-    return a.length>600 ? a.slice(0,597).replace(/\s+\S*$/,'…') : a;
+    return a.length>700 ? a.slice(0,697).replace(/\s+\S*$/,'…') : a;
   }catch(e){
     if(e && e.name==='AbortError') throw new Error('timeout');
     throw e;
