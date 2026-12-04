@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#00C853">
+<meta property="og:type" content="website">
+<meta name="description" content="Mensajes preparados para compartir cariño, saludos y buenos momentos por WhatsApp con un toque.">
+<meta property="og:site_name" content="What">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="What">
+<meta property="og:description" content="Mensajes preparados para compartir cariño, saludos y buenos momentos por WhatsApp con un toque.">
+<meta property="og:url" content="https://easylandx.github.io/what/">
+<meta property="og:image" content="https://easylandx.github.io/what/icon-512.png?v=2">
+<meta property="og:image:secure_url" content="https://easylandx.github.io/what/icon-512.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Icono de What">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="What">
+<meta name="twitter:description" content="Mensajes preparados para compartir cariño, saludos y buenos momentos por WhatsApp con un toque.">
+<meta name="twitter:image" content="https://easylandx.github.io/what/icon-512.png?v=2">
+<link rel="manifest" href="what.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="What">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>What</title>
+<style>
+  :root{
+    --bg:#0B6E6E;
+    --bg-dark:#084F55;
+    --card:#FFFFFF;
+    --ink:#10302F;
+    --muted:#4E6B69;
+    --gold:#D4AF37;
+    --gold-light:#F0C040;
+    --gold-deep:#C9A84C;
+    --wa:#1FA855;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    line-height:1.45;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding-left:16px;padding-right:16px}
+  header{padding-top:28px;padding-bottom:14px;text-align:center;color:#fff}
+  .share-top{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 auto;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#F4FF00;border-radius:50%;cursor:pointer;padding:0;z-index:2}
+  .share-top svg{width:20px;height:20px;display:block;filter:drop-shadow(0 0 3px rgba(244,255,0,.85))}
+  .share-top:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .help-top{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 auto;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:50%;cursor:pointer;padding:0;z-index:2;font:inherit;font-weight:800;font-size:1.05rem;line-height:1}
+  .help-top:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .help-ov{position:fixed;left:0;top:0;right:0;bottom:0;z-index:100;background:rgba(8,40,43,.72);display:none;align-items:center;justify-content:center;padding-left:14px;padding-right:14px;padding-top:14px;padding-bottom:14px}
+  .help-ov.show{display:flex}
+  .help-box{background:#fff;color:var(--ink);border:2px solid var(--gold);border-radius:16px;width:100%;max-width:560px;max-height:100%;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+  .help-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;padding-bottom:10px;padding-left:18px;padding-right:14px;border-bottom:1px solid #E3EEEC}
+  .help-head h2{font-size:1.15rem}
+  .help-x{background:var(--gold);color:var(--ink);border:none;border-radius:999px;width:34px;height:34px;font-size:1.1rem;font-weight:700;cursor:pointer;flex:0 0 auto}
+  .help-body{overflow-y:auto;padding-top:6px;padding-bottom:16px;padding-left:18px;padding-right:18px;-webkit-overflow-scrolling:touch}
+  .help-body h3{font-size:.98rem;margin-top:14px;margin-bottom:3px;color:var(--bg)}
+  .help-body p{font-size:.93rem;color:var(--ink)}
+  .brand{display:flex;align-items:center;justify-content:center;gap:12px;position:relative}
+  .brand-home{display:flex;align-items:center;flex:0 0 auto}
+  .brand-what{display:flex;align-items:center;gap:12px;flex:0 0 auto;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .brand-what:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:12px}
+  @media(max-width:420px){.brand-what{gap:8px}}
+  .brand-icon{width:54px;height:54px;border-radius:14px;object-fit:cover;display:block}
+  header h1{font-size:2.2rem;letter-spacing:.5px}
+  header h1 span{color:var(--gold-light)}
+  .install-app{margin-top:12px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:650;cursor:pointer}
+  .install-app[hidden]{display:none}
+  .ios-help{margin-top:10px;font-size:.84rem;color:#DFF3F0;max-width:420px;margin-left:auto;margin-right:auto}
+  .ios-help[hidden]{display:none}
+  .header-tools{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px;min-height:0}
+  .lang-toggle{position:static;transform:none;display:inline-flex;align-items:center;gap:6px;margin-left:2px;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 9px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;z-index:2;flex:0 0 auto}
+  .lang-toggle svg{width:22px;height:15px;display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  @media(max-width:420px){.brand{justify-content:center;gap:8px}.brand h1{font-size:1.9rem}.lang-toggle{font-size:.76rem;padding:6px 7px}.brand-icon{width:44px;height:44px}}
+  .lang-toggle:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  header p{color:#DFF3F0;margin-top:4px}
+  .gold-line{height:3px;background:var(--gold);border-radius:3px;margin:12px auto 0;width:90px}
+
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:6px}
+  .tab{
+    border:2px solid var(--gold);background:var(--bg-dark);color:#fff;
+    padding:8px 14px;border-radius:999px;font-size:.95rem;cursor:pointer;
+  }
+  .tab.active{background:var(--gold);color:var(--ink);font-weight:700}
+  .subtabs .tab{border-width:1px;font-size:.88rem;padding:6px 12px;background:transparent}
+  .subtabs .tab.active{background:var(--gold-light)}
+  .dd{position:relative}
+  .dd-menu{
+    position:absolute;top:calc(100% + 6px);left:0;z-index:20;min-width:200px;max-width:calc(100vw - 32px);
+    background:#fff;border:2px solid var(--gold);border-radius:12px;padding:6px;
+    box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:2px;
+  }
+  .dd-menu.right{left:auto;right:0}
+  .dd-item{background:#fff;border:none;border-radius:8px;padding:10px 12px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+  .dd-item:hover{background:#FFF8DD}
+  .dd-item.sel{background:#FFF3C4;font-weight:700}
+  .subtabs .tab.add{border-style:dashed;color:var(--gold-light);font-weight:700}
+  .group-create{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:10px}
+  .group-create input{width:180px;max-width:55vw;padding:8px 10px;border:1px solid var(--gold);border-radius:999px;font:inherit}
+  .group-create button{border:1px solid var(--gold);border-radius:999px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer;background:var(--gold);color:var(--ink)}
+  .group-create .cancel{background:transparent;color:var(--gold-light)}
+  .group-create select{padding:8px 10px;border:1px solid var(--gold);border-radius:999px;font:inherit;background:#fff;color:var(--ink)}
+  #cats .tab{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .dragging-src{opacity:.35}
+  .tab-ghost{position:fixed;z-index:60;margin:0;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.35);transform:scale(1.06);white-space:nowrap}
+  body.reordering,body.reordering *{cursor:grabbing!important}
+  .person-form{flex-basis:100%;padding-left:0;padding-right:0}
+  .top-data-tools{display:inline-flex;align-items:center;gap:5px;margin-left:2px}
+  .top-data-tools .btn{font-size:.9rem;line-height:1.45;padding:8px 14px;border-radius:999px;white-space:nowrap;font-weight:700;background:var(--bg-dark);color:#fff;border:2px solid var(--gold)}
+  .danger-btn{background:#fff;color:#a33;border:1.5px solid #a33}
+  .import-ov{position:fixed;inset:0;z-index:110;background:rgba(8,40,43,.76);display:none;align-items:center;justify-content:center;padding:14px}
+  .import-ov.show{display:flex}
+  .import-box{background:#fff;color:var(--ink);border:2px solid var(--gold);border-radius:16px;width:100%;max-width:560px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+  .import-body{overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch}
+  .import-body p{font-size:.9rem;color:var(--muted);margin-bottom:10px}
+  .import-drop{display:flex;align-items:center;justify-content:center;min-height:58px;width:100%;padding:12px;border:1.5px dashed var(--gold);border-radius:10px;background:#FFFCF1;color:var(--ink);font-weight:650;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}
+  .import-drop.dragover{background:#FFF1C2;border-color:var(--bg);border-style:solid}
+  .import-drop input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .import-select-all{display:flex;align-items:center;gap:9px;padding:10px 11px;margin-top:12px;border:1px solid #D7E5E3;border-radius:9px;background:#F7FAF9;font-size:.9rem;font-weight:700}
+  .import-select-all[hidden]{display:none}
+  .import-field{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+  .import-field input{width:90px;padding:8px;border:1px solid #B9CFCC;border-radius:8px;font:inherit}
+  .import-preview{max-height:42vh;overflow:auto;border:1px solid #D7E5E3;border-radius:10px;margin-top:12px}
+  .import-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-bottom:1px solid #E8F0EF;font-size:.9rem}
+  .import-item:last-child{border-bottom:0}
+  .import-item input,.import-select-all input{width:17px;height:17px;flex:0 0 auto;accent-color:var(--wa)}
+  .import-item span{min-width:0;overflow-wrap:anywhere}
+  .import-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+  .import-status{font-size:.85rem;margin-top:8px;color:var(--muted)}
+  .tab.add-person{border-style:dashed;color:var(--gold-light);font-weight:700;font-size:1.1rem;padding-left:16px;padding-right:16px}
+  .finder{display:flex;align-items:center;gap:8px;padding-top:10px}
+  .finder[hidden]{display:none}
+  .finder-box{position:relative;flex:1;min-width:0}
+  .finder-box input{width:100%;padding:9px 38px 9px 16px;border:2px solid var(--gold);border-radius:999px;font:inherit;font-size:.95rem;background:#fff;color:var(--ink)}
+  .finder-box input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .finder-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:none;border-radius:50%;background:var(--gold);color:var(--ink);font-size:.85rem;font-weight:700;line-height:1;cursor:pointer;padding:0}
+  .finder-x[hidden],.finder-fav[hidden],.finder-info[hidden]{display:none}
+  .finder-fav{flex:0 0 auto;border:2px solid var(--gold);background:var(--bg-dark);color:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:.95rem;cursor:pointer}
+  .finder-fav.active{background:var(--gold);color:var(--ink);font-weight:700}
+  .finder-info{color:#DFF3F0;font-size:.82rem;padding-left:8px;padding-top:4px}
+  /* botones de acción: colores propios para distinguirlos de las pastillas */
+  #cats .tab.add-person{background:#fff;color:#0B6E6E;border-color:#fff;border-style:solid;font-weight:800}
+  .top-data-tools #importContacts{background:#CDE8FF;color:#10302F;border-color:#CDE8FF}
+  .export-opt{display:block;width:100%;text-align:left;margin-top:10px;padding:12px 14px;border:1.5px solid var(--gold);border-radius:12px;background:#FFFCF1;color:var(--ink);font:inherit;cursor:pointer}
+  .export-opt:first-child{margin-top:0}
+  .export-opt:hover,.export-opt:focus-visible{background:#FFF1C2}
+  .export-opt strong{display:block}
+  .export-opt span{display:block;font-size:.85rem;color:var(--muted);margin-top:2px}
+  .top-data-tools #exportContacts{background:#CDEFD8;color:#10302F;border-color:#CDEFD8}
+  .top-data-tools #resetAll{background:#FFD9D6;color:#9B2222;border-color:#FFD9D6}
+
+  .panel{
+    background:var(--card);border:2px solid var(--gold);border-radius:14px;
+    padding:16px;margin-top:14px;
+  }
+  .panel h2{font-size:1.05rem;margin-bottom:10px}
+  textarea{
+    width:100%;min-height:96px;resize:vertical;padding:10px;border-radius:10px;
+    border:1.5px solid #B9CFCC;font:inherit;font-size:1.05rem;
+  }
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+  .row input{
+    flex:1;min-width:200px;padding:10px;border-radius:10px;border:1.5px solid #B9CFCC;font:inherit;
+  }
+  .btn{
+    border:none;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;
+  }
+  .btn-wa{background:var(--wa);color:#fff;flex:1;min-width:220px;font-size:1.05rem}
+  .btn-gold{background:var(--gold);color:var(--ink)}
+  .btn-line{background:#fff;color:var(--ink);border:1.5px solid var(--gold)}
+  .btn-ai-message{
+    flex:0 0 auto;min-width:132px;background:#F5FF00;color:#102020;
+    border:1.5px solid #E8F500;font-weight:850;letter-spacing:.2px;
+    box-shadow:0 0 7px rgba(245,255,0,.75),0 0 16px rgba(245,255,0,.45);
+    animation:aiNeonPulse 1.8s ease-in-out infinite;
+  }
+  .btn-ai-message:hover{background:#F5FF00;filter:brightness(1.08)}
+  .btn-ai-message:disabled{opacity:.7;cursor:wait;animation:none}
+  @keyframes aiNeonPulse{
+    0%,100%{box-shadow:0 0 5px rgba(245,255,0,.65),0 0 12px rgba(245,255,0,.35)}
+    50%{box-shadow:0 0 10px rgba(245,255,0,1),0 0 23px rgba(245,255,0,.75)}
+  }
+  @media(max-width:520px){
+    .compose-actions{gap:7px}
+    .btn-ai-message{min-width:112px;padding:11px 10px}
+    .btn-wa{min-width:0;flex:1}
+  }
+  @media(prefers-reduced-motion:reduce){.btn-ai-message{animation:none}}
+  .hint{font-size:.82rem;color:var(--muted);margin-top:8px}
+
+  .list-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
+  .list-head h2{margin:0}
+  .head-btns{display:flex;gap:8px}
+  .plus{
+    background:var(--gold);color:var(--ink);border:none;border-radius:999px;
+    width:38px;height:38px;font-size:1.5rem;font-weight:700;line-height:1;cursor:pointer;
+  }
+  .small-del{background:#fff;color:#a33;border:1.5px solid #a33;border-radius:999px;padding:6px 12px;font:inherit;font-size:.82rem;cursor:pointer}
+  .addrow{display:none;gap:8px;margin:8px 0 4px}
+  .addrow.show{display:flex}
+  .addrow input{flex:1;min-width:0;padding:10px;border-radius:10px;border:1.5px solid var(--gold);font:inherit}
+
+  .msg{
+    display:flex;gap:10px;align-items:center;justify-content:space-between;
+    border:1px solid #D7E5E3;border-radius:10px;padding:10px 12px;margin-top:8px;background:#FBFEFD;
+  }
+  .msg.mine{border-left:5px solid var(--gold);background:#FFFBEA}
+  .msg .txt{flex:1;cursor:pointer;word-break:break-word}
+  .msg .txt:hover{color:#0B6E6E}
+  .msg .go{
+    background:var(--wa);color:#fff;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:700;
+  }
+  .msg .del{background:none;border:none;color:#a33;cursor:pointer;font-size:1.1rem}
+  .sec-title{margin-top:16px;font-weight:700;color:var(--muted);font-size:.9rem}
+  .empty{color:var(--muted);font-size:.9rem;margin-top:8px}
+
+  #toast{
+    position:fixed;left:50%;bottom:20px;transform:translateX(-50%);
+    background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:opacity .25s;font-size:.9rem;max-width:90vw;text-align:center;
+  }
+  #toast.show{opacity:1}
+  footer{color:#DFF3F0;text-align:center;font-size:.8rem;padding-top:22px;padding-bottom:30px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <a class="brand-home" href="https://easylandx.github.io/" aria-label="EasyLandX">
+        <img src="./easyi.webp" alt="EasyLandX" class="brand-icon">
+      </a>
+      <a class="brand-what" href="https://easylandx.github.io/what/" title="What">
+        <img src="./icon-192.png" alt="" class="brand-icon">
+        <h1>What</h1>
+      </a>
+      <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch to English" title="Switch to English">
+        <svg id="langFlag" viewBox="0 0 60 40" role="img" aria-label="United Kingdom">
+          <clipPath id="flagClip"><rect width="60" height="40" rx="3"/></clipPath>
+          <g clip-path="url(#flagClip)">
+            <path fill="#012169" d="M0 0h60v40H0z"/>
+            <path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/>
+            <path stroke="#C8102E" stroke-width="3.2" d="M0 0l60 40M60 0L0 40"/>
+            <path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/>
+            <path stroke="#C8102E" stroke-width="7" d="M30 0v40M0 20h60"/>
+          </g>
+        </svg>
+        <span id="langLabel">English</span>
+      </button>
+      <button id="shareTop" class="share-top" type="button" aria-label="Compartir por WhatsApp" title="Compartir por WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>
+  </button>
+      <button id="helpTop" class="help-top" type="button" aria-label="Ayuda" title="Ayuda" aria-haspopup="dialog">?</button>
+    </div>
+    <div class="header-tools">
+      <button id="installApp" class="install-app" type="button" hidden>＋ Instalar app</button>
+      <p id="iosHelp" class="ios-help" hidden></p>
+    </div>
+    <div class="gold-line"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="finder" id="finder" hidden>
+    <div class="finder-box">
+      <input id="finderInput" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Buscar contacto o teléfono…" aria-label="Buscar contactos">
+      <button id="finderX" class="finder-x" type="button" aria-label="Borrar búsqueda" hidden>✕</button>
+    </div>
+    <button id="finderFav" class="finder-fav" type="button" aria-pressed="false" title="Mostrar solo favoritos" hidden>⭐</button>
+  </div>
+  <p class="finder-info" id="finderInfo" aria-live="polite" hidden></p>
+  <nav class="tabs" id="cats" aria-label="Categorías"></nav>
+  <nav class="tabs subtabs" id="groups" aria-label="Grupos"></nav>
+
+  <section class="panel">
+    <h2 id="composerTitle">✍️ Tu mensaje</h2>
+    <textarea id="composer" placeholder="Toca un mensaje de la lista o escribe el tuyo…"></textarea>
+    <div class="row">
+      <input id="phone" type="tel" inputmode="numeric" placeholder="Número con código de país (opcional) · ej. 34600111222">
+    </div>
+    <div class="row compose-actions">
+      <button class="btn btn-ai-message" id="aiMessageBtn" type="button">AI</button>
+      <button class="btn btn-wa" id="sendMain">Abrir WhatsApp con este mensaje ➤</button>
+      <button class="btn btn-gold" id="saveCustom">＋ Guardar como mío</button>
+      <button class="btn btn-line" id="diceBtn" type="button" title="Elegir un mensaje al azar" aria-label="Elegir un mensaje al azar">🎲</button>
+      <button class="btn btn-line" id="copyBtn">Copiar</button>
+    </div>
+    <p class="hint" id="hint"></p>
+  </section>
+
+  <section class="panel" id="list"></section>
+</main>
+<div hidden aria-hidden="true">
+  <button class="btn btn-line" id="importContacts" type="button">＋ Importar</button>
+  <button class="btn btn-line" id="exportContacts" type="button">⇩ Exportar</button>
+  <button class="btn danger-btn" id="resetAll" type="button">Borrar todo</button>
+</div>
+
+<div class="import-ov" id="importOv" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+  <div class="import-box">
+    <div class="help-head"><h2 id="importTitle">Importar contactos</h2><button class="help-x" id="importClose" type="button" aria-label="Cerrar">✕</button></div>
+    <div class="import-body">
+      <p id="importIntro">Selecciona un archivo VCF, CSV o JSON. Los datos se procesan en este dispositivo.</p>
+      <label class="import-drop" id="importDrop" for="contactFile"><span id="importDropText">Selecciona o suelta aquí</span><input id="contactFile" type="file" accept=".vcf,.vcard,.csv,.json,text/vcard,text/csv,application/json"></label>
+      <div class="import-field"><label for="countryPrefix" id="prefixLabel">Prefijo del país para números sin prefijo</label><input id="countryPrefix" type="text" inputmode="numeric" value="34" maxlength="5"></div>
+      <div class="import-status" id="importStatus" aria-live="polite"></div>
+      <label class="import-select-all" id="selectAllWrap" hidden><input id="selectAllContacts" type="checkbox"><span id="selectAllText">Seleccionar todos</span></label>
+      <div class="import-preview" id="importPreview" hidden></div>
+      <div class="import-actions">
+        <button class="btn btn-line" id="importCancel" type="button">Cancelar</button>
+        <button class="btn btn-gold" id="importDo" type="button" disabled>Importar seleccionados</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="import-ov" id="exportOv" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+  <div class="import-box">
+    <div class="help-head"><h2 id="exportTitle">Exportar</h2><button class="help-x" id="exportClose" type="button" aria-label="Cerrar">✕</button></div>
+    <div class="import-body">
+      <button class="export-opt" id="exportVcf" type="button"><strong id="exportVcfT">Contactos (VCF)</strong><span id="exportVcfD">Nombres y teléfonos, para abrirlos en la agenda del móvil.</span></button>
+      <button class="export-opt" id="exportJson" type="button"><strong id="exportJsonT">Copia completa (JSON)</strong><span id="exportJsonD">Todo What: contactos, mensajes propios, grupos, favoritos y orden. Se restaura desde «Importar».</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="help-ov" id="helpOv" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="help-box">
+    <div class="help-head"><h2 id="helpTitle"></h2><button class="help-x" id="helpClose" type="button" aria-label="Cerrar">✕</button></div>
+    <div class="help-body" id="helpBody"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ---------- DATOS ---------- */
+const EMO = '🍀🌹🥰🌹🍀';
+
+const I18N = {
+  es: {
+    shareLabel:'Compartir por WhatsApp', shareText:'¡Te recomiendo What! 💕 Mensajes preparados para compartir cariño, saludos y buenos momentos con un toque: https://easylandx.github.io/what/', install:'＋ Instalar app', iosHelp:'Para instalar: toca Compartir ⎋ → «Añadir a pantalla de inicio».', composerTitle:'✍️ Tu mensaje',
+    composerPlaceholder:'Toca un mensaje de la lista o escribe el tuyo…',
+    phonePlaceholder:'Número con código de país (opcional) · ej. 34600111222',
+    send:'Abrir WhatsApp con este mensaje ➤', aiMessage:'AI', aiGenerating:'Creando mensaje…', aiError:'No se pudo crear el mensaje. Inténtalo de nuevo.', saveMine:'＋ Guardar como mío', copy:'Copiar',
+    categories:'Categorías', groups:'Grupos', newGroup:'＋ Nuevo',
+    groupName:'Nombre del grupo', create:'Crear', cancel:'Cancelar',
+    addOwn:'Añadir mensaje propio', deleteGroup:'🗑 Borrar grupo',
+    addMessagePlaceholder:'Escribe tu mensaje (con emojis) y pulsa Guardar',
+    save:'Guardar', empty:'Este grupo está vacío. Pulsa + para añadir tu primer mensaje.',
+    tapEdit:'Toca para editar abajo', delete:'Borrar',
+    hintMobile:'En el móvil se abre directamente la app de WhatsApp. Sin número, eliges el contacto dentro de WhatsApp.',
+    hintDesktop:'En el ordenador se abre directamente WhatsApp Web. Sin número, eliges el contacto allí. WhatsApp siempre pide pulsar Enviar tú mismo.',
+    noMessage:'Escribe o elige un mensaje primero', opening:'Abriendo el chat… pulsa Enviar ➤',
+    chooseContact:'Elige el contacto en WhatsApp y pulsa Enviar ➤',
+    nothingCopy:'Nada que copiar', diceTitle:'Elegir un mensaje al azar', diceEmpty:'Este grupo no tiene mensajes', copied:'Mensaje copiado ✅', copyFailed:'No se pudo copiar',
+    saved:'Guardado arriba en', groupCreated:'Grupo creado ✅', groupDeleted:'Grupo borrado',
+    groupExists:'Ya existe un grupo con ese nombre', enterGroup:'Escribe un nombre para el grupo',
+    storageError:'No se pudo guardar. Comprueba el almacenamiento del navegador.',
+    confirmDelete:'¿Borrar el grupo', installed:'What ya está instalada ❤️',
+    parents:'Padres', family:'Familia', couple:'Pareja', others:'Otros', reply:'Responder',
+    mother:'Mamá', father:'Papá', motherFather:'Mamá y Papá', grandmother:'Abuelita', grandfather:'Abuelito', grandparents:'Abuelitos', rename:'Cambiar nombre',
+    morning:'Buenos días', night:'Buenas noches', daily:'Día a día', thanks:'Agradecimiento',
+    health:'Salud y cuidados', support:'Apoyo', humor:'Humor', greetings:'Saludos',
+    meet:'Quedar', thank:'Agradecer', quick:'Rápidas', affectionate:'Cariñosas', cheer:'Ánimo',
+    singular:'Singular', plural:'Plural', person:'una persona', group:'un grupo',
+    setName:'Poner nombre', changeName:'Cambiar nombre', clearName:'Volver al nombre original',
+    personName:'Nombre de la persona', groupLabel:'Nombre del grupo',
+    nameFor:'Nombre para', familyName:'Nombre de la familia', partnerName:'Nombre de tu pareja',
+    savePrompt:'Escribe un mensaje primero', deleteConfirm:'¿Borrar este grupo y todos sus mensajes?',
+    importButton:'＋ Importar', resetButton:'Borrar todo', dropFile:'Selecciona o suelta aquí', selectAll:'Seleccionar todos', importTitle:'Importar contactos', importIntro:'Selecciona un archivo VCF, CSV o JSON. Los datos se procesan únicamente en este dispositivo.', prefixLabel:'Prefijo del país para números sin prefijo', importCancel:'Cancelar', importDo:'Importar seleccionados', chooseFile:'Selecciona un archivo para ver los contactos.', noContacts:'No se encontraron contactos con nombre y teléfono.', foundContacts:'Contactos encontrados: {n}. Revisa cuáles quieres añadir.', importedCount:'Contactos añadidos: {n}. Omitidos por duplicados: {d}.', resetConfirm:'¿Borrar todos los datos de What en este navegador? Se eliminarán personas, números, mensajes propios, grupos y preferencias. Esta acción no se puede deshacer.', resetDone:'What se ha restablecido. Recargando…', importHelp:'Importa una agenda en formato VCF, CSV o JSON. What crea una pastilla por contacto y guarda su número para abrir el chat de WhatsApp. Puedes revisar y desmarcar contactos antes de importar. Los datos se procesan localmente y no se envían a ningún servidor.',
+    helpLabel:'Ayuda', helpTitle:'Ayuda · Cómo funciona What', helpClose:'Cerrar', helpItems:[
+      ['¿Qué es What?','Mensajes de cariño, saludos y buenos momentos listos para compartir por WhatsApp.'],
+      ['Cómo se usa','1) Elige una persona o categoría. 2) Selecciona un grupo de mensajes. 3) Toca un mensaje para editarlo o pulsa ➤ para abrirlo directamente en WhatsApp.'],
+      ['Enviar mensajes','Puedes escribir un número con código de país (ej. 34600111222) para abrir directamente ese chat. Cada pastilla recuerda su propio número. Sin número, eliges el contacto en WhatsApp. El botón «Abrir WhatsApp con este mensaje» permite revisar y editar el texto antes de enviarlo. También puedes copiarlo para usarlo donde quieras.'],
+      ['Personas y categorías','Padres: Mamá, Papá, Abuelitos… Puedes cambiar los nombres. Familia y Pareja: personaliza cada pastilla con el nombre que quieras. Otros: mensajes para cualquier persona, en singular o plural. Responder: respuestas rápidas. Pulsa + para añadir personas. Cada una tendrá sus propios mensajes, grupos y número. Puedes cambiar el nombre, alternar entre singular y plural o borrar la pastilla.'],
+      ['Personalizar y ordenar','Arrastra las pastillas para cambiar su orden. En ordenador, usa el ratón; en móvil, mantenlas pulsadas. También puedes usar Alt + ← / →. El orden se guarda automáticamente. «＋ Guardar como mío» guarda el texto del cuadro. Pulsa + junto al título para añadir un mensaje o «＋ Nuevo» para crear un grupo. Tus creaciones aparecen primero con una franja dorada. Pulsa ✕ para borrarlas.'],
+      ['Idioma, compartir e instalar','La bandera cambia entre español e inglés. El icono de compartir permite enviar What por WhatsApp. Si aparece «Instalar app», puedes instalarla en tu dispositivo. En iPhone: Compartir → Añadir a pantalla de inicio.'],
+      ['Importar y resetear','Puedes importar contactos desde archivos VCF, CSV o JSON. Revisa la lista antes de añadirlos. Con «⇩ Exportar» descargas tus contactos con teléfono en un archivo VCF, que puedes abrir en tu agenda o volver a importar en What; la copia completa (JSON) incluye también mensajes, grupos, favoritos y orden, y se restaura desde «＋ Importar». El botón «Borrar y resetear todo» elimina los datos de What guardados en este navegador.'] ,
+      ['Buscar y favoritos','Cuando importas muchos contactos aparece un buscador sobre las pastillas: escribe parte del nombre o del número y se filtran al instante. Para marcar un favorito, abre el menú ▾ de su pastilla y elige «Marcar como favorito»; el botón ⭐ junto al buscador muestra solo tus favoritos. Los filtros solo cambian lo que ves: tus datos y el orden se mantienen.'],
+      ['Tus datos','Todo se guarda únicamente en este dispositivo y navegador: personas, mensajes, números y orden. No se envía a ningún servidor ni se sincroniza entre móvil y ordenador.']
+    ],
+    reorderTitle:'Mantén pulsado y arrastra para cambiar el orden', reorderHint:'Puedes cambiar el orden de las pastillas de arriba arrastrándolas (en el móvil, mantén pulsada una y arrástrala).', addPerson:'Añadir persona', personNamePh:'Nombre (ej. Laura, Los vecinos…)', add:'Añadir', personAdded:'Persona añadida ✅', personDeleted:'Persona borrada', enterPerson:'Escribe un nombre', personExists:'Ya tienes a alguien con ese nombre', deletePerson:'Borrar persona', deletePersonConfirm:'¿Borrar a «{n}» con todos sus mensajes y su número?',
+    exportTitle:'Exportar', exportVcfT:'Contactos (VCF)', exportVcfD:'Nombres y teléfonos, para abrirlos en la agenda del móvil.', exportJsonT:'Copia completa (JSON)', exportJsonD:'Todo What: contactos, mensajes propios, grupos, favoritos y orden. Se restaura desde «Importar».', exportBackupDone:'Copia completa guardada ✅', exportBackupNone:'Todavía no hay datos que guardar', restoreFound:'Copia completa de What detectada ({d}, {n} datos). Al restaurarla se sustituirán los datos actuales.', restoreButton:'Restaurar copia', restoreConfirm:'¿Restaurar esta copia? Se sustituirán todos los datos actuales de What en este navegador.', restoreDone:'Copia restaurada. Recargando…', restoreBad:'Este archivo no es una copia válida de What.',
+    exportButton:'⇩ Exportar', exportDone:'Contactos exportados: {n}', exportNone:'No hay contactos con teléfono para exportar',
+    searchPh:'Buscar contacto o teléfono…', searchLabel:'Buscar contactos', searchClear:'Borrar búsqueda', favFilter:'Mostrar solo favoritos', favAdd:'Marcar como favorito', favRemove:'Quitar de favoritos', finderCount:'{n} de {t} contactos', finderNone:'Ningún contacto coincide'
+  },
+  en: {
+    shareLabel:'Share on WhatsApp', shareText:'I recommend What! 💕 Ready-made messages to share love, greetings and good moments with one tap: https://easylandx.github.io/what/', install:'＋ Install app', iosHelp:'To install: tap Share ⎋ → “Add to Home Screen”.', composerTitle:'✍️ Your message',
+    composerPlaceholder:'Choose a message from the list or write your own…',
+    phonePlaceholder:'Phone number with country code (optional) · e.g. 447700900123',
+    send:'Open WhatsApp with this message ➤', aiMessage:'AI', aiGenerating:'Creating message…', aiError:'Could not create the message. Please try again.', saveMine:'＋ Save as my message', copy:'Copy',
+    categories:'Categories', groups:'Groups', newGroup:'＋ New',
+    groupName:'Group name', create:'Create', cancel:'Cancel',
+    addOwn:'Add your own message', deleteGroup:'🗑 Delete group',
+    addMessagePlaceholder:'Write your message (with emojis) and press Save',
+    save:'Save', empty:'This group is empty. Press + to add your first message.',
+    tapEdit:'Tap to edit below', delete:'Delete',
+    hintMobile:'On your phone, the WhatsApp app opens directly. Without a number, choose the contact in WhatsApp.',
+    hintDesktop:'On your computer, WhatsApp Web opens directly. Without a number, choose the contact there. WhatsApp always asks you to press Send yourself.',
+    noMessage:'Write or choose a message first', opening:'Opening chat… press Send ➤',
+    chooseContact:'Choose the contact in WhatsApp and press Send ➤',
+    nothingCopy:'Nothing to copy', diceTitle:'Pick a random message', diceEmpty:'This group has no messages', copied:'Message copied ✅', copyFailed:'Could not copy',
+    saved:'Saved at the top of', groupCreated:'Group created ✅', groupDeleted:'Group deleted',
+    groupExists:'A group with that name already exists', enterGroup:'Enter a name for the group',
+    storageError:'Could not save. Check your browser storage.',
+    confirmDelete:'Delete the group', installed:'What is now installed ❤️',
+    parents:'Parents', family:'Family', couple:'Partner', others:'Others', reply:'Replies',
+    mother:'Mother', father:'Father', motherFather:'Mother & Father', grandmother:'Grandma', grandfather:'Grandpa', grandparents:'Grandparents', rename:'Change name',
+    morning:'Good morning', night:'Good night', daily:'Everyday', thanks:'Thanks',
+    health:'Health & care', support:'Support', humor:'Humour', greetings:'Greetings',
+    meet:'Making plans', thank:'Thanking', quick:'Quick replies', affectionate:'Affectionate', cheer:'Encouragement',
+    singular:'Singular', plural:'Plural', person:'one person', group:'a group',
+    setName:'Set name', changeName:'Change name', clearName:'Restore original name',
+    personName:'Person’s name', groupLabel:'Group name',
+    nameFor:'Name for', familyName:'Family name', partnerName:'Your partner’s name',
+    savePrompt:'Write a message first', deleteConfirm:'Delete this group and all its messages?',
+    importButton:'＋ Import', resetButton:'Delete all', dropFile:'Select or drop here', selectAll:'Select all', importTitle:'Import contacts', importIntro:'Choose a VCF, CSV or JSON file. Your data is processed only on this device.', prefixLabel:'Country code for numbers without one', importCancel:'Cancel', importDo:'Import selected', chooseFile:'Choose a file to preview its contacts.', noContacts:'No contacts with both a name and phone number were found.', foundContacts:'Contacts found: {n}. Review which ones you want to add.', importedCount:'Contacts added: {n}. Skipped as duplicates: {d}.', resetConfirm:'Delete all What data in this browser? People, phone numbers, custom messages, groups and preferences will be erased. This cannot be undone.', resetDone:'What has been reset. Reloading…', importHelp:'Import a contact list in VCF, CSV or JSON format. What creates one pill per contact and saves the number to open their WhatsApp chat. Review the list and uncheck contacts before importing. Data is processed locally and never sent to a server.',
+    helpLabel:'Help', helpTitle:'Help · How What works', helpClose:'Close', helpItems:[
+      ['What is What?','Ready-to-share messages for WhatsApp: a little affection, greetings and good moments.'],
+      ['How to use it','1) Choose a person or category. 2) Select a message group. 3) Tap a message to edit it, or press ➤ to open it directly in WhatsApp.'],
+      ['Sending messages','Enter a phone number with its country code (e.g. 447700900123) to open that chat directly. Each pill remembers its own number. Without a number, choose the contact in WhatsApp. “Open WhatsApp with this message” lets you review and edit the text before sending. You can also copy it to use anywhere.'],
+      ['People and categories','Parents: Mother, Father, Grandparents… You can rename them. Family and Partner: give each pill any name you like. Others: messages for anyone, singular or plural. Replies: quick responses. Press + to add people. Each person has their own messages, groups and phone number. You can rename a pill, switch between singular and plural, or delete it.'],
+      ['Customise and organise','Drag the pills to change their order. On a computer, use the mouse; on a phone, press and hold. You can also use Alt + ← / →. The order is saved automatically. “＋ Save as my message” saves the text in the message box. Press + beside the list title to add a message, or “＋ New” to create a group. Your creations appear first with a gold stripe. Press ✕ to delete them.'],
+      ['Language, sharing and installation','The flag switches between English and Spanish. The share icon lets you send What via WhatsApp. If “Install app” appears, you can install it on your device. On iPhone: Share → Add to Home Screen.'],
+      ['Import and reset','Import contacts from VCF, CSV or JSON files and review the list before adding them. “⇩ Export” downloads your contacts with a phone number as a VCF file you can open in your address book or import back into What; the full backup (JSON) also includes messages, groups, favourites and order, and is restored from “＋ Import”. The “Delete and reset everything” button erases What data saved in this browser.'],
+      ['Search and favourites','When you import lots of contacts, a search box appears above the pills: type part of a name or number and they filter instantly. To mark a favourite, open the pill’s ▾ menu and choose “Mark as favourite”; the ⭐ button beside the search shows only your favourites. Filters only change what you see: your data and order stay as they are.'],
+      ['Your data','Everything is saved only on this device and browser: people, messages, numbers and order. Nothing is sent to a server or synced between your phone and computer.']
+    ],
+    reorderTitle:'Press and hold, then drag to reorder', reorderHint:'You can reorder the pills at the top by dragging them (on a phone, press and hold one, then drag).', addPerson:'Add person', personNamePh:'Name (e.g. Laura, The neighbours…)', add:'Add', personAdded:'Person added ✅', personDeleted:'Person deleted', enterPerson:'Enter a name', personExists:'You already have someone with that name', deletePerson:'Delete person', deletePersonConfirm:'Delete “{n}” with all their messages and number?',
+    exportTitle:'Export', exportVcfT:'Contacts (VCF)', exportVcfD:'Names and phone numbers, to open in your phone’s address book.', exportJsonT:'Full backup (JSON)', exportJsonD:'All of What: contacts, your own messages, groups, favourites and order. Restore it from “Import”.', exportBackupDone:'Full backup saved ✅', exportBackupNone:'There is no data to save yet', restoreFound:'Full What backup detected ({d}, {n} items). Restoring it replaces the current data.', restoreButton:'Restore backup', restoreConfirm:'Restore this backup? All current What data in this browser will be replaced.', restoreDone:'Backup restored. Reloading…', restoreBad:'This file is not a valid What backup.',
+    exportButton:'⇩ Export', exportDone:'Contacts exported: {n}', exportNone:'There are no contacts with a phone number to export',
+    searchPh:'Search contact or phone…', searchLabel:'Search contacts', searchClear:'Clear search', favFilter:'Show favourites only', favAdd:'Mark as favourite', favRemove:'Remove from favourites', finderCount:'{n} of {t} contacts', finderNone:'No contacts match'
+  }
+};
+let language = localStorage.getItem('whatpro_language') === 'en' ? 'en' : 'es';
+try{
+  const qLang = (new URLSearchParams(location.search).get('lang') || '').toLowerCase().slice(0,2);
+  if(qLang === 'en' || qLang === 'es'){
+    language = qLang;
+    try{ localStorage.setItem('whatpro_language', language); }catch(e){}
+  }
+}catch(e){}
+const tr = key => (I18N[language] && I18N[language][key]) || I18N.es[key] || key;
+const GROUP_KEYS = {
+  'Buenos días':'morning','Buenas noches':'night','Día a día':'daily',
+  'Agradecimiento':'thanks','Salud y cuidados':'health','Apoyo':'support',
+  'Humor':'humor','Saludos':'greetings','Quedar':'meet','Agradecer':'thank',
+  'Rápidas':'quick','Cariñosas':'affectionate','Ánimo':'cheer'
+};
+const CATEGORY_KEYS = {padres:'parents',familia:'family',mujer:'couple',amigos:'others',responder:'reply'};
+const WHO_KEYS = {'Mamá':'mother','Papá':'father','Mamá y Papá':'motherFather','Abuelita':'grandmother','Abuelito':'grandfather','Abuelitos':'grandparents'};
+const displayWho = w => names[w] || (language === 'en' ? tr(WHO_KEYS[w]) : w);
+const displayGroup = g => language === 'en' ? (tr(GROUP_KEYS[g]) || g) : g;
+function updateLanguage(){
+  document.documentElement.lang = language;
+  const en = language === 'en';
+  $('langLabel').textContent = en ? 'Español' : 'English';
+  $('langToggle').setAttribute('aria-label', en ? 'Cambiar a español' : 'Switch to English');
+  $('langToggle').title = en ? 'Cambiar a español' : 'Switch to English';
+  $('langFlag').innerHTML = en
+    ? '<rect width="60" height="40" rx="3" fill="#AA151B"/><path fill="#F1BF00" d="M0 10h60v20H0z"/>'
+    : '<clipPath id="flagClip"><rect width="60" height="40" rx="3"/></clipPath><g clip-path="url(#flagClip)"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#C8102E" stroke-width="3.2" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#C8102E" stroke-width="7" d="M30 0v40M0 20h60"/></g>';
+  $('installApp').textContent = tr('install');
+  $('iosHelp').textContent = tr('iosHelp');
+  $('shareTop').setAttribute('aria-label', tr('shareLabel'));
+  $('shareTop').title = tr('shareLabel');
+  $('composerTitle').textContent = tr('composerTitle');
+  $('composer').placeholder = tr('composerPlaceholder');
+  $('phone').placeholder = tr('phonePlaceholder');
+  $('sendMain').textContent = tr('send');
+  $('aiMessageBtn').textContent = tr('aiMessage');
+  $('saveCustom').textContent = tr('saveMine');
+  $('copyBtn').textContent = tr('copy');
+  $('diceBtn').title = tr('diceTitle'); $('diceBtn').setAttribute('aria-label', tr('diceTitle'));
+  $('importContacts').textContent = tr('importButton'); $('exportContacts').textContent = tr('exportButton');
+  $('exportTitle').textContent = tr('exportTitle'); $('exportClose').setAttribute('aria-label', tr('helpClose'));
+  $('exportVcfT').textContent = tr('exportVcfT'); $('exportVcfD').textContent = tr('exportVcfD');
+  $('exportJsonT').textContent = tr('exportJsonT'); $('exportJsonD').textContent = tr('exportJsonD'); $('resetAll').textContent = tr('resetButton');
+  $('importDropText').textContent = tr('dropFile'); $('selectAllText').textContent = tr('selectAll');
+  $('importTitle').textContent = tr('importTitle'); $('importIntro').textContent = tr('importIntro'); $('prefixLabel').textContent = tr('prefixLabel');
+  $('importCancel').textContent = tr('importCancel'); $('importDo').textContent = tr('importDo'); $('importClose').setAttribute('aria-label', tr('importCancel'));
+  $('cats').setAttribute('aria-label', tr('categories'));
+  $('finderInput').placeholder = tr('searchPh'); $('finderInput').setAttribute('aria-label', tr('searchLabel'));
+  $('finderX').setAttribute('aria-label', tr('searchClear'));
+  $('finderFav').title = tr('favFilter'); $('finderFav').setAttribute('aria-label', tr('favFilter'));
+  renderHelp();
+  $('groups').setAttribute('aria-label', tr('groups'));
+}
+
+
+const DATA = {
+  padres:{ name:'Padres', icon:'👨‍👩‍👧', tpl:{
+    'Buenos días':[
+      'Buenos días {n} ☀️ Que [tengas|tengáis] un día genial 🥰💕💕🥰☀️',
+      'Buenos días {n} 😘 Muchos besos enormes ' + EMO,
+      '{n}, que [tengas|tengáis] una mañana estupenda 🌞 💕😘😘💕🌞',
+      '¡Saludos mañaneros, {n}! 😘 Que [tengas|tengáis] un día precioso 🌷💕💕🌷😘',
+      '¡Vamos arriba, {n}! ☕🥐 Mucho ánimo hoy 🤗🥐☕',
+      '¡Qué alegría saludar a {n}! 🙏 Muchos abrazos y besos enormes ❤️🤗🤗❤️🙏',
+      'Arrancamos el día con ganas, {n} 🌅 Un fuerte abrazo 🥰🍀🍀🥰🌅',
+      '¡Feliz día, {n}! 😍 Que hoy vaya de maravilla 💕💕📞😍'
+    ],
+    'Buenas noches':[
+      'Buenas noches {n} 🌙 Muchos besitos enormes ❤️😴😴❤️🌙',
+      'Buenas noches {n} ' + EMO,
+      '¡Feliz noche, {n}! 🙏✨ Mil besos 💕✨🙏',
+      'Hasta mañana, {n} 😘 Un besazo enorme 🌟💤💤🌟😘',
+      'Ya tengo un sueño enorme, {n} 🛌💤 🥰💤🛌',
+      'Noche muy tranquila y feliz, {n} ⭐ 🤗❤️❤️🤗⭐',
+      'Un abrazo de buenas noches, {n} 🌙🍀 😘🍀🌙',
+      'Hasta mañana, muchos besos grandes, {n} 🙏 📞💕💕📞🙏'
+    ],
+    'Día a día':[
+      'Que disfrutes de un día precioso, {n} 🥰 💕🤗🤗💕🥰',
+      'Enseguida llamo por teléfono, {n} 📞😘🥰😘📞',
+      '[Come|Comed] bien, {n} 🍽️ Mucha salud siempre ❤️🤗🤗❤️🍽️',
+      '{n}, si [necesitas|necesitáis] algo, [dímelo|decídmelo] 🤗 y ayudo enseguida 💕🙏💕🤗',
+      'Ya he llegado muy bien, {n} ✅🏠 Por aquí, con calma 😘🏠✅',
+      'Muchos besos, {n} ❤️🥰🍀🥰❤️',
+      '{n}, abrazos y besos enormes 🤗💕😘💕🤗',
+      'Feliz día {n} 🌷🎁 Un abrazo grande 😍🎁🌷'
+    ],
+
+    'Agradecimiento':[
+      '¡Gracias por tu cariño! [Me alegras|Nos alegráis] el día ☀️❤️',
+      'Gracias por acompañarme con tanto cariño 🤗💕',
+      '¡Qué bonito detalle! Gracias 🥰',
+      '[Te agradezco|Os agradezco] cada gesto y cada sonrisa ❤️🙏',
+      '¡Gracias! Me ha hecho ilusión 😊',
+      'Gracias por pensar en mí. Un abrazo enorme 🤗',
+      'Da gusto contar [contigo|con vosotros]. ¡Gracias! 🌟',
+      'Gracias por compartir estos momentos conmigo 🥰',
+      '¡Qué alegría [tenerte|teneros] cerca! Un beso enorme 😘',
+      'Con mucho cariño y gratitud para [ti|vosotros] ❤️🌷'
+    ],
+    'Salud y cuidados':[
+      '[Cuídate|Cuidaos] mucho ❤️ Lo más importante es que [estés|estéis] bien 🤗',
+      '¿[Has|Habéis] comido bien? ¡Que aproveche! 😊🍎',
+      'Que [tengas|tengáis] un día lleno de energía y bienestar ☀️💚',
+      '[Disfruta|Disfrutad] de un momento para [ti|vosotros] 🌷',
+      '¡A beber agüita durante el día! 💧🥰',
+      '[Te mando|Os mando] un abrazo lleno de cariño y buenos deseos ❤️',
+      '¡Que hoy [te encuentres|os encontréis] estupendamente! 🌞',
+      '¡A [cuidarse|cuidaros] mucho! Un beso enorme 😘💚',
+      'Que cada día venga lleno de salud y buenos momentos 🍀',
+      '[Te deseo|Os deseo] una jornada tranquila y llena de bienestar 🌸'
+    ],
+    'Apoyo':[
+      '[Te acompaño|Os acompaño] con energía positiva y mucho cariño 💪❤️',
+      '[Cuenta|Contad] conmigo, siempre es bonito ayudarnos 🤗',
+      '[Te mando|Os mando] un abrazo enorme y mucho cariño 🥰',
+      'Paso a paso, disfrutando de cada pequeño avance 🌱',
+      '¡Mucho ánimo! Seguro que [vas a disfrutar|vais a disfrutar] del camino ☀️',
+      'Aquí [tienes|tenéis] a alguien con quien compartir lo que [quieras|queráis] ❤️',
+      'Confío en [ti|vosotros]. ¡A por un día estupendo! 🌟',
+      '[Te mando|Os mando] fuerza, ilusión y un abrazo enorme 💚',
+      'Lo importante es disfrutar de cada momento 🍀',
+      '¡[Tú puedes|Vosotros podéis]! [Te mando|Os mando] un abrazo lleno de cariño 🙌'
+    ],
+    'Humor':[
+      '—¿Qué le dice un jardinero a otro? —¡Disfrutemos mientras podamos! 🌱😂',
+      '—¿Cuál es el animal más antiguo? —La cebra, ¡porque está en blanco y negro! 🦓😄',
+      '—¿Qué hace una abeja en el gimnasio? —¡Zum-ba! 🐝💃',
+      '—¿Qué le dice un semáforo a otro? —¡Mírame, que me estoy cambiando! 🚦😂',
+      '—¿Por qué los pájaros vuelan hacia el sur? —¡Porque andando tardarían demasiado! 🐦😄',
+      '—¿Qué hace una vaca cuando sale el sol? —¡Sombra! 🐮☀️',
+      '—¿Qué le dice un techo a otro? —¡Techo de menos! 🏠❤️',
+      '—¿Cuál es el colmo de un electricista? —Que su mujer se llame Luz y sus hijos le sigan la corriente. ⚡😂',
+      '—¿Qué le dice un pez a otro? —¡Nada, nada! 🐟😄',
+      '—¿Qué hace un ordenador cuando tiene frío? —¡Cierra Windows! 💻🤣'
+    ]
+  }},
+  familia:{ name:'Familia', icon:'👨‍👩‍👧‍👦', groups:{
+    'Buenos días':[
+      'Buenos días familia ☀️❤️ Que tengáis un día genial 🙌❤️☀️',
+      '¡Buenos días, familia! 🌞☕ ¡Vamos con ganas! 💪☕🌞',
+      '¡Saludos mañaneros para la familia! 🍀🍀🍀 🤗🤗🍀🍀🍀',
+      '¡Qué alegría saludaros! 🌷🥰 Os quiero mucho 😘🥰🌷',
+      'Arrancamos con muchas ganas, familia 🌅 Cuidaos mucho 🤗❤️❤️🤗🌅',
+      '¡Arriba, familia! 🙌 Va a ser un gran día ❤️😍😍❤️🙌',
+      '¡Que tengáis feliz día, familia! ☕🥐 🎉🥐☕',
+      'Que tengáis una mañana estupenda 😍 🤗💕💕🤗😍'
+    ],
+    'Buenas noches':[
+      'Buenas noches familia 🌙😴 Hasta mañana ❤️😴🌙',
+      'Buenas noches familia 🙏✨ Os quiero mucho 💕✨🙏',
+      '¡Feliz noche, familia! 🌟 Mañana hablamos 😘🙏🙏😘🌟',
+      'Ya tengo un sueño enorme 🥰🍀 Hasta mañana 🛌🍀🥰',
+      'Noche muy tranquila y feliz 💤 ❤️😘😘❤️💤',
+      'Un abrazo de buenas noches, familia 🙏 🌙🤗🤗🌙🙏',
+      'Hasta mañana, muchos besos grandes ⭐😴 😘😴⭐',
+      'Hasta mañana, os quiero mucho ' + EMO
+    ],
+    'Día a día':[
+      'Os mando abrazos y besos enormes 🥰 Que vaya genial 💕🤗🤗💕🥰',
+      'He llegado bien y con tranquilidad ✅🏠😘🏠✅',
+      'Os quiero mucho ❤️🥰🍀🥰❤️',
+      'Avisadme cuando lleguéis 🚗✅🙏✅🚗',
+      'Feliz domingo familia ☀️🍽️ ¡A disfrutar! 😍🍽️☀️',
+      'Muchas gracias, familia 🙏❤️🥰❤️🙏',
+      'Os llamo 📞😘🥰😘📞',
+      'Abrazos y besos para vosotros 🤗💕😘💕🤗'
+    ],
+    'Agradecimiento':[
+      '¡Gracias por tu cariño! [Me alegras|Nos alegráis] el día ☀️❤️',
+      'Gracias por acompañarme con tanto cariño 🤗💕',
+      '¡Qué bonito detalle! Gracias 🥰',
+      '[Te agradezco|Os agradezco] cada gesto y cada sonrisa ❤️🙏',
+      '¡Gracias! Me ha hecho ilusión 😊',
+      'Gracias por pensar en mí. Un abrazo enorme 🤗',
+      'Da gusto contar [contigo|con vosotros]. ¡Gracias! 🌟',
+      'Gracias por compartir estos momentos conmigo 🥰',
+      '¡Qué alegría [tenerte|teneros] cerca! Un beso enorme 😘',
+      'Con mucho cariño y gratitud para [ti|vosotros] ❤️🌷'
+    ],
+    'Salud y cuidados':[
+      '[Cuídate|Cuidaos] mucho ❤️ Lo más importante es que [estés|estéis] bien 🤗',
+      '¿[Has|Habéis] comido bien? ¡Que aproveche! 😊🍎',
+      'Que [tengas|tengáis] un día lleno de energía y bienestar ☀️💚',
+      '[Disfruta|Disfrutad] de un momento para [ti|vosotros] 🌷',
+      '¡A beber agüita durante el día! 💧🥰',
+      '[Te mando|Os mando] un abrazo lleno de cariño y buenos deseos ❤️',
+      '¡Que hoy [te encuentres|os encontréis] estupendamente! 🌞',
+      '¡A [cuidarse|cuidaros] mucho! Un beso enorme 😘💚',
+      'Que cada día venga lleno de salud y buenos momentos 🍀',
+      '[Te deseo|Os deseo] una jornada tranquila y llena de bienestar 🌸'
+    ],
+    'Apoyo':[
+      '[Te acompaño|Os acompaño] con energía positiva y mucho cariño 💪❤️',
+      '[Cuenta|Contad] conmigo, siempre es bonito ayudarnos 🤗',
+      '[Te mando|Os mando] un abrazo enorme y mucho cariño 🥰',
+      'Paso a paso, disfrutando de cada pequeño avance 🌱',
+      '¡Mucho ánimo! Seguro que [vas a disfrutar|vais a disfrutar] del camino ☀️',
+      'Aquí [tienes|tenéis] a alguien con quien compartir lo que [quieras|queráis] ❤️',
+      'Confío en [ti|vosotros]. ¡A por un día estupendo! 🌟',
+      '[Te mando|Os mando] fuerza, ilusión y un abrazo enorme 💚',
+      'Lo importante es disfrutar de cada momento 🍀',
+      '¡[Tú puedes|Vosotros podéis]! [Te mando|Os mando] un abrazo lleno de cariño 🙌'
+    ],
+    'Humor':[
+      '—¿Qué le dice un jardinero a otro? —¡Disfrutemos mientras podamos! 🌱😂',
+      '—¿Cuál es el animal más antiguo? —La cebra, ¡porque está en blanco y negro! 🦓😄',
+      '—¿Qué hace una abeja en el gimnasio? —¡Zum-ba! 🐝💃',
+      '—¿Qué le dice un semáforo a otro? —¡Mírame, que me estoy cambiando! 🚦😂',
+      '—¿Por qué los pájaros vuelan hacia el sur? —¡Porque andando tardarían demasiado! 🐦😄',
+      '—¿Qué hace una vaca cuando sale el sol? —¡Sombra! 🐮☀️',
+      '—¿Qué le dice un techo a otro? —¡Techo de menos! 🏠❤️',
+      '—¿Cuál es el colmo de un electricista? —Que su mujer se llame Luz y sus hijos le sigan la corriente. ⚡😂',
+      '—¿Qué le dice un pez a otro? —¡Nada, nada! 🐟😄',
+      '—¿Qué hace un ordenador cuando tiene frío? —¡Cierra Windows! 💻🤣'
+    ]
+  }},
+  mujer:{ name:'Pareja', icon:'💑', groups:{
+    'Buenos días':[
+      'Buenos días amor ☀️ Que tengas un día genial 😘❤️❤️😘☀️',
+      'Buenos días, amor 🌞 Que tengas un día tranquilo 😊👍👍😊🌞',
+      'Arrancamos el día con ganas, amor ☕ 💪😊😊💪☕',
+      '¡Que tengas muy buena mañana, amor! 🌅 Que vaya bien 😘👍👍😘🌅',
+      '¡Qué alegría tan grande, amor! 😘 🍀✨✨🍀😘',
+      '¡Feliz día, amor! Muchos besos ' + EMO,
+      'Que tengas una mañana estupenda ☀️ 😘🤗🤗😘☀️',
+      '¡Arriba, amor! 😊 ¡A por ello! 💪🌞🌞💪😊'
+    ],
+    'Buenas noches':[
+      'Buenas noches amor 🌙 Mil besos 😘❤️❤️😘🌙',
+      'Hasta mañana, muchos besos grandes 🌟 😍💕💕😍🌟',
+      '¡Feliz noche, amor! Mil besos ' + EMO,
+      'Ya tengo un sueño enorme, amor 🌙 😘💤💤😘🌙',
+      'Noche muy tranquila y feliz 😘 🌙✨✨🌙😘',
+      'Hasta mañana, amor ⭐ Nos espera otro gran día 🥰❤️❤️🥰⭐',
+      'Un abrazo de buenas noches 🌙 😘🤗🤗😘🌙',
+      'Nos vemos muy pronto, amor 🌙 Un fuerte abrazo ❤️😘😘❤️🌙'
+    ],
+    'Día a día':[
+      'Muchos besos, amor ❤️😍🥰😍❤️',
+      'Un abrazo enorme 💭❤️😘❤️💭',
+      'Tengo ganas de abrazos, amor 😢❤️💭❤️😢',
+      'Esta noche llamo por teléfono, amor 📞😘🥰😘📞',
+      'Ya he llegado bien, amor ✅🏠 Muchos besitos 😘🏠✅',
+      'Nos vemos por la noche 😘👍😊👍😘',
+      'Que vaya 😍 muy bien, amor 💖🥰💖😍',
+      'Avísame cuando llegues a casa 🥰😍❤️😍🥰'
+    ],
+
+    'Agradecimiento':[
+      '¡Gracias por tu cariño, amor! Me alegras el día ☀️❤️',
+      'Gracias por acompañarme con tanto cariño 🤗💕',
+      '¡Qué bonito detalle! Gracias 🥰',
+      'Te agradezco cada gesto y cada sonrisa ❤️🙏',
+      '¡Gracias! Me ha hecho ilusión 😊',
+      'Gracias por pensar en mí. Un abrazo enorme 🤗',
+      'Da gusto contar contigo. ¡Gracias! 🌟',
+      'Gracias por compartir estos momentos conmigo 🥰',
+      '¡Qué alegría tenerte cerca! Un beso enorme 😘',
+      'Con mucho cariño y gratitud para ti ❤️🌷'
+    ],
+    'Salud y cuidados':[
+      'Cuídate mucho, amor ❤️ Lo más importante es que estés bien 🤗',
+      '¿Has comido bien? ¡Que aproveche! 😊🍎',
+      'Que tengas un día lleno de energía y bienestar ☀️💚',
+      'Disfruta de un momento para ti 🌷',
+      'A beber agüita durante el día 💧🥰',
+      'Te mando un abrazo lleno de cariño y buenos deseos ❤️',
+      '¡Que hoy te encuentres estupendamente! 🌞',
+      '¡A cuidarse mucho! Un beso enorme 😘💚',
+      'Que cada día venga lleno de salud y buenos momentos 🍀',
+      'Te deseo una jornada tranquila y llena de bienestar 🌸'
+    ],
+    'Apoyo':[
+      'Te acompaño con energía positiva y mucho cariño 💪❤️',
+      'Cuenta conmigo, siempre es bonito ayudarnos 🤗',
+      'Te mando un abrazo enorme y mucho cariño 🥰',
+      'Paso a paso, disfrutando de cada pequeño avance 🌱',
+      '¡Mucho ánimo! Seguro que vas a disfrutar del camino ☀️',
+      'Aquí tienes a alguien con quien compartir lo que quieras ❤️',
+      'Confío en ti. ¡A por un día estupendo! 🌟',
+      'Te mando fuerza, ilusión y un abrazo enorme 💚',
+      'Lo importante es disfrutar de cada momento 🍀',
+      '¡Tú puedes! Te mando un abrazo lleno de cariño 🙌'
+    ],
+    'Humor':[
+      '—¿Qué le dice un jardinero a otro? —¡Disfrutemos mientras podamos! 🌱😂',
+      '—¿Cuál es el animal más antiguo? —La cebra, ¡porque está en blanco y negro! 🦓😄',
+      '—¿Qué hace una abeja en el gimnasio? —¡Zum-ba! 🐝💃',
+      '—¿Qué le dice un semáforo a otro? —¡Mírame, que me estoy cambiando! 🚦😂',
+      '—¿Por qué los pájaros vuelan hacia el sur? —¡Porque andando tardarían demasiado! 🐦😄',
+      '—¿Qué hace una vaca cuando sale el sol? —¡Sombra! 🐮☀️',
+      '—¿Qué le dice un techo a otro? —¡Techo de menos! 🏠❤️',
+      '—¿Cuál es el colmo de un electricista? —Que su mujer se llame Luz y sus hijos le sigan la corriente. ⚡😂',
+      '—¿Qué le dice un pez a otro? —¡Nada, nada! 🐟😄',
+      '—¿Qué hace un ordenador cuando tiene frío? —¡Cierra Windows! 💻🤣'
+    ]
+  }},
+  amigos:{ name:'Otros', icon:'🤝', groups:{
+    'Saludos':[
+      '¡Hola[|, gente]! Un abrazo enorme y muchos besos 😊👋🤗👋😊',
+      '¡Buenos días! ☀️ Que [tengas|tengáis] una jornada genial 💪😊',
+      '¡Un fuerte abrazo! 🙌 Que vaya de maravilla 😊😊🙌',
+      'Buenas noches 🌙 Que [descanses|descanséis] muy bien 😴✨',
+      '¡Feliz cumpleaños! 🎂🎉🎈 Un abrazo enorme [para ti|para vosotros] 🤗🥳',
+      '¡Que [tengas|tengáis] un feliz fin de semana! 🎊😎',
+      'Abrazos y besos [para ti|para vosotros] 🤗✨😊',
+      '¡Cuánto tiempo! Me alegra saber de [ti|vosotros] 😍🙌😊'
+    ],
+    'Quedar':[
+      'Quedamos para tomar algo cuando [te venga|os venga] bien 😊👍',
+      'Nos vemos 🙌 [Dime|Decidme] la hora que mejor [te venga|os venga] 👍😊',
+      'Ya casi llego 🚗💨 Enseguida [nos vemos|nos vemos] 😊',
+      'Llego en unos 10 minutos ⏰🚗💨',
+      'Ya estoy aquí 📍 ¡[Ven|Venid] cuando [puedas|podáis]! 😊👋',
+      'Ya voy de camino 🙏 Enseguida nos vemos 🏃💨',
+      'Seguimos en contacto 📞😊👍',
+      '¡Genial! Quedamos así 👍🤝🎉'
+    ],
+    'Agradecer':[
+      '¡Muchas gracias [por tu ayuda|por vuestra ayuda]! 🙏😊🤗',
+      'Recibido ✅ Gracias por [tu mensaje|vuestro mensaje] 🙏👍',
+      'Mil gracias, lo agradezco mucho ❤️🙏',
+      'Gracias por [tu tiempo|vuestro tiempo] y por el detalle 🤗🙌',
+      '¡Perfecto! Gracias [de verdad|por vuestra ayuda] 👍👌🙏',
+      'Qué detalle tan bonito [has|habéis] tenido 🥰💕',
+      'Gracias por [estar pendiente|estar pendientes] 😊🙏',
+      '¡Gracias! Ha sido un placer [contar contigo|contar con vosotros] 💪🌟'
+    ],
+    'Buenos días':[
+      '¡Buenos días! ☀️ Que [tengas|tengáis] un día estupendo 🥰🌷',
+      '¡Feliz mañana! 🌞 Que [disfrutes|disfrutéis] mucho de la jornada 😊',
+      'Un saludo mañanero y un abrazo [para ti|para vosotros] ☀️🤗',
+      'Que [empieces|empecéis] el día con alegría y buena energía 🌅💚',
+      '¡A por un día genial! 💪 Que [te acompañe|os acompañe] la ilusión ☀️',
+      'Te envío un saludo lleno de cariño [y energía|y energía para el grupo] 🌸'
+    ],
+    'Buenas noches':[
+      'Buenas noches 🌙 Que [descanses|descanséis] estupendamente 😴❤️',
+      '¡Feliz noche! ✨ Un abrazo [para ti|para vosotros] 🤗🌙',
+      'Que [duermas|durmáis] muy bien y mañana llegue con alegría 🌟',
+      'Hasta mañana 😊 Que [tengas|tengáis] una noche tranquila 🌙',
+      'Un beso y un abrazo [para ti|para vosotros] 😘🤗',
+      'Cerramos el día con una sonrisa. ¡Buenas noches! 🌙😊'
+    ],
+    'Día a día':[
+      'Que [disfrutes|disfrutéis] mucho de la jornada 🥰🌷',
+      'Cuando [llegues|lleguéis], avisa[me|dme] 📍😊',
+      'Por aquí, con buen ánimo y un abrazo [para ti|para vosotros] 🤗',
+      'Que [te vaya|os vaya] genial con los planes de hoy ☀️',
+      'Un saludo y mis mejores deseos [para ti|para vosotros] 🌸',
+      'Seguimos en contacto. ¡Un abrazo grande! 📞🤗',
+      'Me alegra saber que [estás|estáis] disfrutando del día 😊💚'
+    ],
+    'Agradecimiento':[
+      '¡Gracias por [tu cariño|vuestro cariño]! Me alegra mucho ☀️❤️',
+      'Gracias por [acompañarme|acompañarnos] con tanta cercanía 🤗💕',
+      '¡Qué bonito detalle! Gracias por [pensar en mí|acordaros de nosotros] 🥰',
+      'Agradezco mucho [tu gesto|vuestro gesto] ❤️🙏',
+      '¡Gracias! Me ha hecho mucha ilusión 😊',
+      'Gracias por compartir [este momento|estos momentos] conmigo 🥰',
+      'Da gusto contar [contigo|con vosotros]. ¡Gracias! 🌟',
+      'Un abrazo lleno de gratitud [para ti|para vosotros] ❤️🌷'
+    ],
+    'Salud y cuidados':[
+      '[Cuídate|Cuidaos] mucho ❤️ Que [te encuentres|os encontréis] estupendamente 🤗',
+      'Que [tengas|tengáis] mucha energía y bienestar durante el día ☀️💚',
+      'Un abrazo y mis mejores deseos de salud [para ti|para vosotros] 🌷',
+      'A [cuidarse|cuidaros] y disfrutar de una jornada agradable 💧🥰',
+      'Que [te sientas|os sintáis] con mucha vitalidad y buen ánimo 🌞',
+      'Te envío mucho cariño y buenos deseos [para ti|para vosotros] ❤️',
+      'Que cada jornada venga acompañada de salud y alegría 🍀',
+      'Un abrazo grande y mucha energía positiva 💚'
+    ],
+    'Apoyo':[
+      '[Cuenta|Contad] conmigo para lo que [necesites|necesitéis] 🤗❤️',
+      'Te envío mucho ánimo y un abrazo [para ti|para vosotros] 💪❤️',
+      'Aquí [tienes|tenéis] apoyo y buena energía siempre 🌟',
+      'Paso a paso, con ilusión y confianza 🌱',
+      '¡Mucho ánimo! Seguro que [disfrutarás|disfrutaréis] del camino ☀️',
+      'Me encantará [ayudarte|ayudaros] en lo que haga falta 🤝',
+      'Confío en [ti|vosotros]. ¡A por una jornada estupenda! 🌟',
+      'Un abrazo lleno de fuerza, ilusión y cariño 💚'
+    ],
+    'Humor':[
+      '—¿Qué le dice un jardinero a otro? —¡Disfrutemos mientras podamos! 🌱😂',
+      '—¿Cuál es el animal más antiguo? —La cebra, ¡porque está en blanco y negro! 🦓😄',
+      '—¿Qué hace una abeja en el gimnasio? —¡Zum-ba! 🐝💃',
+      '—¿Qué le dice un semáforo a otro? —¡Mírame, que me estoy cambiando! 🚦😂',
+      '—¿Por qué los pájaros vuelan hacia el sur? —¡Porque andando tardarían demasiado! 🐦😄',
+      '—¿Qué hace una vaca cuando sale el sol? —¡Sombra! 🐮☀️',
+      '—¿Qué le dice un techo a otro? —¡Techo de menos! 🏠❤️',
+      '—¿Cuál es el colmo de un electricista? —Que su mujer se llame Luz y sus hijos le sigan la corriente. ⚡😂',
+      '—¿Qué le dice un pez a otro? —¡Nada, nada! 🐟😄',
+      '—¿Qué hace un ordenador cuando tiene frío? —¡Cierra Windows! 💻🤣'
+    ]
+  }},
+  responder:{ name:'Responder', icon:'↩️', groups:{
+    'Rápidas':[
+      '👍👍👍',
+      'Recibido ✅ gracias 🙏👍👍🙏✅',
+      'Gracias 🙏🙏🙏🙏🙏🥰🙏🙏🙏🙏🙏',
+      'Vale 👌 perfecto 👍👍👍👍👍👌',
+      'Amén 🙏🙏🙏🙏🙏🥰🙏🙏🙏🙏🙏',
+      '10 minutos ⏰⏰⏰',
+      'Llamo enseguida 😘📞😘',
+      'Ahora escribo ✍️📱👍📱✍️'
+    ],
+    'Cariñosas':[
+      'Un abrazo 🥰🍀💕😘😊😘💕🍀🥰',
+      'Yo también 😍❤️😍',
+      'Besitos 😘😘😘😘😘🥰😘😘😘😘😘',
+      'Abrazos y besos 🤗😘🤗',
+      '🍀🍀🍀🍀🍀',
+      '😍😍😍😍😍',
+      '🥰🥰🥰🥰🥰',
+      'Igualmente ❤️🙏🥰😘😊😘🥰🙏❤️'
+    ],
+    'Ánimo':[
+      '¡Ánimo, tú puedes! 💪🔥👏🔥💪',
+      'Mucha suerte, de verdad, campeón 🍀🤞🌟🤞🍀',
+      '¡Enhorabuena! 🎉👏🥳🙌🥰🙌🥳👏🎉',
+      'Te mando un abrazo lleno de cariño 🤗💕🙏💕🤗',
+      'Me alegro muchísimo 😍🙌🎉🙌😍',
+      'Cuenta conmigo para lo que sea 🤝💪❤️💪🤝',
+      'Qué alegría tan grande me das 🎉😍👏😍🎉',
+      'Seguro que saldrá genial ✨🙌😊🙌✨'
+    ]
+  }}
+};
+
+/* ---------- PADRES / ABUELOS (personalizable) ---------- */
+const WHO_LIST = ['Mamá','Papá','Mamá y Papá','Abuelita','Abuelito','Abuelitos'];
+const WHO = {
+  'Mamá':        { icon:'👩‍👧',  pl:false },
+  'Papá':        { icon:'👨‍👧',  pl:false },
+  'Mamá y Papá': { icon:'👨‍👩‍👧', pl:true },
+  'Abuelita':    { icon:'👵',    pl:false },
+  'Abuelito':    { icon:'👴',    pl:false },
+  'Abuelitos':   { icon:'👵👴',  pl:true }
+};
+/* {n} = nombre · [singular|plural] = concordancia */
+function fill(t, w){
+  const i = WHO[w];
+  const base = t.replace(/\[([^\]|]*)\|([^\]]*)\]/g, (m, x, y) => i.pl ? y : x);
+  const n = disp(w);
+  const make = x => base.replace(/\{n\}/g, () => x);
+  const out = make(n);
+  if(!hasFour(out)) return out;
+  return ['mi ' + n, 'mi querido ' + n].map(make).find(x => !hasFour(x)) || out;
+}
+
+/* ---------- ESTADO ---------- */
+const ORDER = ['padres','familia','mujer','amigos','responder'];
+let cat = 'padres';
+let who = WHO[store_get('whatpro_who','Mamá')] ? store_get('whatpro_who','Mamá') : 'Mamá';
+let group = 'Buenos días';
+let ddOpen = false; /* false | 'padres' | 'familia' | 'amigos' | 'mujer' */
+let names = store_get('whatpro_names', {}); /* nombres personalizados de Padres/Abuelos */
+if(!names || typeof names !== 'object' || Array.isArray(names)) names = {};
+const disp = w => names[w] || w;
+let fam = String(store_get('whatpro_familia','') || ''); /* nombre de la familia */
+let love = String(store_get('whatpro_pareja','') || ''); /* nombre de la pareja */
+/* nombres de "Otros": uno para la persona y otro para el grupo */
+const otherNames = {
+  sing: String(store_get('whatpro_other_sing','') || ''),
+  plur: String(store_get('whatpro_other_plur','') || '')
+};
+/* ¿alguna frase (o el mensaje entero) tiene 4 palabras? */
+const countWords = t => (t.match(/[\p{L}\p{N}]+/gu) || []).length;
+const hasFour = t => [t].concat(t.split(/[\p{Extended_Pictographic}️‍.!?¡¿]+/u)).some(x => countWords(x) === 4);
+/* pone el nombre antes del primer emoji, sin dejar frases de 4 palabras */
+function addName(t, name){
+  if(!name) return t;
+  t = t.replace(/, chicos(?= )/, ''); /* con nombre, «chicos» sobra */
+  const i = t.search(/\p{Extended_Pictographic}/u);
+  const head = (i < 0 ? t : t.slice(0, i)).trim();
+  const tail = i < 0 ? '' : ' ' + t.slice(i);
+  const end = (head.match(/[!?.]+$/) || [''])[0];
+  const low = t.replace(/\p{L}/u, c => c.toLowerCase());
+  const options = [
+    head.slice(0, head.length - end.length) + ', ' + name + end + tail,
+    'Hola ' + name + ', ' + low,
+    'Oye, hola ' + name + ', ' + low
+  ];
+  return options.find(o => !hasFour(o)) || options[0];
+}
+/* en Pareja el nombre sustituye a «amor»; si una frase queda en 4 palabras se usa «mi Nombre» */
+function withName(t){
+  if(!love) return t;
+  const put = n => t.replace(/(mi )?\bamor\b/gi, () => n);
+  const out = put(love);
+  return hasFour(out) ? put('mi ' + love) : out;
+}
+/* en Familia el nombre sustituye a «familia» / «la familia» */
+function withFam(t){
+  if(!fam) return t;
+  const put = n => t.replace(/\b(la )?familia\b/gi, () => n);
+  const out = put(fam);
+  if(!hasFour(out)) return out;
+  return ['mi ' + fam, 'querida ' + fam].map(put).find(x => !hasFour(x)) || out;
+}
+const NUMS = { sing:{ icon:'👤', label:'Singular' }, plur:{ icon:'👥', label:'Plural' } };
+/* personas adicionales (botón +): se guardan en el navegador */
+let people = store_get('whatpro_people', []);
+if(!Array.isArray(people)) people = [];
+people = people.filter(p => p && typeof p.id === 'string' && typeof p.name === 'string' && p.name.trim());
+const isPerson = id => typeof id === 'string' && id.indexOf('p_') === 0 && people.some(p => p.id === id);
+const personOf = id => people.find(p => p.id === id);
+const savePeople = () => store.set('whatpro_people', people);
+/* favoritos ⭐: clave propia, no toca ningún dato existente */
+let favs = store_get('whatpro_favs', []);
+if(!Array.isArray(favs)) favs = [];
+favs = favs.filter(id => typeof id === 'string');
+const isFav = id => favs.indexOf(id) !== -1;
+function toggleFav(id){
+  if(isFav(id)) favs = favs.filter(x => x !== id); else favs.push(id);
+  store.set('whatpro_favs', favs);
+}
+/* buscador: solo filtra lo que se muestra, no guarda nada */
+const FINDER_MIN = 6; /* el buscador aparece a partir de este número de contactos */
+let finderQuery = '', favOnly = false;
+const fold = x => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+function makeMatcher(){
+  const q = fold(finderQuery).trim();
+  const phoneQ = /^[\d\s+\-().]+$/.test(q) ? q.replace(/\D/g, '') : '';
+  return p => {
+    if(favOnly && !isFav(p.id)) return false;
+    if(!q) return true;
+    if(fold(p.name).indexOf(q) !== -1) return true;
+    return !!phoneQ && digits(String(store.get(phoneKey(p.id), ''))).indexOf(phoneQ) !== -1;
+  };
+}
+/* orden de las pastillas superiores (personalizable arrastrando) */
+function baseOrder(){ const o = []; ORDER.forEach(id => { o.push(id); if(id === 'amigos') people.forEach(p => o.push(p.id)); }); return o; }
+function fullOrder(){
+  const base = baseOrder(), saved = store_get('whatpro_order', []), out = [];
+  if(Array.isArray(saved)) saved.forEach(id => { if(base.indexOf(id) !== -1 && out.indexOf(id) === -1) out.push(id); });
+  base.forEach(id => { if(out.indexOf(id) === -1) out.push(id); });
+  return out;
+}
+let num = store_get('whatpro_num','sing') === 'plur' ? 'plur' : 'sing';
+
+const $ = id => document.getElementById(id);
+// Conserva las referencias aunque renderTabs vacíe el contenedor #cats.
+const IMPORT_CONTACTS_BUTTON = $('importContacts');
+const EXPORT_CONTACTS_BUTTON = $('exportContacts');
+const RESET_ALL_BUTTON = $('resetAll');
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v===null? d : JSON.parse(v);}catch(e){return d;} },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+function store_get(k, d){ try{ const v = localStorage.getItem(k); return v===null? d : JSON.parse(v);}catch(e){return d;} }
+
+/* clave efectiva: en "Padres" cada persona (Mamá, Papá, Abuelita…) tiene sus propios datos */
+const ck = () => cat === 'padres' ? 'padres.' + who : cat;
+const phoneKey  = c => 'zapmimo_phone_' + c;
+const groupsKey = c => 'whatpro_groups_' + c;
+const msgsKey   = (c,g) => 'whatpro_msgs_' + c + '::' + g;
+const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+/* ---------- MIGRACIONES ---------- */
+(function migrate(){
+  const firstGroup = c => (c==='madre' || c==='padre') ? 'Buenos días' : Object.keys(DATA[c].groups)[0];
+  /* 1) mensajes propios de la primera versión */
+  ['madre','padre','familia','mujer','amigos','responder'].forEach(c=>{
+    const old = store.get('zapmimo_custom_' + c, []);
+    if(old.length){
+      const k = msgsKey(c, firstGroup(c));
+      store.set(k, old.concat(store.get(k, [])));
+    }
+    store.del('zapmimo_custom_' + c);
+  });
+  /* 2) Mamá y Papá separados → categoría Padres */
+  const OLD = { madre:'Mamá', padre:'Papá' };
+  Object.keys(OLD).forEach(oc=>{
+    const nk = 'padres.' + OLD[oc];
+    const ph = store.get(phoneKey(oc), null);
+    if(ph !== null && store.get(phoneKey(nk), null) === null) store.set(phoneKey(nk), ph);
+    store.del(phoneKey(oc));
+    const gl = store.get(groupsKey(oc), []);
+    if(gl.length) store.set(groupsKey(nk), store.get(groupsKey(nk), []).concat(gl));
+    store.del(groupsKey(oc));
+    ['Buenos días','Buenas noches','Día a día'].concat(gl).forEach(g=>{
+      const m = store.get(msgsKey(oc, g), []);
+      if(m.length) store.set(msgsKey(nk, g), m.concat(store.get(msgsKey(nk, g), [])));
+      store.del(msgsKey(oc, g));
+    });
+  });
+  /* 3) grupo "Ocupado" de Responder ya no existe: sus mensajes propios pasan a "Rápidas" */
+  const oc = store.get(msgsKey('responder','Ocupado'), []);
+  if(oc.length) store.set(msgsKey('responder','Rápidas'), oc.concat(store.get(msgsKey('responder','Rápidas'), [])));
+  store.del(msgsKey('responder','Ocupado'));
+})();
+
+/* ---------- ENVÍO ---------- */
+function digits(s){ return (s||'').replace(/\D/g,''); }
+
+function sendWhatsApp(text){
+  text = (text||'').trim();
+  if(!text){ toast(tr('noMessage')); return; }
+  const phone = digits($('phone').value);
+  const q = (phone ? 'phone=' + phone + '&' : '') + 'text=' + encodeURIComponent(text);
+
+  if(isMobile){
+    window.location.href = 'whatsapp://send?' + q;
+    setTimeout(() => {
+      if(!document.hidden){
+        window.location.href = 'https://wa.me/' + (phone||'') + '?text=' + encodeURIComponent(text);
+      }
+    }, 1800);
+  } else {
+    window.open('https://web.whatsapp.com/send?' + q, 'zapmimo_whatsapp_web');
+  }
+  toast(phone ? tr('opening') : tr('chooseContact'));
+}
+
+/* ---------- INTERFAZ ---------- */
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+const catName = id => isPerson(id) ? personOf(id).name : id === 'padres' ? displayWho(who) : id === 'familia' && fam ? fam : id === 'mujer' && love ? love : id === 'amigos' ? (otherNames[num] || (language === 'en' ? tr('others') + ' (' + tr(num === 'sing' ? 'singular' : 'plural') + ')' : DATA[id].name + ' (' + NUMS[num].label + ')')) : (language === 'en' ? tr(CATEGORY_KEYS[id]) : DATA[id].name);
+const agree = (t, pl) => t.replace(/\[([^\]|]*)\|([^\]]*)\]/g, (m, x, y) => pl ? y : x);
+const catIcon = id => isPerson(id) ? (personOf(id).pl ? '👥' : '🙂') : id === 'padres' ? WHO[who].icon : DATA[id].icon;
+
+
+/* Mensajes predefinidos en inglés. Se mantienen los mismos grupos y el mismo orden. */
+const EN_PRESETS = {
+  'Buenos días':[
+    'Good morning, {target}! ☀️ Wishing you a wonderful day 🥰💕',
+    'A big hug to start the day, {target}! 🤗❤️',
+    'Hope your morning is full of good things ☀️🌷',
+    'Sending you lots of love and positive energy today 💕✨',
+    'Rise and shine! Have a lovely day 🌞☕',
+    'Just stopping by to say hello and send you a big hug 😘',
+    'Wishing you a beautiful morning and a day full of smiles 🌷😊',
+    'Have a fantastic day, {target}! Sending you a big hug ☀️🤗'
+  ],
+  'Buenas noches':[
+    'Good night, {target}! 🌙 Sleep well and sweet dreams ❤️😴',
+    'Wishing you a peaceful and lovely night ✨🌙',
+    'Sending you a big goodnight hug 🤗💕',
+    'Rest well and wake up smiling tomorrow 🌟',
+    'Sweet dreams! Lots of love 😘💤',
+    'See you tomorrow. Have a beautiful night ❤️',
+    'May your night be calm, happy and full of lovely dreams 🌙💖',
+    'A warm hug and lots of kisses before bedtime 😘🌟'
+  ],
+  'Día a día':[
+    'Hope you have a lovely day, {target}! 🥰',
+    'I’ll give you a call shortly 📞😘',
+    'Take good care and enjoy your day ❤️',
+    'If you need anything, just let me know. I’m here for you 🤗',
+    'I’ve arrived safely. All is well here 🏠😊',
+    'Sending you a big hug and lots of love 💕',
+    'Lots of love and big hugs for you 🤗💕',
+    'Have a happy day! Hope everything goes wonderfully 🌷😊'
+  ],
+  'Agradecimiento':[
+    'Thank you for your kindness. You made my day! ☀️❤️',
+    'Thank you for always being there 🤗💕',
+    'What a lovely gesture. Thank you so much! 🥰',
+    'I really appreciate every little thing you do ❤️🙏',
+    'Thank you! That means a lot to me 😊',
+    'So grateful to have you in my life 🌟',
+    'It’s wonderful to have you close. A big hug 😘',
+    'Sending love and gratitude your way ❤️🌷',
+    'Thank you for sharing these moments with me 🥰',
+    'I feel lucky to have you in my life. Lots of love ❤️'
+  ],
+  'Salud y cuidados':[
+    'Take good care of yourself ❤️ Your wellbeing matters most 🤗',
+    'Have you eaten? Hope you enjoy your meal! 😊🍎',
+    'Wishing you a day full of energy and wellbeing ☀️💚',
+    'Remember to take a little time for yourself 🌷',
+    'Keep hydrated and take it easy 💧🥰',
+    'Sending you a hug and my very best wishes ❤️',
+    'Hope you’re feeling great today! 🌞',
+    'Look after yourself. A big kiss 😘💚',
+    'May every day bring you good health and happy moments 🍀',
+    'Wishing you a peaceful day filled with wellbeing 🌸'
+  ],
+  'Apoyo':[
+    'I’m with you, sending positive energy and lots of love 💪❤️',
+    'You can always count on me 🤗',
+    'Sending you a huge hug and lots of affection 🥰',
+    'One step at a time. Every little step counts 🌱',
+    'Keep going! You’ve got this ☀️',
+    'I’m here whenever you need someone to talk to ❤️',
+    'I believe in you. Have a wonderful day! 🌟',
+    'Sending you strength, hope and a big hug 💚',
+    'The important thing is to enjoy every moment 🍀',
+    'You can do it! Sending you a hug full of love and encouragement 🙌'
+  ],
+  'Humor':[
+    'Why did the scarecrow win an award? Because he was outstanding in his field! 🌾😂',
+    'I told my computer I needed a break. It said: “No problem, I’ll go to sleep.” 💻😄',
+    'What do you call a bear with no teeth? A gummy bear! 🐻😂',
+    'Why don’t eggs tell jokes? They might crack up! 🥚🤣',
+    'What do you call a fake noodle? An impasta! 🍝😄',
+    'Why was the maths book sad? It had too many problems! 📚😂',
+    'Why did the bicycle fall over? It was two-tired! 🚲🤣',
+    'What do you call cheese that isn’t yours? Nacho cheese! 🧀😄',
+    'Why did the coffee call the police? It got mugged! ☕😂',
+    'What did one wall say to the other? I’ll meet you at the corner! 🧱😄'
+  ],
+  'Saludos':[
+    'Hello, {target}! Just stopping by to send you a smile 😊',
+    'A big hello and a warm hug! 🤗',
+    'Thinking of you and wishing you a lovely day 🌷',
+    'Sending good vibes your way ☀️💕',
+    'Hope everything is going wonderfully for you!',
+    'A little message to remind you that I’m thinking of you ❤️',
+    'Wishing you all the best and sending a big hug 🌟',
+    'Lovely to hear from you! Hope you’re doing well 😊'
+  ],
+  'Quedar':[
+    'Shall we meet up soon? It would be lovely to see you 😊',
+    'Are you free one of these days? Let’s catch up ☕',
+    'Fancy doing something fun together? 🎉',
+    'Let me know when you’re available. Big hug!',
+    'It’s been too long! We should arrange a get-together 😘',
+    'Would you like to meet for a coffee sometime? ☕',
+    'Tell me what time works best for you and we’ll arrange it 👍',
+    'I’m nearly there. See you in a few minutes! 🚗'
+  ],
+  'Agradecer':[
+    'Thanks so much! I really appreciate it ❤️',
+    'That was so thoughtful of you. Thank you! 🥰',
+    'I’m very grateful. Sending you a big hug 🤗',
+    'Thank you for thinking of me. It means a lot 💕',
+    'You made me smile. Thank you! 😊',
+    'Many thanks for everything! 🌷',
+    'Thanks for your time and for being so thoughtful 🙌',
+    'It was a pleasure. Thank you again! 🌟'
+  ],
+  'Rápidas':[
+    'Absolutely! 😊',
+    'Of course! ❤️',
+    'Sounds good to me! 👍',
+    'Thank you so much! 🙏',
+    'I’ll let you know shortly 📞',
+    'Perfect, speak soon! 😘',
+    'Sending you a big hug 🤗',
+    'Have a lovely day! ☀️'
+  ],
+  'Cariñosas':[
+    'Sending you a huge hug and lots of love ❤️🤗',
+    'You’re always in my thoughts 🥰',
+    'A big kiss and all my affection 😘💕',
+    'So lucky to have you in my life ❤️',
+    'Sending you warmth, love and a big smile 🌷',
+    'You mean a lot to me. Never forget that 💖',
+    'A little message full of love just for you 💌',
+    'Lots of hugs and kisses! 🤗😘'
+  ],
+  'Ánimo':[
+    'You’ve got this! I’m cheering you on 💪❤️',
+    'One step at a time. You’re doing great 🌱',
+    'Believe in yourself. I certainly do! 🌟',
+    'Sending you strength and positive thoughts 🤗',
+    'You are stronger than you think 💚',
+    'Keep your spirits up. Better days are ahead ☀️',
+    'I’m here for you, every step of the way ❤️',
+    'A big hug and lots of encouragement! 🙌'
+  ]
+};
+function englishPresetGroups(c){
+  const namesByCategory = {
+    padres: displayWho(who),
+    familia: fam || 'family',
+    mujer: love || 'love',
+    amigos: otherNames[num] || (num === 'plur' ? 'everyone' : 'you'),
+    responder: ''
+  };
+  const target = isPerson(c) ? personOf(c).name : (namesByCategory[c] || '');
+  const groups = {};
+  const source = c === 'responder'
+    ? ['Rápidas','Cariñosas','Ánimo']
+    : (c === 'amigos' || isPerson(c))
+      ? ['Saludos','Quedar','Agradecer','Buenos días','Buenas noches','Día a día','Agradecimiento','Salud y cuidados','Apoyo','Humor']
+      : Object.keys(EN_PRESETS).filter(g => !['Saludos','Quedar','Agradecer','Rápidas','Cariñosas','Ánimo'].includes(g));
+  source.forEach(g => {
+    groups[g] = (EN_PRESETS[g] || []).map(m => m.replace(/\{target\}/g, target || 'there'));
+  });
+  return groups;
+}
+
+function presetGroups(c){
+  if(language === 'en') return englishPresetGroups(c);
+  const out = {};
+  if(isPerson(c)){
+    const p = personOf(c);
+    Object.keys(DATA.amigos.groups).forEach(g => { out[g] = DATA.amigos.groups[g].map(t => addName(agree(t, !!p.pl), p.name)); });
+    return out;
+  }
+  if(c === 'amigos'){
+    Object.keys(DATA.amigos.groups).forEach(g => { out[g] = DATA.amigos.groups[g].map(t => addName(agree(t, num === 'plur'), otherNames[num])); });
+    return out;
+  }
+  if(c === 'familia'){
+    Object.keys(DATA.familia.groups).forEach(g => {
+      out[g] = DATA.familia.groups[g].map(t => withFam(agree(t, num === 'plur')));
+    });
+    return out;
+  }
+  if(c === 'mujer'){
+    Object.keys(DATA.mujer.groups).forEach(g => { out[g] = DATA.mujer.groups[g].map(withName); });
+    return out;
+  }
+  if(c !== 'padres') return DATA[c].groups;
+  Object.keys(DATA.padres.tpl).forEach(g => { out[g] = DATA.padres.tpl[g].map(t => fill(t, who)); });
+  return out;
+}
+
+function customGroups(){ return store.get(groupsKey(ck()), []); }
+function groupNames(){ return Object.keys(presetGroups(cat)).concat(customGroups()); }
+function isCustomGroup(g){ return customGroups().indexOf(g) !== -1; }
+
+function loadPhone(){ $('phone').value = store.get(phoneKey(ck()), ''); }
+
+function addGroup(name){
+  name = String(name || '').trim();
+  if(!name){ toast(tr('enterGroup')); return false; }
+  if(groupNames().some(g => g.toLowerCase() === name.toLowerCase())){
+    toast(tr('groupExists')); return false;
+  }
+  const key = groupsKey(ck());
+  const list = customGroups().filter(g => typeof g === 'string');
+  list.push(name);
+  store.set(key, list);
+
+  // Comprueba que el navegador ha guardado realmente el grupo.
+  const saved = store.get(key, []);
+  if(!Array.isArray(saved) || !saved.includes(name)){
+    toast(tr('storageError'));
+    return false;
+  }
+  group = name;
+  ddOpen = false;
+  render();
+  toast(tr('groupCreated'));
+  return true;
+}
+
+function deleteGroup(){
+  if(!isCustomGroup(group)) return;
+  if(!confirm(language === 'en' ? tr('deleteConfirm') : '¿Borrar el grupo "' + group + '" y todos sus mensajes?')) return;
+  store.set(groupsKey(ck()), customGroups().filter(g => g !== group));
+  store.del(msgsKey(ck(), group));
+  group = groupNames()[0]; render(); toast(tr('groupDeleted'));
+}
+
+function saveMsg(text){
+  text = (text||'').trim();
+  if(!text){ toast(tr('savePrompt')); return false; }
+  const list = store.get(msgsKey(ck(), group), []);
+  list.unshift(text); store.set(msgsKey(ck(), group), list);
+  toast(language === 'en' ? tr('saved') + ' "' + displayGroup(group) + '" ✅' : 'Guardado arriba en "' + group + '" ✅');
+  return true;
+}
+
+/* ---------- PERSONAS ADICIONALES (+) ---------- */
+function removePerson(id){
+  const p = personOf(id); if(!p) return;
+  if(!confirm(tr('deletePersonConfirm').replace('{n}', p.name))) return;
+  const prefixes = [groupsKey(id), phoneKey(id), 'whatpro_msgs_' + id + '::'];
+  const del = [];
+  for(let i = 0; i < localStorage.length; i++){
+    const k = localStorage.key(i);
+    if(k && prefixes.some(x => k === x || k.indexOf('whatpro_msgs_' + id + '::') === 0)) del.push(k);
+  }
+  del.forEach(k => store.del(k));
+  people = people.filter(x => x.id !== id); savePeople();
+  if(isFav(id)){ favs = favs.filter(x => x !== id); store.set('whatpro_favs', favs); }
+  if(cat === id){ cat = 'amigos'; group = groupNames()[0]; loadPhone(); }
+  ddOpen = false; render(); toast(tr('personDeleted'));
+}
+
+function addPerson(name, pl){
+  name = String(name || '').trim().slice(0, 30);
+  if(!name){ toast(tr('enterPerson')); return false; }
+  if(people.some(p => p.name.toLowerCase() === name.toLowerCase())){ toast(tr('personExists')); return false; }
+  const id = 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  people.push({ id, name, pl: !!pl, man: true });
+  savePeople();
+  const saved = store.get('whatpro_people', []);
+  if(!Array.isArray(saved) || !saved.some(p => p.id === id)){ people.pop(); toast(tr('storageError')); return false; }
+  if(store.get('whatpro_order', null)){
+    const o = fullOrder().filter(x => x !== id); let k = -1;
+    o.forEach((x, i) => { if(x === 'amigos' || isPerson(x)) k = i; });
+    o.splice(k + 1, 0, id); store.set('whatpro_order', o);
+  }
+  cat = id; ddOpen = false; group = groupNames()[0]; loadPhone(); render();
+  toast(tr('personAdded'));
+  return true;
+}
+
+function tagTab(cats, n0, id){ if(cats.children[n0]) cats.children[n0].dataset.id = id; }
+function renderPersonTab(cats, p){
+  {
+    const id = p.id;
+    const wrap = document.createElement('div'); wrap.className = 'dd';
+    const b = document.createElement('button');
+    b.className = 'tab' + (id === cat ? ' active' : '');
+    b.textContent = catIcon(id) + ' ' + p.name + (isFav(id) ? ' ⭐' : '') + ' ▾';
+    b.setAttribute('aria-haspopup','listbox'); b.setAttribute('aria-expanded', ddOpen === id ? 'true' : 'false');
+    b.onclick = e => {
+      e.stopPropagation();
+      if(cat !== id){ cat = id; group = groupNames()[0]; loadPhone(); ddOpen = id; }
+      else ddOpen = ddOpen === id ? false : id;
+      render();
+    };
+    wrap.appendChild(b);
+    if(ddOpen === id){
+      const menu = document.createElement('div'); menu.className = 'dd-menu'; menu.setAttribute('role','listbox');
+      const options = [
+        { key:'sing', text:NUMS.sing.icon + ' ' + tr('singular'), sel:!p.pl },
+        { key:'plur', text:NUMS.plur.icon + ' ' + tr('plural'), sel:!!p.pl },
+        { key:'fav', text:(isFav(id) ? '☆ ' + tr('favRemove') : '⭐ ' + tr('favAdd')), sel:false },
+        { key:'rename', text:'✏️ ' + tr('personName'), sel:false },
+        { key:'delete', text:'🗑 ' + tr('deletePerson'), sel:false }
+      ];
+      options.forEach(opt => {
+        const o = document.createElement('button');
+        o.className = 'dd-item' + (opt.sel ? ' sel' : '');
+        o.textContent = opt.text;
+        o.onclick = e => {
+          e.stopPropagation();
+          if(opt.key === 'delete'){ removePerson(id); return; }
+          if(opt.key === 'fav'){ toggleFav(id); ddOpen = false; render(); return; }
+          if(opt.key === 'rename'){
+            const name = prompt(tr('personName') + ':', p.name);
+            if(name !== null){
+              const v = name.trim().slice(0, 30);
+              if(v && !people.some(x => x.id !== id && x.name.toLowerCase() === v.toLowerCase())) p.name = v;
+            }
+          } else { p.pl = opt.key === 'plur'; }
+          savePeople();
+          ddOpen = false;
+          if(groupNames().indexOf(group) === -1) group = groupNames()[0];
+          loadPhone(); render();
+        };
+        menu.appendChild(o);
+      });
+      wrap.appendChild(menu);
+    }
+    cats.appendChild(wrap);
+    const m = wrap.querySelector('.dd-menu');
+    if(m && m.getBoundingClientRect().right > document.documentElement.clientWidth - 8) m.classList.add('right');
+  }
+}
+
+function renderPlusButton(cats){
+  const plus = document.createElement('button');
+  plus.type = 'button'; plus.className = 'tab add-person'; plus.textContent = '+';
+  plus.title = tr('addPerson'); plus.setAttribute('aria-label', tr('addPerson'));
+  plus.setAttribute('aria-expanded', 'false');
+  plus.onclick = e => {
+    e.stopPropagation();
+    const existing = cats.querySelector('.person-form');
+    if(existing){ existing.remove(); plus.setAttribute('aria-expanded','false'); return; }
+    const form = document.createElement('div'); form.className = 'group-create person-form';
+    const inp = document.createElement('input');
+    inp.type = 'text'; inp.maxLength = 30; inp.placeholder = tr('personNamePh'); inp.setAttribute('aria-label', tr('addPerson'));
+    const sel = document.createElement('select'); sel.setAttribute('aria-label', tr('singular') + ' / ' + tr('plural'));
+    [['sing', NUMS.sing.icon + ' ' + tr('singular')], ['plur', NUMS.plur.icon + ' ' + tr('plural')]].forEach(([v, t]) => {
+      const op = document.createElement('option'); op.value = v; op.textContent = t; sel.appendChild(op);
+    });
+    const ok = document.createElement('button'); ok.type = 'button'; ok.textContent = tr('add');
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'cancel'; cancel.textContent = tr('cancel');
+    const submit = () => { if(addPerson(inp.value, sel.value === 'plur')) return; inp.focus(); };
+    ok.onclick = submit;
+    inp.addEventListener('keydown', ev => {
+      if(ev.key === 'Enter'){ ev.preventDefault(); submit(); }
+      if(ev.key === 'Escape'){ form.remove(); plus.setAttribute('aria-expanded','false'); }
+    });
+    cancel.onclick = () => { form.remove(); plus.setAttribute('aria-expanded','false'); };
+    form.addEventListener('click', ev => ev.stopPropagation());
+    form.append(inp, sel, ok, cancel);
+    cats.insertBefore(form, tools.nextSibling);
+    plus.setAttribute('aria-expanded','true');
+    inp.focus();
+  };
+  cats.appendChild(plus);
+  const tools = document.createElement('span'); tools.className = 'top-data-tools';
+  // Los botones se guardan en referencias estables: tras cats.innerHTML='' ya no
+  // están en el DOM y getElementById devolvería null.
+  tools.append(IMPORT_CONTACTS_BUTTON, EXPORT_CONTACTS_BUTTON, RESET_ALL_BUTTON); cats.appendChild(tools);
+}
+
+function renderTabs(){
+  const cats = $('cats'); cats.innerHTML = '';
+  const match = makeMatcher();
+  const ord = fullOrder();
+  const nonP = ord.filter(id => !isPerson(id));
+  const manual = ord.filter(id => isPerson(id) && personOf(id).man);
+  const imported = ord.filter(id => isPerson(id) && !personOf(id).man);
+  const drawTab = id=>{
+    const n0 = cats.children.length;
+    if(isPerson(id)){
+      const p = personOf(id);
+      if(id !== cat && !match(p)) return; /* la persona seleccionada nunca desaparece */
+      renderPersonTab(cats, p); tagTab(cats, n0, id); return;
+    }
+    const b = document.createElement('button');
+    b.className = 'tab' + (id===cat ? ' active':'');
+    if(id === 'padres' || id === 'familia' || id === 'amigos' || id === 'mujer'){
+      const wrap = document.createElement('div'); wrap.className = 'dd';
+      b.textContent = catIcon(id) + ' ' + catName(id) + ' ▾';
+      b.setAttribute('aria-haspopup','listbox'); b.setAttribute('aria-expanded', ddOpen === id ? 'true' : 'false');
+      b.onclick = e => {
+        e.stopPropagation();
+        if(cat !== id){ cat = id; group = groupNames()[0]; loadPhone(); ddOpen = id; }
+        else ddOpen = ddOpen === id ? false : id;
+        render();
+      };
+      wrap.appendChild(b);
+      if(ddOpen === id){
+        const menu = document.createElement('div'); menu.className = 'dd-menu'; menu.setAttribute('role','listbox');
+        const options = id === 'padres'
+          ? WHO_LIST.map(w => ({ key:w, text:WHO[w].icon + ' ' + displayWho(w), sel:w === who }))
+              .concat([{ key:'rename', text:'✏️ ' + tr('rename') + ' ' + (language === 'en' ? displayWho(who) : 'de «' + disp(who) + '»'), sel:false }])
+              .concat(names[who] ? [{ key:'rename-clear', text:'✖ ' + (language === 'en' ? 'Restore ' : 'Volver a «') + who + (language === 'en' ? '' : '»'), sel:false }] : [])
+          : id === 'familia'
+          ? [{ key:'set', text:'✏️ ' + (fam ? tr('changeName') : tr('setName')), sel:false }]
+              .concat(fam ? [{ key:'clear', text:'✖ ' + (language === 'en' ? 'Restore “Family”' : 'Volver a «familia»'), sel:false }] : [])
+          : id === 'mujer'
+          ? [{ key:'set', text:'✏️ ' + (love ? tr('changeName') : tr('setName')), sel:false }]
+              .concat(love ? [{ key:'clear', text:'✖ ' + (language === 'en' ? 'Restore “Partner”' : 'Volver a «amor»'), sel:false }] : [])
+          : Object.keys(NUMS).map(n => ({ key:n, text:NUMS[n].icon + ' ' + tr(n === 'sing' ? 'singular' : 'plural') + ' · ' + (otherNames[n] || tr(n === 'sing' ? 'person' : 'group')), sel:n === num }))
+              .concat([
+                { key:'name-sing', text:'✏️ ' + tr('personName'), sel:false },
+                { key:'name-plur', text:'✏️ ' + tr('groupLabel'), sel:false }
+              ])
+              .concat(otherNames[num] ? [{ key:'name-clear', text:'✖ ' + (language === 'en' ? 'Remove “' + otherNames[num] + '”' : 'Quitar «' + otherNames[num] + '»'), sel:false }] : []);
+        options.forEach(opt=>{
+          const o = document.createElement('button');
+          o.className = 'dd-item' + (opt.sel ? ' sel' : '');
+          o.textContent = opt.text;
+          o.onclick = e => {
+            e.stopPropagation();
+            if(id === 'padres'){
+              if(opt.key === 'rename-clear'){ delete names[who]; store.set('whatpro_names', names); }
+              else if(opt.key === 'rename'){
+                const name = prompt((language === 'en' ? 'Name for ' : 'Nombre para «') + displayWho(who) + (language === 'en' ? ' (e.g. Mum, Grandma, Dad John):' : '» (ej. Mami, Yaya, Papá Juan):'), disp(who));
+                if(name !== null){
+                  const v = name.trim().slice(0, 30);
+                  if(v && v !== who) names[who] = v; else delete names[who];
+                  store.set('whatpro_names', names);
+                }
+              }
+              else { who = opt.key; store.set('whatpro_who', who); }
+            }
+            else if(id === 'familia'){
+              if(opt.key === 'clear'){ fam = ''; store.del('whatpro_familia'); }
+              else {
+                const name = prompt(tr('familyName') + ' (e.g. The García family):', fam);
+                if(name !== null){ fam = name.trim().slice(0, 30); store.set('whatpro_familia', fam); }
+              }
+            }
+            else if(id === 'amigos'){
+              if(opt.key === 'name-clear'){ otherNames[num] = ''; store.del('whatpro_other_' + num); }
+              else if(opt.key.indexOf('name-') === 0){
+                const n = opt.key.slice(5);
+                const name = prompt(n === 'sing' ? tr('personName') + ':' : tr('groupLabel') + ':', otherNames[n]);
+                if(name !== null){
+                  otherNames[n] = name.trim().slice(0, 30); store.set('whatpro_other_' + n, otherNames[n]);
+                  num = n; store.set('whatpro_num', num);
+                }
+              }
+              else { num = opt.key; store.set('whatpro_num', num); }
+            }
+            else if(opt.key === 'clear'){ love = ''; store.del('whatpro_pareja'); }
+            else {
+              const name = prompt(tr('partnerName') + ':', love);
+              if(name !== null){ love = name.trim().slice(0, 30); store.set('whatpro_pareja', love); }
+            }
+            ddOpen = false;
+            if(groupNames().indexOf(group) === -1) group = groupNames()[0];
+            loadPhone(); render();
+          };
+          menu.appendChild(o);
+        });
+        wrap.appendChild(menu);
+      }
+      cats.appendChild(wrap);
+      const m = wrap.querySelector('.dd-menu');
+      if(m && m.getBoundingClientRect().right > document.documentElement.clientWidth - 8) m.classList.add('right');
+    } else {
+      b.textContent = catIcon(id) + ' ' + catName(id);
+      b.onclick = ()=>{ cat = id; ddOpen = false; group = groupNames()[0]; loadPhone(); render(); };
+      cats.appendChild(b);
+    }
+    tagTab(cats, n0, id);
+  };
+  nonP.forEach(drawTab);
+  manual.forEach(drawTab); /* contactos añadidos a mano: delante del botón + */
+  renderPlusButton(cats);
+  imported.forEach(drawTab);
+  /* con un filtro activo no se arrastra: así el orden guardado nunca se altera */
+  if(!finderQuery.trim() && !favOnly) enableReorder(cats);
+  const gr = $('groups'); gr.innerHTML = '';
+  groupNames().forEach(g=>{
+    const b = document.createElement('button');
+    b.className = 'tab' + (g===group ? ' active':'');
+    b.textContent = displayGroup(g);
+    b.onclick = ()=>{ group = g; ddOpen = false; render(); };
+    gr.appendChild(b);
+  });
+  const add = document.createElement('button');
+  add.className = 'tab add'; add.textContent = tr('newGroup'); add.title = tr('newGroup');
+  add.setAttribute('aria-expanded', 'false');
+  add.onclick = ()=>{
+    const existing = gr.querySelector('.group-create');
+    if(existing){ existing.remove(); add.setAttribute('aria-expanded','false'); return; }
+    const form = document.createElement('div');
+    form.className = 'group-create';
+    const inp = document.createElement('input');
+    inp.type = 'text'; inp.maxLength = 40; inp.placeholder = tr('groupName');
+    inp.setAttribute('aria-label',tr('groupName'));
+    const create = document.createElement('button'); create.type = 'button'; create.textContent = tr('create');
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = tr('cancel'); cancel.className = 'cancel';
+    const submit = ()=>{
+      if(addGroup(inp.value)) return;
+      inp.focus();
+    };
+    create.onclick = submit;
+    inp.addEventListener('keydown', e=>{
+      if(e.key === 'Enter'){ e.preventDefault(); submit(); }
+      if(e.key === 'Escape'){ form.remove(); add.setAttribute('aria-expanded','false'); }
+    });
+    cancel.onclick = ()=>{ form.remove(); add.setAttribute('aria-expanded','false'); };
+    form.append(inp, create, cancel);
+    gr.appendChild(form);
+    add.setAttribute('aria-expanded','true');
+    inp.focus();
+  };
+  gr.appendChild(add);
+}
+
+function addMsg(container, text, mine, idx){
+  const row = document.createElement('div'); row.className = 'msg' + (mine ? ' mine' : '');
+  const t = document.createElement('div'); t.className = 'txt'; t.textContent = text;
+  t.title = tr('tapEdit');
+  t.onclick = ()=>{ $('composer').value = text; $('composer').focus(); window.scrollTo({top:0,behavior:'smooth'}); };
+  const go = document.createElement('button'); go.className = 'go'; go.textContent = language === 'en' ? 'Send ➤' : 'Enviar ➤';
+  go.onclick = ()=> sendWhatsApp(text);
+  row.appendChild(t);
+  if(mine){
+    const d = document.createElement('button'); d.className='del'; d.textContent='✕'; d.title=tr('delete');
+    d.onclick = ()=>{
+      const list = store.get(msgsKey(ck(), group), []); list.splice(idx,1); store.set(msgsKey(ck(), group), list); renderList();
+    };
+    row.appendChild(d);
+  }
+  row.appendChild(go);
+  container.appendChild(row);
+}
+
+function renderList(){
+  const box = $('list'); box.innerHTML = '';
+
+  const head = document.createElement('div'); head.className = 'list-head';
+  const h = document.createElement('h2'); h.textContent = catIcon(cat) + ' ' + catName(cat) + ' · ' + displayGroup(group);
+  head.appendChild(h);
+  const btns = document.createElement('div'); btns.className = 'head-btns';
+  if(isCustomGroup(group)){
+    const del = document.createElement('button'); del.className = 'small-del'; del.textContent = tr('deleteGroup');
+    del.onclick = deleteGroup; btns.appendChild(del);
+  }
+  const plus = document.createElement('button'); plus.className = 'plus'; plus.textContent = '+';
+  plus.title = tr('addOwn'); plus.setAttribute('aria-label',tr('addOwn'));
+  btns.appendChild(plus);
+  head.appendChild(btns);
+  box.appendChild(head);
+
+  const addrow = document.createElement('div'); addrow.className = 'addrow';
+  const inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = tr('addMessagePlaceholder');
+  const ok = document.createElement('button'); ok.className = 'btn btn-gold'; ok.textContent = tr('save');
+  const doSave = ()=>{ if(saveMsg(inp.value)) renderList(); };
+  ok.onclick = doSave;
+  inp.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); doSave(); } });
+  addrow.appendChild(inp); addrow.appendChild(ok);
+  box.appendChild(addrow);
+  plus.onclick = ()=>{ addrow.classList.toggle('show'); if(addrow.classList.contains('show')) inp.focus(); };
+
+  const mine = store.get(msgsKey(ck(), group), []);
+  mine.forEach((m,i)=> addMsg(box, m, true, i));
+
+  const preset = presetGroups(cat)[group] || [];
+  preset.forEach(m => addMsg(box, m, false));
+
+  if(!mine.length && !preset.length){
+    const e = document.createElement('p'); e.className = 'empty';
+    e.textContent = tr('empty');
+    box.appendChild(e);
+  }
+}
+
+function renderHint(){
+  $('hint').textContent = (isMobile ? tr('hintMobile') : tr('hintDesktop')) + ' ' + tr('reorderHint');
+}
+
+function render(){ renderTabs(); renderList(); renderHint(); loadPhone(); renderFinder(); }
+
+/* ---------- BUSCADOR Y FAVORITOS ---------- */
+function renderFinder(){
+  const hasFilter = !!finderQuery.trim() || favOnly;
+  $('finder').hidden = !(people.length >= FINDER_MIN || hasFilter);
+  $('finderX').hidden = !finderQuery;
+  const fb = $('finderFav');
+  fb.hidden = !(favOnly || favs.some(id => isPerson(id)));
+  fb.classList.toggle('active', favOnly);
+  fb.setAttribute('aria-pressed', favOnly ? 'true' : 'false');
+  const info = $('finderInfo');
+  if(!hasFilter){ info.hidden = true; return; }
+  const n = people.filter(makeMatcher()).length;
+  info.textContent = n ? tr('finderCount').replace('{n}', n).replace('{t}', people.length) : tr('finderNone');
+  info.hidden = false;
+}
+function applyFinder(){ ddOpen = false; renderTabs(); renderFinder(); }
+$('finderInput').addEventListener('input', e => { finderQuery = e.target.value; applyFinder(); });
+$('finderInput').addEventListener('keydown', e => {
+  if(e.key === 'Escape' && finderQuery){ e.stopPropagation(); finderQuery = ''; e.target.value = ''; applyFinder(); }
+});
+$('finderX').addEventListener('click', e => {
+  e.stopPropagation(); finderQuery = ''; $('finderInput').value = ''; applyFinder(); $('finderInput').focus();
+});
+$('finderFav').addEventListener('click', e => { e.stopPropagation(); favOnly = !favOnly; applyFinder(); });
+
+/* ---------- REORDENAR PASTILLAS SUPERIORES (arrastrar) ---------- */
+let tabDragged = false;
+function saveTabOrder(cats){
+  store.set('whatpro_order', [].slice.call(cats.children).filter(c => c.dataset.id).map(c => c.dataset.id));
+}
+function enableReorder(cats){
+  const items = () => [].slice.call(cats.children).filter(c => c.dataset.id);
+  items().forEach(el => {
+    const btn = el.tagName === 'BUTTON' ? el : el.querySelector('button.tab');
+    if(!btn) return;
+    btn.title = tr('reorderTitle');
+    btn.addEventListener('contextmenu', e => e.preventDefault());
+    /* teclado: Alt + ← / → */
+    btn.addEventListener('keydown', e => {
+      if(!e.altKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      e.preventDefault();
+      const list = items(), i = list.indexOf(el), j = i + (e.key === 'ArrowLeft' ? -1 : 1);
+      if(j < 0 || j >= list.length) return;
+      if(j < i) list[j].before(el); else list[j].after(el);
+      saveTabOrder(cats); btn.focus();
+    });
+    btn.addEventListener('pointerdown', e => {
+      if(e.button !== undefined && e.button > 0) return;
+      tabDragged = false;
+      const touch = e.pointerType !== 'mouse';
+      const sx = e.clientX, sy = e.clientY;
+      let lx = sx, ly = sy, active = false, ghost = null, timer = null, ox = 0, oy = 0;
+      const block = ev => { if(active) ev.preventDefault(); };
+      const start = () => {
+        active = true; tabDragged = true;
+        const r = btn.getBoundingClientRect();
+        ghost = btn.cloneNode(true); ghost.classList.add('tab-ghost'); ghost.removeAttribute('title');
+        ghost.style.width = r.width + 'px';
+        ox = lx - r.left; oy = ly - r.top;
+        ghost.style.left = (lx - ox) + 'px'; ghost.style.top = (ly - oy) + 'px';
+        document.body.appendChild(ghost);
+        el.classList.add('dragging-src'); document.body.classList.add('reordering');
+        if(ddOpen){ ddOpen = false; [].slice.call(cats.querySelectorAll('.dd-menu')).forEach(m => m.remove()); }
+        try{ btn.setPointerCapture(e.pointerId); }catch(err){}
+        if(navigator.vibrate) navigator.vibrate(12);
+      };
+      const move = ev => {
+        lx = ev.clientX; ly = ev.clientY;
+        if(!active){
+          if(Math.hypot(lx - sx, ly - sy) > (touch ? 10 : 6)){
+            if(touch){ finish(); return; } else start();
+          } else return;
+        }
+        ghost.style.left = (lx - ox) + 'px'; ghost.style.top = (ly - oy) + 'px';
+        const hit = items().filter(x => x !== el).find(x => {
+          const q = x.getBoundingClientRect();
+          return lx >= q.left && lx <= q.right && ly >= q.top && ly <= q.bottom;
+        });
+        if(hit){
+          const q = hit.getBoundingClientRect();
+          if(lx < q.left + q.width / 2) hit.before(el); else hit.after(el);
+        }
+      };
+      function finish(){
+        clearTimeout(timer);
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', finish);
+        window.removeEventListener('pointercancel', finish);
+        document.removeEventListener('touchmove', block);
+        if(active){
+          active = false;
+          if(ghost) ghost.remove();
+          el.classList.remove('dragging-src'); document.body.classList.remove('reordering');
+          try{ btn.releasePointerCapture(e.pointerId); }catch(err){}
+          saveTabOrder(cats);
+          setTimeout(() => { tabDragged = false; }, 350);
+        }
+      }
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', finish);
+      window.addEventListener('pointercancel', finish);
+      document.addEventListener('touchmove', block, { passive:false });
+      if(touch) timer = setTimeout(start, 380);
+    });
+  });
+}
+$('cats').addEventListener('click', e => { if(tabDragged){ e.stopPropagation(); e.preventDefault(); } }, true);
+
+/* ---------- AYUDA ---------- */
+function renderHelp(){
+  $('helpTop').setAttribute('aria-label', tr('helpLabel')); $('helpTop').title = tr('helpLabel');
+  $('helpTitle').textContent = tr('helpTitle');
+  $('helpClose').setAttribute('aria-label', tr('helpClose')); $('helpClose').title = tr('helpClose');
+  const body = $('helpBody'); body.innerHTML = '';
+  (tr('helpItems') || []).forEach(it => {
+    const h = document.createElement('h3'); h.textContent = it[0];
+    const p = document.createElement('p'); p.textContent = it[1];
+    body.append(h, p);
+  });
+}
+let helpFrom = null;
+function openHelp(){
+  helpFrom = document.activeElement;
+  $('helpOv').classList.add('show'); $('helpBody').scrollTop = 0; $('helpClose').focus();
+}
+function closeHelp(){
+  $('helpOv').classList.remove('show');
+  if(helpFrom && helpFrom.focus) helpFrom.focus();
+}
+$('helpTop').addEventListener('click', e => { e.stopPropagation(); openHelp(); });
+$('helpClose').addEventListener('click', closeHelp);
+$('helpOv').addEventListener('click', e => { if(e.target === $('helpOv')) closeHelp(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('helpOv').classList.contains('show')) closeHelp(); });
+
+/* ---------- IMPORTAR CONTACTOS Y RESETEAR ---------- */
+let importRows = [];
+let pendingBackup = null; /* copia completa detectada en el archivo elegido */
+function normalizePhone(raw, prefix){
+  let value = String(raw || '').trim();
+  if(!value) return '';
+  const international = value.startsWith('+') || value.startsWith('00');
+  let d = value.replace(/\D/g, '');
+  if(d.startsWith('00')) d = d.slice(2);
+  if(!international && prefix && !d.startsWith(prefix)) d = prefix + d;
+  return d.length >= 7 && d.length <= 15 ? d : '';
+}
+function csvRows(text){
+  const out=[]; let row=[], cell='', quoted=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(c==='"' && quoted && text[i+1]==='"'){ cell+='"'; i++; }
+    else if(c==='"') quoted=!quoted;
+    else if((c===',' || c===';' || c==='\t') && !quoted){ row.push(cell); cell=''; }
+    else if((c==='\n' || c==='\r') && !quoted){ if(c==='\r' && text[i+1]==='\n') i++; row.push(cell); if(row.some(x=>x.trim())) out.push(row); row=[]; cell=''; }
+    else cell+=c;
+  }
+  row.push(cell); if(row.some(x=>x.trim())) out.push(row);
+  return out;
+}
+function parseVcf(text){
+  const unfolded=text.replace(/\r?\n[ \t]/g,'');
+  const cards=unfolded.split(/BEGIN:VCARD/i).slice(1), out=[];
+  cards.forEach(card=>{
+    const lines=card.split(/\r?\n/); let name='', given='', family='', phone='';
+    lines.forEach(line=>{
+      const pos=line.indexOf(':'); if(pos<0) return;
+      const key=line.slice(0,pos).split(';')[0].toUpperCase(), val=line.slice(pos+1).replace(/\\([,;\\])/g,'$1').replace(/\\n/gi,' ').trim();
+      if(key==='FN') name=val;
+      else if(key==='N'){ const a=val.split(';'); family=a[0]||''; given=a[1]||''; }
+      else if(key==='TEL' && !phone) phone=val;
+    });
+    name=name || [given,family].filter(Boolean).join(' ');
+    if(name && phone) out.push({name,phone});
+  });
+  return out;
+}
+function parseCsv(text){
+  const rows=csvRows(text); if(!rows.length) return [];
+  const norm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  const headers=rows[0].map(norm);
+  const nameIdx=headers.findIndex(x=>/^(name|display name|full name|contact name)$/.test(x));
+  const givenIdx=headers.findIndex(x=>/^(given name|first name|nombre|nombre de pila)$/.test(x));
+  const familyIdx=headers.findIndex(x=>/^(family name|last name|surname|apellidos)$/.test(x));
+  const phoneIdx=headers.findIndex(x=>/^(phone|mobile|telephone|phone number|mobile phone|telefono|movil|numero de telefono)$/.test(x) || /^(phone|mobile|telephone) \d+ value$/.test(x) || /^(phone|mobile|telephone) value$/.test(x));
+  const hasHeader=phoneIdx>=0 || nameIdx>=0 || givenIdx>=0;
+  const data=hasHeader?rows.slice(1):rows;
+  const out=[];
+  data.forEach(r=>{
+    const n=hasHeader ? (nameIdx>=0?r[nameIdx]:[givenIdx>=0?r[givenIdx]:'',familyIdx>=0?r[familyIdx]:''].filter(Boolean).join(' ')) : r[0];
+    const ph=hasHeader ? (phoneIdx>=0?r[phoneIdx]:'') : r[1];
+    if(n && ph) out.push({name:String(n).trim(),phone:String(ph).trim()});
+  });
+  return out;
+}
+function parseJsonContacts(text){
+  let data=JSON.parse(text); if(data && !Array.isArray(data)) data=data.contacts || data.results || data.items || data.data || [data];
+  if(!Array.isArray(data)) return [];
+  const out=[];
+  const phoneValue=x=>typeof x==='string'||typeof x==='number'?String(x):x && (x.value||x.number||x.phoneNumber||x.phone||'');
+  data.forEach(c=>{
+    if(!c || typeof c!=='object') return;
+    const n=c.name || c.displayName || c.fullName || [c.firstName||c.givenName||'',c.lastName||c.familyName||''].filter(Boolean).join(' ');
+    let ph=c.phone || c.mobile || c.telephone || c.phoneNumber || c.tel || '';
+    if(!ph && Array.isArray(c.phones)) ph=phoneValue(c.phones[0]);
+    if(!ph && Array.isArray(c.phoneNumbers)) ph=phoneValue(c.phoneNumbers[0]);
+    if(!ph && Array.isArray(c.tel)) ph=phoneValue(c.tel[0]);
+    if(n && ph) out.push({name:String(n).trim(),phone:String(phoneValue(ph)).trim()});
+  });
+  return out;
+}
+function openImport(){
+  pendingBackup=null; $('importDo').textContent=tr('importDo');
+  importRows=[]; $('contactFile').value=''; $('importPreview').innerHTML=''; $('importPreview').hidden=true;
+  $('selectAllWrap').hidden=true; $('selectAllContacts').checked=false; $('selectAllContacts').indeterminate=false;
+  $('importStatus').textContent=tr('chooseFile'); $('importDo').disabled=true;
+  $('importOv').classList.add('show'); $('contactFile').focus();
+}
+function closeImport(){ $('importOv').classList.remove('show'); }
+$('importContacts').addEventListener('click',openImport);
+$('importClose').addEventListener('click',closeImport); $('importCancel').addEventListener('click',closeImport);
+$('importOv').addEventListener('click',e=>{if(e.target===$('importOv')) closeImport();});
+function syncImportSelection(){
+  const eligible=importRows.filter(x=>!x.duplicate);
+  const selected=eligible.filter(x=>x.checked).length;
+  const master=$('selectAllContacts');
+  master.checked=eligible.length>0 && selected===eligible.length;
+  master.indeterminate=selected>0 && selected<eligible.length;
+  $('importDo').disabled=selected===0;
+}
+$('selectAllContacts').addEventListener('change',()=>{
+  const checked=$('selectAllContacts').checked;
+  importRows.forEach((row,i)=>{
+    if(row.duplicate) return;
+    row.checked=checked;
+    const cb=$('importPreview').querySelector('input[data-import-index="'+i+'"]');
+    if(cb) cb.checked=checked;
+  });
+  syncImportSelection();
+});
+async function processContactFile(file){
+  if(!file) return;
+  try{
+    const text=await file.text(); const ext=(file.name.split('.').pop()||'').toLowerCase();
+    pendingBackup=null; $('importDo').textContent=tr('importDo');
+    if(ext==='json'){
+      let j=null; try{ j=JSON.parse(text); }catch(e){}
+      if(j && j.app==='What' && j.type==='backup' && j.items && typeof j.items==='object'){
+        const keys=Object.keys(j.items).filter(k=>/^(whatpro_|zapmimo_)/.test(k) && typeof j.items[k]==='string');
+        importRows=[]; $('importPreview').innerHTML=''; $('importPreview').hidden=true; $('selectAllWrap').hidden=true;
+        if(!keys.length){ $('importStatus').textContent=tr('restoreBad'); $('importDo').disabled=true; return; }
+        pendingBackup={items:j.items,keys};
+        $('importStatus').textContent=tr('restoreFound').replace('{d}',String(j.date||'').slice(0,10)||'—').replace('{n}',String(keys.length));
+        $('importDo').textContent=tr('restoreButton'); $('importDo').disabled=false;
+        return;
+      }
+    }
+    let raw=ext==='vcf'||ext==='vcard'?parseVcf(text):ext==='csv'?parseCsv(text):ext==='json'?parseJsonContacts(text):[];
+    const prefix=$('countryPrefix').value.replace(/\D/g,'');
+    const seen=new Set(); importRows=[];
+    raw.forEach(c=>{
+      const name=String(c.name||'').trim().slice(0,60), phone=normalizePhone(c.phone,prefix);
+      if(!name||!phone) return;
+      const key=phone; if(seen.has(key)) return; seen.add(key);
+      const existing=people.find(p=>p.name.toLowerCase()===name.toLowerCase() || digits(store.get(phoneKey(p.id),''))===phone);
+      importRows.push({name,phone,duplicate:!!existing,checked:!existing});
+    });
+    if(!importRows.length){ $('importStatus').textContent=tr('noContacts'); $('importPreview').hidden=true; $('selectAllWrap').hidden=true; $('importDo').disabled=true; return; }
+    const preview=$('importPreview'); preview.innerHTML=''; preview.hidden=false;
+    importRows.forEach((c,i)=>{
+      const label=document.createElement('label'); label.className='import-item';
+      const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=c.checked; cb.disabled=c.duplicate; cb.dataset.importIndex=String(i);
+      cb.addEventListener('change',()=>{importRows[i].checked=cb.checked; syncImportSelection();});
+      const span=document.createElement('span'); span.textContent=c.name+' · +'+c.phone+(c.duplicate?(language==='en'?' · already exists':' · ya existe'):'');
+      label.append(cb,span); preview.appendChild(label);
+    });
+    $('selectAllWrap').hidden=false;
+    $('importStatus').textContent=tr('foundContacts').replace('{n}',String(importRows.length));
+    syncImportSelection();
+  }catch(err){ $('importStatus').textContent=language==='en'?'Could not read this file. Check its format.':'No se pudo leer el archivo. Comprueba el formato.'; $('importDo').disabled=true; }
+}
+$('contactFile').addEventListener('change',e=>processContactFile(e.target.files && e.target.files[0]));
+const dropZone=$('importDrop');
+['dragenter','dragover'].forEach(type=>dropZone.addEventListener(type,e=>{e.preventDefault();e.stopPropagation();dropZone.classList.add('dragover');}));
+['dragleave','drop'].forEach(type=>dropZone.addEventListener(type,e=>{e.preventDefault();e.stopPropagation();dropZone.classList.remove('dragover');}));
+dropZone.addEventListener('drop',e=>{
+  const file=e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if(file){ $('contactFile').value=''; processContactFile(file); }
+});
+function restoreBackup(){
+  if(!pendingBackup || !confirm(tr('restoreConfirm'))) return;
+  const old=[];
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);
+    if(k && (k.startsWith('whatpro_') || k.startsWith('zapmimo_'))) old.push([k,localStorage.getItem(k)]);
+  }
+  try{
+    old.forEach(([k])=>localStorage.removeItem(k));
+    pendingBackup.keys.forEach(k=>localStorage.setItem(k,pendingBackup.items[k]));
+  }catch(err){
+    /* si algo falla, se devuelven los datos que había */
+    try{ pendingBackup.keys.forEach(k=>localStorage.removeItem(k)); old.forEach(([k,v])=>localStorage.setItem(k,v)); }catch(e2){}
+    toast(tr('storageError')); return;
+  }
+  pendingBackup=null; closeImport(); toast(tr('restoreDone')); setTimeout(()=>location.reload(),650);
+}
+$('importDo').addEventListener('click',()=>{
+  if(pendingBackup){ restoreBackup(); return; }
+  let added=0, skipped=0, firstAddedId=null, firstAddedPhone='';
+  importRows.filter(x=>x.checked).forEach(c=>{
+    const duplicate=people.some(p=>p.name.toLowerCase()===c.name.toLowerCase() || digits(store.get(phoneKey(p.id),''))===c.phone);
+    if(duplicate){skipped++;return;}
+    const id='p_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+    people.push({id,name:c.name.slice(0,30),pl:false});
+    store.set(phoneKey(id),c.phone);
+    if(!firstAddedId){ firstAddedId=id; firstAddedPhone=c.phone; }
+    added++;
+  });
+  savePeople();
+  if(store.get('whatpro_order',null)) store.set('whatpro_order',fullOrder());
+  // Selecciona el primer contacto importado y muestra su número en el campo de WhatsApp.
+  if(firstAddedId){
+    cat=firstAddedId; ddOpen=false; group=groupNames()[0]; loadPhone();
+  }
+  closeImport(); render();
+  // Reafirma el teléfono del primer contacto importado en el campo visible
+  // del compositor y en su almacenamiento, después de que render() reconstruya la UI.
+  if(firstAddedId){
+    cat=firstAddedId;
+    store.set(phoneKey(firstAddedId), firstAddedPhone);
+    $('phone').value=store.get(phoneKey(firstAddedId), firstAddedPhone);
+  }
+  toast(tr('importedCount').replace('{n}',String(added)).replace('{d}',String(skipped)));
+});
+$('resetAll').addEventListener('click',()=>{
+  if(!confirm(tr('resetConfirm'))) return;
+  const remove=[];
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);
+    if(k && (k.startsWith('whatpro_') || k.startsWith('zapmimo_'))) remove.push(k);
+  }
+  remove.forEach(k=>localStorage.removeItem(k));
+  toast(tr('resetDone')); setTimeout(()=>location.reload(),650);
+});
+
+/* ---------- EXPORTAR CONTACTOS (VCF) ---------- */
+function exportContacts(){
+  const rows = [], seen = new Set();
+  const add = (name, ph) => {
+    const d = digits(String(ph || '')), n = String(name || '').trim();
+    if(!n || d.length < 7 || d.length > 15) return;
+    const k = n.toLowerCase() + '|' + d;
+    if(seen.has(k)) return;
+    seen.add(k); rows.push({ name:n, phone:d });
+  };
+  WHO_LIST.forEach(w => add(displayWho(w), store.get(phoneKey('padres.' + w), '')));
+  add(catName('familia'), store.get(phoneKey('familia'), ''));
+  add(catName('mujer'), store.get(phoneKey('mujer'), ''));
+  add(otherNames.sing || otherNames.plur || (language === 'en' ? tr('others') : DATA.amigos.name), store.get(phoneKey('amigos'), ''));
+  const ord = fullOrder().filter(isPerson);
+  ord.filter(id => personOf(id).man).concat(ord.filter(id => !personOf(id).man))
+     .forEach(id => add(personOf(id).name, store.get(phoneKey(id), '')));
+  if(!rows.length){ toast(tr('exportNone')); return; }
+  const esc = v => String(v).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+  const text = rows.map(r => ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + esc(r.name), 'N:;' + esc(r.name) + ';;;', 'TEL;TYPE=CELL:+' + r.phone, 'END:VCARD'].join('\r\n')).join('\r\n') + '\r\n';
+  const url = URL.createObjectURL(new Blob([text], { type:'text/vcard;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = 'what-contactos-' + new Date().toISOString().slice(0, 10) + '.vcf';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast(tr('exportDone').replace('{n}', String(rows.length)));
+}
+function exportBackup(){
+  const items = {};
+  for(let i = 0; i < localStorage.length; i++){
+    const k = localStorage.key(i);
+    if(k && (k.startsWith('whatpro_') || k.startsWith('zapmimo_'))) items[k] = localStorage.getItem(k);
+  }
+  if(!Object.keys(items).length){ toast(tr('exportBackupNone')); return; }
+  const text = JSON.stringify({ app:'What', type:'backup', version:1, date:new Date().toISOString(), items }, null, 1);
+  const url = URL.createObjectURL(new Blob([text], { type:'application/json;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = 'what-copia-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast(tr('exportBackupDone'));
+}
+function openExport(){ $('exportOv').classList.add('show'); $('exportVcf').focus(); }
+function closeExport(){ $('exportOv').classList.remove('show'); }
+$('exportContacts').addEventListener('click', openExport);
+$('exportClose').addEventListener('click', closeExport);
+$('exportOv').addEventListener('click', e => { if(e.target === $('exportOv')) closeExport(); });
+$('exportVcf').addEventListener('click', () => { closeExport(); exportContacts(); });
+$('exportJson').addEventListener('click', () => { closeExport(); exportBackup(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('exportOv').classList.contains('show')) closeExport(); });
+
+/* ---------- MENSAJE GENERADO CON IA (POLLINATIONS VIA CLOUDFLARE) ---------- */
+// La clave de Pollinations permanece en el Worker de Cloudflare, igual que en Rubi.
+const WHAT_AI_ENDPOINT = "https://easylandx.paniaguai.workers.dev/";
+
+async function generateAIMessage(){
+  const button = $('aiMessageBtn');
+  const composer = $('composer');
+  if(button.disabled) return;
+
+  const lang = language === 'es' ? 'Spanish (español de España)' : 'English';
+  const prompt = language === 'es'
+    ? "Escribe un único mensaje breve, cálido, natural y afectuoso para enviar por WhatsApp a alguien querido. En español de España, de tú. Que suene humano y espontáneo, con un detalle bonito y como máximo 2 emojis. No incluyas saludos de plantilla, explicaciones, comillas ni alternativas. Devuelve únicamente el mensaje listo para enviar."
+    : "Write one short, warm, natural and affectionate WhatsApp message for someone dear. Use conversational English. Make it feel spontaneous, include one thoughtful detail and no more than 2 emojis. No template explanations, quotation marks or alternatives. Return only the message ready to send.";
+
+  const previousLabel = button.textContent;
+  button.disabled = true;
+  button.textContent = tr('aiGenerating');
+  try{
+    const controller = new AbortController();
+    const timer = setTimeout(()=>controller.abort(), 45000);
+    let response, raw = '';
+    try{
+      const models = ["openai/gpt-5.4-nano", "openai"];
+      for(let i=0;i<models.length;i++){
+        response = await fetch(WHAT_AI_ENDPOINT,{
+          method:"POST",
+          mode:"cors",
+          headers:{"Content-Type":"application/json","Accept":"application/json"},
+          signal:controller.signal,
+          body:JSON.stringify({
+            model:models[i],
+            messages:[
+              {role:"system",content:"You write polished, ready-to-send personal WhatsApp messages. Output only the message, in the requested language: "+lang+". Keep it concise and natural."},
+              {role:"user",content:prompt}
+            ],
+            stream:false
+          })
+        });
+        raw = await response.text();
+        if((response.status===400 || response.status===404) && i<models.length-1) continue;
+        break;
+      }
+    }finally{
+      clearTimeout(timer);
+    }
+
+    let data = {};
+    try{ data = raw ? JSON.parse(raw) : {}; }
+    catch(_){ throw new Error("Invalid AI response (HTTP "+response.status+")."); }
+
+    if(!response.ok){
+      const detail = data?.error?.message || data?.message || raw.slice(0,250) || "AI service unavailable.";
+      throw new Error("HTTP "+response.status+": "+detail);
+    }
+
+    let answer = data?.choices?.[0]?.message?.content ?? data?.choices?.[0]?.text ?? data?.output_text ?? "";
+    if(Array.isArray(answer)) answer = answer.map(x=>typeof x==="string"?x:(x?.text||"")).join("");
+    if(answer && typeof answer==="object") answer = answer.text || answer.content || "";
+    answer = String(answer || "").trim().replace(/^["“”']|["“”']$/g,"").trim();
+    if(!answer) throw new Error("The AI service returned an empty message.");
+
+    composer.value = answer;
+    composer.focus();
+    composer.dispatchEvent(new Event('input',{bubbles:true}));
+    toast(language === 'es' ? 'Mensaje creado con IA ✨' : 'AI message created ✨');
+  }catch(error){
+    console.error("AI Message:",error);
+    const detail = error?.name === 'AbortError'
+      ? (language === 'es' ? 'Tiempo de espera agotado.' : 'The request timed out.')
+      : (error?.message || tr('aiError'));
+    toast(tr('aiError') + ' ' + detail);
+  }finally{
+    button.disabled = false;
+    button.textContent = tr('aiMessage');
+  }
+}
+
+/* ---------- EVENTOS ---------- */
+$('sendMain').onclick = ()=> sendWhatsApp($('composer').value);
+$('aiMessageBtn').addEventListener('click', generateAIMessage);
+$('copyBtn').onclick = async ()=>{
+  const v = $('composer').value; if(!v){ toast(tr('nothingCopy')); return; }
+  try{ await navigator.clipboard.writeText(v); toast(tr('copied')); }catch(e){ toast(tr('copyFailed')); }
+};
+$('saveCustom').onclick = ()=>{ if(saveMsg($('composer').value)) renderList(); };
+$('diceBtn').onclick = ()=>{
+  const pool = store.get(msgsKey(ck(), group), []).concat(presetGroups(cat)[group] || []);
+  if(!pool.length){ toast(tr('diceEmpty')); return; }
+  const cur = $('composer').value;
+  const options = pool.length > 1 ? pool.filter(m => m !== cur) : pool;
+  $('composer').value = options[Math.floor(Math.random() * options.length)];
+  $('composer').focus();
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+$('phone').addEventListener('input', ()=> store.set(phoneKey(ck()), $('phone').value));
+
+document.addEventListener('click', ()=>{ if(ddOpen){ ddOpen = false; render(); } });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && ddOpen){ ddOpen = false; render(); } });
+
+$('langToggle').addEventListener('click', (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+  language = language === 'es' ? 'en' : 'es';
+  try { localStorage.setItem('whatpro_language', language); } catch (e) {}
+  updateLanguage();
+  render();
+});
+loadPhone();
+updateLanguage();
+render();
+
+/* ---------- PWA: instalación y uso sin conexión ---------- */
+let deferredInstallPrompt = null;
+const installButton = document.getElementById('installApp');
+
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installButton.hidden = false;
+});
+installButton.addEventListener('click', async () => {
+  if(!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installButton.hidden = true;
+});
+$('shareTop').addEventListener('click', () => {
+  const text = encodeURIComponent(tr('shareText'));
+  const mobile = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  if(mobile){
+    location.href = 'whatsapp://send?text=' + text;
+  } else {
+    window.open('https://web.whatsapp.com/send?text=' + text, '_blank', 'noopener');
+  }
+});
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if(isIOS && !isStandalone){ $('iosHelp').hidden = false; }
+window.addEventListener('appinstalled', () => {
+  installButton.hidden = true;
+  $('iosHelp').hidden = true;
+  toast(tr('installed'));
+});
+if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./what-sw.js', { scope: './' }).catch(err => console.warn('No se pudo activar el modo sin conexión:', err));
+  });
+}
+
+</script>
+</body>
+</html>
