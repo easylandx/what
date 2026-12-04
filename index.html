@@ -2059,7 +2059,6 @@ async function fetchAIMessage(strict){
   // Tres estilos de chiste; se elige uno al azar en cada clic
   const HUMOR_STYLES = en ? [
     'STYLE: SHORT PUN. One or two sentences at most, built on a clever wordplay (double meaning, sound-alike words or an unexpected twist on a word).',
-    'STYLE: SITUATIONAL. A bit longer (3 to 5 short sentences): set up an everyday scene or a tiny dialogue (a waiter, a doctor, two friends, a kid, a taxi driver...) and finish with an unexpected twist.',
     'STYLE: ABSURD HUMOUR, the "bad but good" kind. One or two sentences with deadpan, nonsensical logic that is so silly it becomes funny.',
     'STYLE: "WHAT DO YOU CALL...?" / "WHAT DOES X SAY TO Y?". A question-and-answer joke where an object, animal or person says something funny to another, or gets a funny name, with a punny answer.',
     'STYLE: "THE HEIGHT OF..." (the Spanish "colmos"). Format: "What is the height of a [profession or thing]?" followed by an ironic answer where the person or thing fails at exactly what defines it.',
@@ -2072,7 +2071,6 @@ async function fetchAIMessage(strict){
     'STYLE: LANGUAGE JOKE, "HOW DO YOU SAY... IN ...?". A joke of the form "How do you say [something] in [another language]?" or about words that sound alike in two languages, where the answer is a funny pun. Keep it light and silly.'
   ] : [
     'ESTILO: CORTO Y JUEGO DE PALABRAS. Una o dos frases como máximo, basado en un juego de palabras ingenioso (doble sentido, palabras que suenan igual o un giro inesperado con el significado de una palabra).',
-    'ESTILO: DE SITUACIÓN. Un poco más largo (de 3 a 5 frases cortas): plantea una escena cotidiana o un pequeño diálogo (un camarero, un médico, dos amigos, un niño, un taxista...) y remata con un giro final inesperado.',
     'ESTILO: HUMOR ABSURDO, de los "malos pero buenos". Una o dos frases con una lógica disparatada y dicha muy en serio, tan absurda que acaba teniendo gracia.',
     'ESTILO: LOS «¿QUÉ LE DICE...?». Chiste de pregunta y respuesta del tipo «¿Qué le dice un [objeto/animal/persona] a otro?» o «¿Cómo se llama...?», con una respuesta que juega con las palabras.',
     'ESTILO: LOS COLMOS. Formato «¿Cuál es el colmo de un [profesión u objeto]?» seguido de una respuesta irónica en la que esa persona o cosa falla justo en lo que la define.',
@@ -2087,8 +2085,8 @@ async function fetchAIMessage(strict){
   const hStyle = isHumor ? HUMOR_STYLES[Math.floor(Math.random()*HUMOR_STYLES.length)] : '';
   const system = isHumor
     ? (en
-      ? 'You are a very witty comedian who writes original jokes to send on WhatsApp, in English. Reply with ONLY the joke: no quotes, no markdown, no preface, no explanation. It must be a real joke with a surprising punchline, clean and family-friendly. Avoid overused classic jokes everyone already knows and never add a moral. End with 1 or 2 laughing emojis.'
-      : 'Eres un humorista con mucha gracia que escribe chistes originales para enviar por WhatsApp, en español de España. Responde SOLO con el chiste: sin comillas, sin markdown, sin introducción y sin explicaciones. Tiene que ser un chiste de verdad con un remate sorprendente, limpio y apto para toda la familia. Evita los chistes manidos que todo el mundo conoce y no añadas moraleja. Termina con 1 o 2 emojis de risa.')
+      ? 'You are a very witty comedian who writes original jokes to send on WhatsApp, in English. Reply with ONLY the joke, keep it SHORT (maximum 2 or 3 short sentences): no quotes, no markdown, no preface, no explanation. It must be a real joke with a surprising punchline, clean and family-friendly. Avoid overused classic jokes everyone already knows and never add a moral. End with 1 or 2 laughing emojis.'
+      : 'Eres un humorista con mucha gracia que escribe chistes originales para enviar por WhatsApp, en español de España. Responde SOLO con el chiste, que sea CORTO (máximo 2 o 3 frases cortas): sin comillas, sin markdown, sin introducción y sin explicaciones. Tiene que ser un chiste de verdad con un remate sorprendente, limpio y apto para toda la familia. Evita los chistes manidos que todo el mundo conoce y no añadas moraleja. Termina con 1 o 2 emojis de risa.')
     : (en
       ? 'You write short, warm, ready-to-send WhatsApp messages in English. Reply with ONLY the message text: 1 to 3 short sentences, natural and friendly, with 1 to 3 fitting emojis. No quotes, no markdown, no preface, no explanations.'
       : 'Escribes mensajes de WhatsApp cortos, cálidos y listos para enviar, en español de España. Responde SOLO con el texto del mensaje: de 1 a 3 frases cortas, naturales y cariñosas, con 1 a 3 emojis adecuados. Sin comillas, sin markdown, sin introducción, sin explicaciones.');
