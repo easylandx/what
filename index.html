@@ -190,12 +190,24 @@
   @keyframes aiShine{0%{left:-70%}55%,100%{left:130%}}
   @keyframes aiWiggle{0%,70%,100%{rotate:0deg;scale:1}74%{rotate:-4deg;scale:1.08}78%{rotate:4deg;scale:1.08}82%{rotate:-3deg;scale:1.05}86%{rotate:2deg;scale:1.03}90%{rotate:0deg;scale:1}}
   @keyframes aiDots{0%,100%{opacity:1}50%{opacity:.45}}
-  @media(prefers-reduced-motion:reduce){.btn-ai,.btn-ai.loading,.btn-ai::after,.btn-ai.loading span{animation:none}}
+  @media(prefers-reduced-motion:reduce){.ai-menu:not([hidden]){animation:none}.btn-ai,.btn-ai.loading,.btn-ai::after,.btn-ai.loading span{animation:none}}
   /* Fila de acciones: AI más ancho; Enviar y Guardar del mismo tamaño */
-  .row .btn-ai{flex:1.6 1 0;min-width:0;align-self:stretch;display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+  .ai-wrap{position:relative;flex:1.6 1 0;min-width:0;align-self:stretch;display:flex}
+  .ai-wrap .btn-ai{flex:1;width:100%;display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+  .btn-ai .ai-caret{display:none}
+  .btn-ai.has-menu .ai-caret{display:inline-block;margin-left:6px;font-size:.9em;transition:transform .2s}
+  .btn-ai.has-menu[aria-expanded="true"] .ai-caret{transform:rotate(180deg)}
+  .ai-menu{position:absolute;left:0;top:calc(100% + 8px);z-index:60;width:max(100%,270px);max-height:min(60vh,430px);overflow:auto;background:#fff;border:2px solid #fff200;border-radius:12px;padding:6px;box-shadow:0 0 14px rgba(255,242,0,.7),0 10px 26px rgba(0,0,0,.25)}
+  .ai-menu:not([hidden]){animation:aiMenuIn .16s ease-out}
+  .ai-menu small{display:block;padding:4px 10px 6px;font-size:.74rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+  .ai-menu button{display:block;width:100%;text-align:left;border:none;background:transparent;padding:9px 10px;border-radius:8px;font:inherit;font-size:.95rem;font-weight:600;color:var(--ink);cursor:pointer}
+  .ai-menu button:hover,.ai-menu button:focus-visible{background:#fff200;outline:none}
+  .ai-menu button.rand{border-bottom:1px solid #eee;border-radius:8px 8px 0 0;margin-bottom:4px}
+  @keyframes aiMenuIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
   .row .btn-wa,.row #saveCustom{flex:1 1 0;min-width:0;align-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.95rem;line-height:1.2}
   .row-break{flex-basis:100%;height:0;margin:-10px 0 0}
   @media(min-width:700px){.row-break{display:none}}
+  @media(max-width:480px){.row .btn-wa,.row #saveCustom{font-size:.84rem;padding:9px 6px}}
   .btn-gold{background:var(--gold);color:var(--ink)}
   .btn-line{background:#fff;color:var(--ink);border:1.5px solid var(--gold)}
   .hint{font-size:.82rem;color:var(--muted);margin-top:8px}
@@ -292,7 +304,10 @@
       <input id="phone" type="tel" inputmode="numeric" placeholder="Número con código de país (opcional) · ej. 34600111222">
     </div>
     <div class="row">
-      <button class="btn btn-ai" id="aiMsg" type="button"><span id="aiMsgText">AI</span></button>
+      <div class="ai-wrap" id="aiWrap">
+        <button class="btn btn-ai" id="aiMsg" type="button"><span id="aiMsgText">AI</span><span class="ai-caret" aria-hidden="true">▾</span></button>
+        <div class="ai-menu" id="aiMenu" role="menu" hidden></div>
+      </div>
       <button class="btn btn-wa" id="sendMain">Enviar</button>
       <button class="btn btn-gold" id="saveCustom">＋ Guardar como mío</button>
       <span class="row-break" aria-hidden="true"></span>
@@ -1654,7 +1669,7 @@ function renderHint(){
   $('hint').textContent = (isMobile ? tr('hintMobile') : tr('hintDesktop')) + ' ' + tr('reorderHint');
 }
 
-function render(){ renderTabs(); renderList(); renderHint(); loadPhone(); renderFinder(); }
+function render(){ renderTabs(); renderList(); renderHint(); loadPhone(); renderFinder(); if(typeof updateAIButton === 'function') updateAIButton(); }
 
 /* ---------- BUSCADOR Y FAVORITOS ---------- */
 function renderFinder(){
@@ -2061,16 +2076,9 @@ let aiBusy = false, aiTypeTimer = null;
 // Idioma actual de la app (el que muestra el selector de bandera)
 const currentLang = () => language === 'en' ? 'en' : 'es';
 const looksSpanish = t => /[¿¡ñáéíóú]/i.test(t) || (t.toLowerCase().match(/\b(el|la|los|las|un|una|que|qué|de|del|por|con|para|es|se|en|y|le|me|mi|tu)\b/g) || []).length >= 3;
-async function fetchAIMessage(strict){
-  const en = currentLang() === 'en';
-  const topic = catName(cat) + ' · ' + (displayGroup(group) || group);
-  const isHumor = group === 'Humor';
-  // En «Buenas noches» se evita la palabra descansar (en inglés, rest)
-  const night = group === 'Buenas noches';
-  const bannedRe = en ? /\brest(s|ed|ing)?\b/i : /descans/i;
-  const avoid = night ? (en ? ' Do NOT use the word "rest" (nor "rest well", "get some rest", "restful"); use other wishes such as sleep well, sweet dreams or good night.' : ' NO uses la palabra "descansar" ni sus formas (descanses, descansa, descanso); usa otros deseos como duerme bien, dulces sueños o buenas noches.') : '';
-  // Tres estilos de chiste; se elige uno al azar en cada clic
-  const HUMOR_STYLES = en ? [
+/* ---------- Tipos de chiste (orden idéntico en es / en / etiquetas) ---------- */
+const HUMOR_STYLES_BY_LANG = {
+  en: [
     'STYLE: SHORT PUN. One or two sentences at most, built on a clever wordplay (double meaning, sound-alike words or an unexpected twist on a word).',
     'STYLE: ABSURD HUMOUR, the "bad but good" kind. One or two sentences with deadpan, nonsensical logic that is so silly it becomes funny.',
     'STYLE: "WHAT DO YOU CALL...?" / "WHAT DOES X SAY TO Y?". A question-and-answer joke where an object, animal or person says something funny to another, or gets a funny name, with a punny answer.',
@@ -2082,7 +2090,8 @@ async function fetchAIMessage(strict){
     'STYLE: KIDS\' FOOD JOKE. A short, silly joke starring a food (a banana, an egg, a tomato, cheese, a cookie, spaghetti...) with a pun or a funny situation. Simple words a child understands.',
     'STYLE: KIDS\' ANIMAL JOKE. A short, silly joke starring a cute animal (a cow, a duck, a cat, a frog, a chicken, an elephant...) with a pun or a funny situation. Simple words a child understands.',
     'STYLE: LANGUAGE JOKE, "HOW DO YOU SAY... IN ...?". A joke of the form "How do you say [something] in [another language]?" or about words that sound alike in two languages, where the answer is a funny pun. Keep it light and silly.'
-  ] : [
+  ],
+  es: [
     'ESTILO: CORTO Y JUEGO DE PALABRAS. Una o dos frases como máximo, basado en un juego de palabras ingenioso (doble sentido, palabras que suenan igual o un giro inesperado con el significado de una palabra).',
     'ESTILO: HUMOR ABSURDO, de los "malos pero buenos". Una o dos frases con una lógica disparatada y dicha muy en serio, tan absurda que acaba teniendo gracia.',
     'ESTILO: LOS «¿QUÉ LE DICE...?». Chiste de pregunta y respuesta del tipo «¿Qué le dice un [objeto/animal/persona] a otro?» o «¿Cómo se llama...?», con una respuesta que juega con las palabras.',
@@ -2094,8 +2103,23 @@ async function fetchAIMessage(strict){
     'ESTILO: INFANTIL, DE COMIDA. Un chiste corto y tontorrón protagonizado por una comida (un plátano, un huevo, un tomate, el queso, una galleta, los espaguetis...) con un juego de palabras o una situación graciosa. Palabras sencillas que entienda un niño.',
     'ESTILO: INFANTIL, DE ANIMALES. Un chiste corto y tontorrón protagonizado por un animal simpático (una vaca, un pato, un gato, una rana, una gallina, un elefante...) con un juego de palabras o una situación graciosa. Palabras sencillas que entienda un niño.',
     'ESTILO: CHISTE DE IDIOMAS, «¿CÓMO SE DICE... EN...?». Un chiste del tipo «¿Cómo se dice [algo] en [otro idioma]?» o sobre palabras que suenan parecido en dos idiomas, donde la respuesta es un juego de palabras divertido. Ligero y tontorrón.'
-  ];
-  const hStyle = isHumor ? HUMOR_STYLES[Math.floor(Math.random()*HUMOR_STYLES.length)] : '';
+  ]
+};
+const HUMOR_LABELS = {
+  es: ['Juego de palabras','Absurdo','«¿Qué le dice…?»','Los colmos','Consulta o ventanilla','«Mamá, mamá…»','Animales / «Se abre el telón»','Adivinanza infantil','Comida (infantil)','Animales (infantil)','Idiomas'],
+  en: ['Wordplay','Absurd','“What do you call…?”','The height of…','Doctor or counter','“Mommy, mommy…”','Animals / curtain rises','Kids’ riddle','Food (kids)','Animals (kids)','Languages']
+};
+async function fetchAIMessage(strict, styleIdx){
+  const en = currentLang() === 'en';
+  const topic = catName(cat) + ' · ' + (displayGroup(group) || group);
+  const isHumor = group === 'Humor';
+  // En «Buenas noches» se evita la palabra descansar (en inglés, rest)
+  const night = group === 'Buenas noches';
+  const bannedRe = en ? /\brest(s|ed|ing)?\b/i : /descans/i;
+  const avoid = night ? (en ? ' Do NOT use the word "rest" (nor "rest well", "get some rest", "restful"); use other wishes such as sleep well, sweet dreams or good night.' : ' NO uses la palabra "descansar" ni sus formas (descanses, descansa, descanso); usa otros deseos como duerme bien, dulces sueños o buenas noches.') : '';
+  const HUMOR_STYLES = HUMOR_STYLES_BY_LANG[en ? 'en' : 'es'];
+  const sIdx = isHumor ? ((typeof styleIdx === 'number' && styleIdx >= 0 && styleIdx < HUMOR_STYLES.length) ? styleIdx : Math.floor(Math.random()*HUMOR_STYLES.length)) : -1;
+  const hStyle = isHumor ? HUMOR_STYLES[sIdx] : '';
   const system = isHumor
     ? (en
       ? 'You are a very witty comedian who writes original jokes to send on WhatsApp, in English. Reply with ONLY the joke, keep it SHORT (maximum 2 or 3 short sentences): no quotes, no markdown, no preface, no explanation. It must be a real joke with a surprising punchline, clean and family-friendly. Avoid overused classic jokes everyone already knows and never add a moral. End with 1 or 2 laughing emojis.'
@@ -2139,7 +2163,7 @@ async function fetchAIMessage(strict){
     // Si la IA responde en otro idioma que el de la app, reintenta una vez con instrucción más estricta
     if(!strict){
       const sp = looksSpanish(a);
-      if((!en && !sp) || (en && /[¿¡ñáéíóú]/i.test(a)) || (night && bannedRe.test(a))) return fetchAIMessage(true);
+      if((!en && !sp) || (en && /[¿¡ñáéíóú]/i.test(a)) || (night && bannedRe.test(a))) return fetchAIMessage(true, sIdx);
     }
     return a.length>700 ? a.slice(0,697).replace(/\s+\S*$/,'…') : a;
   }catch(e){
@@ -2147,14 +2171,14 @@ async function fetchAIMessage(strict){
     throw e;
   }finally{ clearTimeout(timer); }
 }
-$('aiMsg').onclick = async ()=>{
+async function runAI(styleIdx){
   if(aiBusy) return;
   aiBusy = true;
   const btn = $('aiMsg'), label = $('aiMsgText'), ta = $('composer');
   btn.classList.add('loading'); btn.disabled = true; label.textContent = tr('aiLoading');
   clearInterval(aiTypeTimer);
   try{
-    const text = await fetchAIMessage();
+    const text = await fetchAIMessage(false, styleIdx);
     // Escribe el mensaje en «Tu mensaje» letra a letra
     ta.value = ''; ta.focus();
     const chars = Array.from(text); let i = 0;
@@ -2173,7 +2197,45 @@ $('aiMsg').onclick = async ()=>{
   }finally{
     btn.classList.remove('loading'); btn.disabled = false; label.textContent = 'AI'; aiBusy = false;
   }
+}
+
+/* Menú de tipos de chiste: solo cuando el grupo seleccionado es «Humor» */
+function updateAIButton(){
+  const btn = $('aiMsg'); if(!btn) return;
+  const humor = group === 'Humor';
+  btn.classList.toggle('has-menu', humor);
+  if(humor){ btn.setAttribute('aria-haspopup','menu'); btn.setAttribute('aria-expanded','false'); }
+  else { btn.removeAttribute('aria-haspopup'); btn.removeAttribute('aria-expanded'); }
+  const m = $('aiMenu'); if(m) m.hidden = true;
+}
+function closeAIMenu(){ const m = $('aiMenu'); if(m && !m.hidden){ m.hidden = true; $('aiMsg').setAttribute('aria-expanded','false'); } }
+function openAIMenu(){
+  const en = language === 'en', m = $('aiMenu');
+  const labels = HUMOR_LABELS[en ? 'en' : 'es'];
+  m.innerHTML = '';
+  const t = document.createElement('small'); t.textContent = en ? 'Joke type' : 'Tipo de chiste'; m.appendChild(t);
+  const mk = (txt, idx, cls)=>{
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role','menuitem'); b.textContent = txt;
+    if(cls) b.className = cls;
+    b.onclick = e => { e.stopPropagation(); closeAIMenu(); runAI(idx); };
+    m.appendChild(b);
+  };
+  mk(en ? 'Random' : 'Aleatorio', undefined, 'rand');
+  labels.forEach((l,i)=> mk(l, i));
+  m.hidden = false; $('aiMsg').setAttribute('aria-expanded','true');
+  const first = m.querySelector('button'); if(first) first.focus({preventScroll:true});
+  setTimeout(()=>m.scrollIntoView({block:'nearest',behavior:'smooth'}), 30);
+}
+$('aiMsg').onclick = e => {
+  if(aiBusy) return;
+  if(group === 'Humor'){
+    e.stopPropagation();
+    if($('aiMenu').hidden) openAIMenu(); else closeAIMenu();
+  } else runAI();
 };
+document.addEventListener('click', e => { if(!e.target.closest('#aiWrap')) closeAIMenu(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeAIMenu(); });
+
 $('copyBtn').onclick = async ()=>{
   const v = $('composer').value; if(!v){ toast(tr('nothingCopy')); return; }
   try{ await navigator.clipboard.writeText(v); toast(tr('copied')); }catch(e){ toast(tr('copyFailed')); }
