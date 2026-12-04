@@ -176,18 +176,14 @@
     border:none;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;
   }
   .btn-wa{background:var(--wa);color:#fff;flex:1;min-width:220px;font-size:1.05rem}
-  .btn-ai{position:relative;background:#14130a;color:#fff200;border:2px solid #fff200;font-size:1.02rem;letter-spacing:.2px;white-space:nowrap;text-shadow:0 0 6px rgba(255,242,0,.9),0 0 14px rgba(255,242,0,.55);box-shadow:0 0 6px rgba(255,242,0,.8),0 0 16px rgba(255,242,0,.55),inset 0 0 8px rgba(255,242,0,.25);animation:aiNeon 2.2s ease-in-out infinite;transition:transform .15s}
+  .btn-ai{position:relative;background:#fff200;color:#14130a;border:2px solid #fff200;font-size:1.02rem;font-weight:800;letter-spacing:.5px;white-space:nowrap;box-shadow:0 0 6px rgba(255,242,0,.8),0 0 16px rgba(255,242,0,.55);animation:aiNeon 2.2s ease-in-out infinite;transition:transform .15s}
   .btn-ai:hover{transform:translateY(-1px) scale(1.04)}
   .btn-ai:active{transform:scale(.97)}
   .btn-ai:focus-visible{outline:3px solid #fff;outline-offset:3px}
-  .btn-ai .ai-spark{display:inline-block;animation:aiSpark 1.6s ease-in-out infinite}
   .btn-ai.loading{animation:aiNeon .7s ease-in-out infinite;cursor:progress}
-  .btn-ai.loading .ai-spark{animation:aiSpin .9s linear infinite}
   .btn-ai:disabled{opacity:1}
-  @keyframes aiNeon{0%,100%{box-shadow:0 0 4px rgba(255,242,0,.7),0 0 10px rgba(255,242,0,.4),inset 0 0 6px rgba(255,242,0,.2)}50%{box-shadow:0 0 9px #fff200,0 0 26px rgba(255,242,0,.8),0 0 40px rgba(255,242,0,.35),inset 0 0 12px rgba(255,242,0,.35)}}
-  @keyframes aiSpark{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.3) rotate(18deg)}}
-  @keyframes aiSpin{to{transform:rotate(360deg)}}
-  @media(prefers-reduced-motion:reduce){.btn-ai,.btn-ai .ai-spark,.btn-ai.loading{animation:none}}
+  @keyframes aiNeon{0%,100%{box-shadow:0 0 4px rgba(255,242,0,.7),0 0 10px rgba(255,242,0,.4)}50%{box-shadow:0 0 9px #fff200,0 0 26px rgba(255,242,0,.8),0 0 40px rgba(255,242,0,.35)}}
+  @media(prefers-reduced-motion:reduce){.btn-ai,.btn-ai.loading{animation:none}}
   .btn-gold{background:var(--gold);color:var(--ink)}
   .btn-line{background:#fff;color:var(--ink);border:1.5px solid var(--gold)}
   .hint{font-size:.82rem;color:var(--muted);margin-top:8px}
@@ -284,7 +280,7 @@
       <input id="phone" type="tel" inputmode="numeric" placeholder="Número con código de país (opcional) · ej. 34600111222">
     </div>
     <div class="row">
-      <button class="btn btn-ai" id="aiMsg" type="button"><span class="ai-spark" aria-hidden="true">✨</span> <span id="aiMsgText">AI</span></button>
+      <button class="btn btn-ai" id="aiMsg" type="button"><span id="aiMsgText">AI</span></button>
       <button class="btn btn-wa" id="sendMain">Abrir WhatsApp con este mensaje ➤</button>
       <button class="btn btn-gold" id="saveCustom">＋ Guardar como mío</button>
       <button class="btn btn-line" id="diceBtn" type="button" title="Elegir un mensaje al azar" aria-label="Elegir un mensaje al azar">🎲</button>
@@ -2049,8 +2045,11 @@ $('sendMain').onclick = ()=> sendWhatsApp($('composer').value);
 // La clave de Pollinations vive en el Worker de Cloudflare; nunca se envía desde el navegador.
 const AI_ENDPOINT = 'https://easylandx.paniaguai.workers.dev/';
 let aiBusy = false, aiTypeTimer = null;
-async function fetchAIMessage(){
-  const en = language === 'en';
+// Idioma actual de la app (el que muestra el selector de bandera)
+const currentLang = () => language === 'en' ? 'en' : 'es';
+const looksSpanish = t => /[¿¡ñáéíóú]/i.test(t) || (t.toLowerCase().match(/\b(el|la|los|las|un|una|que|qué|de|del|por|con|para|es|se|en|y|le|me|mi|tu)\b/g) || []).length >= 3;
+async function fetchAIMessage(strict){
+  const en = currentLang() === 'en';
   const topic = catName(cat) + ' · ' + (displayGroup(group) || group);
   const isHumor = group === 'Humor';
   const system = isHumor
@@ -2062,11 +2061,15 @@ async function fetchAIMessage(){
       : 'Escribes mensajes de WhatsApp cortos, cálidos y listos para enviar, en español de España. Responde SOLO con el texto del mensaje: de 1 a 3 frases cortas, naturales y cariñosas, con 1 a 3 emojis adecuados. Sin comillas, sin markdown, sin introducción, sin explicaciones.');
   const user = isHumor
     ? (en ? 'Tell me a new, original, funny joke (not a classic everyone knows). ' : 'Cuéntame un chiste nuevo, original y gracioso (que no sea un clásico muy conocido). ')
-      + '(#' + Math.floor(Math.random()*1e6) + ')'
+      + (en ? ' Write it entirely in English.' : ' Escríbelo completamente en español.')
+    + (strict ? (en ? ' IMPORTANT: your previous answer was in the wrong language. Use ONLY English.' : ' IMPORTANTE: tu respuesta anterior estaba en el idioma equivocado. Usa SOLO español, nada de inglés.') : '')
+    + ' (#' + Math.floor(Math.random()*1e6) + ')'
     : (en
       ? 'Write a new, original WhatsApp message for this recipient and occasion: "' + topic + '". '
       : 'Escribe un mensaje de WhatsApp nuevo y original para este destinatario y ocasión: «' + topic + '». ')
-      + '(#' + Math.floor(Math.random()*1e6) + ')';
+      + (en ? ' Write it entirely in English.' : ' Escríbelo completamente en español.')
+      + (strict ? (en ? ' IMPORTANT: your previous answer was in the wrong language. Use ONLY English.' : ' IMPORTANTE: tu respuesta anterior estaba en el idioma equivocado. Usa SOLO español, nada de inglés.') : '')
+      + ' (#' + Math.floor(Math.random()*1e6) + ')';
   const ctl = new AbortController(), timer = setTimeout(()=>ctl.abort(), 30000);
   try{
     let res, raw = '';
@@ -2088,6 +2091,11 @@ async function fetchAIMessage(){
     if(Array.isArray(a)) a = a.map(x=>typeof x==='string'?x:(x?.text||'')).join('');
     a = String(a||'').trim().replace(/^["“«]+|["”»]+$/g,'').trim();
     if(!a) throw new Error('empty');
+    // Si la IA responde en otro idioma que el de la app, reintenta una vez con instrucción más estricta
+    if(!strict){
+      const sp = looksSpanish(a);
+      if((!en && !sp) || (en && /[¿¡ñáéíóú]/i.test(a))) return fetchAIMessage(true);
+    }
     return a.length>600 ? a.slice(0,597).replace(/\s+\S*$/,'…') : a;
   }catch(e){
     if(e && e.name==='AbortError') throw new Error('timeout');
