@@ -2060,11 +2060,21 @@ async function fetchAIMessage(strict){
   const HUMOR_STYLES = en ? [
     'STYLE: SHORT PUN. One or two sentences at most, built on a clever wordplay (double meaning, sound-alike words or an unexpected twist on a word).',
     'STYLE: SITUATIONAL. A bit longer (3 to 5 short sentences): set up an everyday scene or a tiny dialogue (a waiter, a doctor, two friends, a kid, a taxi driver...) and finish with an unexpected twist.',
-    'STYLE: ABSURD HUMOUR, the "bad but good" kind. One or two sentences with deadpan, nonsensical logic that is so silly it becomes funny.'
+    'STYLE: ABSURD HUMOUR, the "bad but good" kind. One or two sentences with deadpan, nonsensical logic that is so silly it becomes funny.',
+    'STYLE: "WHAT DO YOU CALL...?" / "WHAT DOES X SAY TO Y?". A question-and-answer joke where an object, animal or person says something funny to another, or gets a funny name, with a punny answer.',
+    'STYLE: "THE HEIGHT OF..." (the Spanish "colmos"). Format: "What is the height of a [profession or thing]?" followed by an ironic answer where the person or thing fails at exactly what defines it.',
+    'STYLE: DOCTOR\'S OFFICE OR COUNTER DIALOGUE. A short exchange between a patient and a doctor, or a customer and a clerk (bank, post office, shop, restaurant), ending with an unexpected reply.',
+    'STYLE: "MOMMY, MOMMY..." A short joke starting with a child saying "Mommy, mommy..." and a mother replying with a funny, absurd or twisted answer. Keep it light, silly and family-friendly, never dark or cruel.',
+    'STYLE: ANIMAL JOKE OR "THE CURTAIN RISES" (a horse walks into a bar). Either a joke starring animals, or the classic format where a few characters walk into a place and the last one delivers the punchline.'
   ] : [
     'ESTILO: CORTO Y JUEGO DE PALABRAS. Una o dos frases como máximo, basado en un juego de palabras ingenioso (doble sentido, palabras que suenan igual o un giro inesperado con el significado de una palabra).',
     'ESTILO: DE SITUACIÓN. Un poco más largo (de 3 a 5 frases cortas): plantea una escena cotidiana o un pequeño diálogo (un camarero, un médico, dos amigos, un niño, un taxista...) y remata con un giro final inesperado.',
-    'ESTILO: HUMOR ABSURDO, de los "malos pero buenos". Una o dos frases con una lógica disparatada y dicha muy en serio, tan absurda que acaba teniendo gracia.'
+    'ESTILO: HUMOR ABSURDO, de los "malos pero buenos". Una o dos frases con una lógica disparatada y dicha muy en serio, tan absurda que acaba teniendo gracia.',
+    'ESTILO: LOS «¿QUÉ LE DICE...?». Chiste de pregunta y respuesta del tipo «¿Qué le dice un [objeto/animal/persona] a otro?» o «¿Cómo se llama...?», con una respuesta que juega con las palabras.',
+    'ESTILO: LOS COLMOS. Formato «¿Cuál es el colmo de un [profesión u objeto]?» seguido de una respuesta irónica en la que esa persona o cosa falla justo en lo que la define.',
+    'ESTILO: DIÁLOGO DE CONSULTA O VENTANILLA. Un breve intercambio entre un paciente y un médico, o un cliente y un empleado (banco, correos, tienda, restaurante, oficina), que termina con una respuesta inesperada.',
+    'ESTILO: DE «MAMÁ, MAMÁ...». Un chiste corto que empieza con un niño diciendo «Mamá, mamá...» y una madre que responde algo gracioso, absurdo o con un giro. Que sea ligero, tonto y apto para toda la familia, nunca cruel ni macabro.',
+    'ESTILO: DE ANIMALES O «SE ABRE EL TELÓN». O bien un chiste protagonizado por animales, o bien el formato clásico «Se abre el telón y aparecen...» / «Van un [X], un [Y] y un [Z] por la calle...» donde el último personaje suelta el remate.'
   ];
   const hStyle = isHumor ? HUMOR_STYLES[Math.floor(Math.random()*HUMOR_STYLES.length)] : '';
   const system = isHumor
