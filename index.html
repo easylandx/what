@@ -2065,7 +2065,11 @@ async function fetchAIMessage(strict){
     'STYLE: "THE HEIGHT OF..." (the Spanish "colmos"). Format: "What is the height of a [profession or thing]?" followed by an ironic answer where the person or thing fails at exactly what defines it.',
     'STYLE: DOCTOR\'S OFFICE OR COUNTER DIALOGUE. A short exchange between a patient and a doctor, or a customer and a clerk (bank, post office, shop, restaurant), ending with an unexpected reply.',
     'STYLE: "MOMMY, MOMMY..." A short joke starting with a child saying "Mommy, mommy..." and a mother replying with a funny, absurd or twisted answer. Keep it light, silly and family-friendly, never dark or cruel.',
-    'STYLE: ANIMAL JOKE OR "THE CURTAIN RISES" (a horse walks into a bar). Either a joke starring animals, or the classic format where a few characters walk into a place and the last one delivers the punchline.'
+    'STYLE: ANIMAL JOKE OR "THE CURTAIN RISES" (a horse walks into a bar). Either a joke starring animals, or the classic format where a few characters walk into a place and the last one delivers the punchline.',
+    'STYLE: KIDS\' QUICK RIDDLE (a funny riddle). A very short question a child would love, with a silly, punny answer, like a joke riddle. Simple words, super family-friendly.',
+    'STYLE: KIDS\' FOOD JOKE. A short, silly joke starring a food (a banana, an egg, a tomato, cheese, a cookie, spaghetti...) with a pun or a funny situation. Simple words a child understands.',
+    'STYLE: KIDS\' ANIMAL JOKE. A short, silly joke starring a cute animal (a cow, a duck, a cat, a frog, a chicken, an elephant...) with a pun or a funny situation. Simple words a child understands.',
+    'STYLE: LANGUAGE JOKE, "HOW DO YOU SAY... IN ...?". A joke of the form "How do you say [something] in [another language]?" or about words that sound alike in two languages, where the answer is a funny pun. Keep it light and silly.'
   ] : [
     'ESTILO: CORTO Y JUEGO DE PALABRAS. Una o dos frases como máximo, basado en un juego de palabras ingenioso (doble sentido, palabras que suenan igual o un giro inesperado con el significado de una palabra).',
     'ESTILO: DE SITUACIÓN. Un poco más largo (de 3 a 5 frases cortas): plantea una escena cotidiana o un pequeño diálogo (un camarero, un médico, dos amigos, un niño, un taxista...) y remata con un giro final inesperado.',
@@ -2074,7 +2078,11 @@ async function fetchAIMessage(strict){
     'ESTILO: LOS COLMOS. Formato «¿Cuál es el colmo de un [profesión u objeto]?» seguido de una respuesta irónica en la que esa persona o cosa falla justo en lo que la define.',
     'ESTILO: DIÁLOGO DE CONSULTA O VENTANILLA. Un breve intercambio entre un paciente y un médico, o un cliente y un empleado (banco, correos, tienda, restaurante, oficina), que termina con una respuesta inesperada.',
     'ESTILO: DE «MAMÁ, MAMÁ...». Un chiste corto que empieza con un niño diciendo «Mamá, mamá...» y una madre que responde algo gracioso, absurdo o con un giro. Que sea ligero, tonto y apto para toda la familia, nunca cruel ni macabro.',
-    'ESTILO: DE ANIMALES O «SE ABRE EL TELÓN». O bien un chiste protagonizado por animales, o bien el formato clásico «Se abre el telón y aparecen...» / «Van un [X], un [Y] y un [Z] por la calle...» donde el último personaje suelta el remate.'
+    'ESTILO: DE ANIMALES O «SE ABRE EL TELÓN». O bien un chiste protagonizado por animales, o bien el formato clásico «Se abre el telón y aparecen...» / «Van un [X], un [Y] y un [Z] por la calle...» donde el último personaje suelta el remate.',
+    'ESTILO: INFANTIL, PREGUNTA RÁPIDA (adivinanza graciosa). Una pregunta muy corta que le encante a un niño, con una respuesta tonta y con juego de palabras, como una adivinanza de broma. Palabras sencillas y muy apto para toda la familia.',
+    'ESTILO: INFANTIL, DE COMIDA. Un chiste corto y tontorrón protagonizado por una comida (un plátano, un huevo, un tomate, el queso, una galleta, los espaguetis...) con un juego de palabras o una situación graciosa. Palabras sencillas que entienda un niño.',
+    'ESTILO: INFANTIL, DE ANIMALES. Un chiste corto y tontorrón protagonizado por un animal simpático (una vaca, un pato, un gato, una rana, una gallina, un elefante...) con un juego de palabras o una situación graciosa. Palabras sencillas que entienda un niño.',
+    'ESTILO: CHISTE DE IDIOMAS, «¿CÓMO SE DICE... EN...?». Un chiste del tipo «¿Cómo se dice [algo] en [otro idioma]?» o sobre palabras que suenan parecido en dos idiomas, donde la respuesta es un juego de palabras divertido. Ligero y tontorrón.'
   ];
   const hStyle = isHumor ? HUMOR_STYLES[Math.floor(Math.random()*HUMOR_STYLES.length)] : '';
   const system = isHumor
