@@ -176,14 +176,26 @@
     border:none;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;
   }
   .btn-wa{background:var(--wa);color:#fff;flex:1;min-width:220px;font-size:1.05rem}
-  .btn-ai{position:relative;background:#fff200;color:#14130a;border:2px solid #fff200;font-size:1.02rem;font-weight:800;letter-spacing:.5px;white-space:nowrap;box-shadow:0 0 6px rgba(255,242,0,.8),0 0 16px rgba(255,242,0,.55);animation:aiNeon 2.2s ease-in-out infinite;transition:transform .15s}
+  .btn-ai{position:relative;background:#fff200;color:#14130a;border:2px solid #fff200;font-size:1.02rem;font-weight:800;letter-spacing:.5px;white-space:nowrap;box-shadow:0 0 6px rgba(255,242,0,.8),0 0 16px rgba(255,242,0,.55);overflow:hidden;animation:aiNeon 2.2s ease-in-out infinite,aiWiggle 4.5s ease-in-out infinite;transition:transform .15s}
   .btn-ai:hover{transform:translateY(-1px) scale(1.04)}
   .btn-ai:active{transform:scale(.97)}
   .btn-ai:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .btn-ai span{position:relative;z-index:1;display:inline-block}
+  .btn-ai::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:aiShine 2.6s ease-in-out infinite;pointer-events:none}
   .btn-ai.loading{animation:aiNeon .7s ease-in-out infinite;cursor:progress}
+  .btn-ai.loading::after{animation-duration:.9s}
+  .btn-ai.loading span{animation:aiDots 1s ease-in-out infinite}
   .btn-ai:disabled{opacity:1}
   @keyframes aiNeon{0%,100%{box-shadow:0 0 4px rgba(255,242,0,.7),0 0 10px rgba(255,242,0,.4)}50%{box-shadow:0 0 9px #fff200,0 0 26px rgba(255,242,0,.8),0 0 40px rgba(255,242,0,.35)}}
-  @media(prefers-reduced-motion:reduce){.btn-ai,.btn-ai.loading{animation:none}}
+  @keyframes aiShine{0%{left:-70%}55%,100%{left:130%}}
+  @keyframes aiWiggle{0%,70%,100%{rotate:0deg;scale:1}74%{rotate:-4deg;scale:1.08}78%{rotate:4deg;scale:1.08}82%{rotate:-3deg;scale:1.05}86%{rotate:2deg;scale:1.03}90%{rotate:0deg;scale:1}}
+  @keyframes aiDots{0%,100%{opacity:1}50%{opacity:.45}}
+  @media(prefers-reduced-motion:reduce){.btn-ai,.btn-ai.loading,.btn-ai::after,.btn-ai.loading span{animation:none}}
+  /* Fila de acciones: AI más ancho; Enviar y Guardar del mismo tamaño */
+  .row .btn-ai{flex:1.6 1 0;min-width:0;align-self:stretch;display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+  .row .btn-wa,.row #saveCustom{flex:1 1 0;min-width:0;align-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.95rem;line-height:1.2}
+  .row-break{flex-basis:100%;height:0;margin:-10px 0 0}
+  @media(min-width:700px){.row-break{display:none}}
   .btn-gold{background:var(--gold);color:var(--ink)}
   .btn-line{background:#fff;color:var(--ink);border:1.5px solid var(--gold)}
   .hint{font-size:.82rem;color:var(--muted);margin-top:8px}
@@ -281,8 +293,9 @@
     </div>
     <div class="row">
       <button class="btn btn-ai" id="aiMsg" type="button"><span id="aiMsgText">AI</span></button>
-      <button class="btn btn-wa" id="sendMain">Abrir WhatsApp con este mensaje ➤</button>
+      <button class="btn btn-wa" id="sendMain">Enviar</button>
       <button class="btn btn-gold" id="saveCustom">＋ Guardar como mío</button>
+      <span class="row-break" aria-hidden="true"></span>
       <button class="btn btn-line" id="diceBtn" type="button" title="Elegir un mensaje al azar" aria-label="Elegir un mensaje al azar">🎲</button>
       <button class="btn btn-line" id="copyBtn">Copiar</button>
     </div>
@@ -343,7 +356,7 @@ const I18N = {
     shareLabel:'Compartir por WhatsApp', shareText:'¡Te recomiendo What! 💕 Mensajes preparados para compartir cariño, saludos y buenos momentos con un toque: https://easylandx.github.io/what/', install:'＋ Instalar app', iosHelp:'Para instalar: toca Compartir ⎋ → «Añadir a pantalla de inicio».', composerTitle:'✍️ Tu mensaje',
     composerPlaceholder:'Toca un mensaje de la lista o escribe el tuyo…',
     phonePlaceholder:'Número con código de país (opcional) · ej. 34600111222',
-    send:'Abrir WhatsApp con este mensaje ➤', aiLoading:'Escribiendo…', aiError:'No se pudo generar el mensaje. Inténtalo de nuevo.', aiTimeout:'La IA tarda demasiado. Inténtalo de nuevo.', saveMine:'＋ Guardar como mío', copy:'Copiar',
+    send:'Enviar', aiLoading:'Escribiendo…', aiError:'No se pudo generar el mensaje. Inténtalo de nuevo.', aiTimeout:'La IA tarda demasiado. Inténtalo de nuevo.', saveMine:'＋ Guardar como mío', copy:'Copiar',
     categories:'Categorías', groups:'Grupos', newGroup:'＋ Nuevo',
     groupName:'Nombre del grupo', create:'Crear', cancel:'Cancelar',
     addOwn:'Añadir mensaje propio', deleteGroup:'🗑 Borrar grupo',
@@ -373,7 +386,7 @@ const I18N = {
     helpLabel:'Ayuda', helpTitle:'Ayuda · Cómo funciona What', helpClose:'Cerrar', helpItems:[
       ['¿Qué es What?','Mensajes de cariño, saludos y buenos momentos listos para compartir por WhatsApp.'],
       ['Cómo se usa','1) Elige una persona o categoría. 2) Selecciona un grupo de mensajes. 3) Toca un mensaje para editarlo o pulsa ➤ para abrirlo directamente en WhatsApp.'],
-      ['Enviar mensajes','Puedes escribir un número con código de país (ej. 34600111222) para abrir directamente ese chat. Cada pastilla recuerda su propio número. Sin número, eliges el contacto en WhatsApp. El botón «Abrir WhatsApp con este mensaje» permite revisar y editar el texto antes de enviarlo. También puedes copiarlo para usarlo donde quieras.'],
+      ['Enviar mensajes','Puedes escribir un número con código de país (ej. 34600111222) para abrir directamente ese chat. Cada pastilla recuerda su propio número. Sin número, eliges el contacto en WhatsApp. El botón «Enviar» permite revisar y editar el texto antes de enviarlo. También puedes copiarlo para usarlo donde quieras.'],
       ['Personas y categorías','Padres: Mamá, Papá, Abuelitos… Puedes cambiar los nombres. Familia y Pareja: personaliza cada pastilla con el nombre que quieras. Otros: mensajes para cualquier persona, en singular o plural. Responder: respuestas rápidas. Pulsa + para añadir personas. Cada una tendrá sus propios mensajes, grupos y número. Puedes cambiar el nombre, alternar entre singular y plural o borrar la pastilla.'],
       ['Personalizar y ordenar','Arrastra las pastillas para cambiar su orden. En ordenador, usa el ratón; en móvil, mantenlas pulsadas. También puedes usar Alt + ← / →. El orden se guarda automáticamente. «＋ Guardar como mío» guarda el texto del cuadro. Pulsa + junto al título para añadir un mensaje o «＋ Nuevo» para crear un grupo. Tus creaciones aparecen primero con una franja dorada. Pulsa ✕ para borrarlas.'],
       ['Idioma, compartir e instalar','La bandera cambia entre español e inglés. El icono de compartir permite enviar What por WhatsApp. Si aparece «Instalar app», puedes instalarla en tu dispositivo. En iPhone: Compartir → Añadir a pantalla de inicio.'],
@@ -390,7 +403,7 @@ const I18N = {
     shareLabel:'Share on WhatsApp', shareText:'I recommend What! 💕 Ready-made messages to share love, greetings and good moments with one tap: https://easylandx.github.io/what/', install:'＋ Install app', iosHelp:'To install: tap Share ⎋ → “Add to Home Screen”.', composerTitle:'✍️ Your message',
     composerPlaceholder:'Choose a message from the list or write your own…',
     phonePlaceholder:'Phone number with country code (optional) · e.g. 447700900123',
-    send:'Open WhatsApp with this message ➤', aiLoading:'Writing…', aiError:'Could not generate the message. Please try again.', aiTimeout:'The AI is taking too long. Please try again.', saveMine:'＋ Save as my message', copy:'Copy',
+    send:'Send', aiLoading:'Writing…', aiError:'Could not generate the message. Please try again.', aiTimeout:'The AI is taking too long. Please try again.', saveMine:'＋ Save as my message', copy:'Copy',
     categories:'Categories', groups:'Groups', newGroup:'＋ New',
     groupName:'Group name', create:'Create', cancel:'Cancel',
     addOwn:'Add your own message', deleteGroup:'🗑 Delete group',
@@ -420,7 +433,7 @@ const I18N = {
     helpLabel:'Help', helpTitle:'Help · How What works', helpClose:'Close', helpItems:[
       ['What is What?','Ready-to-share messages for WhatsApp: a little affection, greetings and good moments.'],
       ['How to use it','1) Choose a person or category. 2) Select a message group. 3) Tap a message to edit it, or press ➤ to open it directly in WhatsApp.'],
-      ['Sending messages','Enter a phone number with its country code (e.g. 447700900123) to open that chat directly. Each pill remembers its own number. Without a number, choose the contact in WhatsApp. “Open WhatsApp with this message” lets you review and edit the text before sending. You can also copy it to use anywhere.'],
+      ['Sending messages','Enter a phone number with its country code (e.g. 447700900123) to open that chat directly. Each pill remembers its own number. Without a number, choose the contact in WhatsApp. “Send” lets you review and edit the text before sending. You can also copy it to use anywhere.'],
       ['People and categories','Parents: Mother, Father, Grandparents… You can rename them. Family and Partner: give each pill any name you like. Others: messages for anyone, singular or plural. Replies: quick responses. Press + to add people. Each person has their own messages, groups and phone number. You can rename a pill, switch between singular and plural, or delete it.'],
       ['Customise and organise','Drag the pills to change their order. On a computer, use the mouse; on a phone, press and hold. You can also use Alt + ← / →. The order is saved automatically. “＋ Save as my message” saves the text in the message box. Press + beside the list title to add a message, or “＋ New” to create a group. Your creations appear first with a gold stripe. Press ✕ to delete them.'],
       ['Language, sharing and installation','The flag switches between English and Spanish. The share icon lets you send What via WhatsApp. If “Install app” appears, you can install it on your device. On iPhone: Share → Add to Home Screen.'],
