@@ -2086,48 +2086,69 @@ function deletePreset(g, pos){
 function clearExampleState(c,g){
   store.del(offKey(c,g)); ['es','en'].forEach(l => store.del(SET_PREFIX + c + '::' + g + '::' + l));
 }
-const shuffled = a => a.map(x => [Math.random(), x]).sort((p,q) => p[0]-q[0]).map(p => p[1]);
 let renewing = false;
+/* «Renovar»: todos los grupos piden ejemplos nuevos a Pollinations (a través del Worker, AI_ENDPOINT) */
 async function renewPresets(){
   if(renewing) return;
-  const c = ck(), g = group, lang = language, key = setKey(c,g), en = lang === 'en';
-  const base = presetGroups(cat)[g] || [];
-  if(!base.length) return;
+  const c = ck(), g = group, key = setKey(c,g), en = language === 'en';
+  if(!(presetGroups(cat)[g] || []).length) return;
   const raw = examplePool(cat, g);
-  const current = raw ? (listOf(key) || raw.slice(0,8).filter((m,i) => (listOf(offKey(c,g)) || []).indexOf(i) === -1)) : visiblePresets(g);
-  let next;
-  const pool = examplePool(cat, g);
-  if(pool){
-    const fresh = shuffled(pool.filter(m => current.indexOf(m) === -1));
-    next = fresh.concat(shuffled(pool.filter(m => current.indexOf(m) !== -1))).slice(0,8);
-  } else {
-    renewing = true; renderList();
-    try{ next = await fetchPresetBatch(base, current, displayGroup(g), catName(cat), en); }
-    catch(e){ toast(en ? 'Could not get new messages. Check your connection and try again.' : 'No se han podido renovar. Revisa la conexión e inténtalo de nuevo.'); }
-    renewing = false;
+  const off = listOf(offKey(c,g)) || [];
+  const base = raw ? raw.slice(0,8).map(m => m.replace('{n}','')) : presetGroups(cat)[g];
+  const current = listOf(key) || base.filter((m,i) => off.indexOf(i) === -1);
+  const job = { base, current, group:g, label:displayGroup(g), en, count: raw ? 8 : base.length,
+    target: NAMED_GROUPS.indexOf(g) === -1 ? catName(cat) : '', plural: recipient(cat).pl };
+  renewing = true; renderList();
+  try{
+    store.set(key, await fetchPresetBatch(job));
+    toast(en ? 'Examples renewed ✨' : 'Ejemplos renovados ✨');
+  }catch(e){
+    toast(en ? 'Could not renew. Check your connection and try again.' : 'No se han podido renovar. Revisa la conexión e inténtalo de nuevo.');
   }
-  if(next){ store.set(key, next); toast(en ? 'Examples renewed ✨' : 'Ejemplos renovados ✨'); }
-  renderList();
+  renewing = false; renderList();
 }
-async function fetchPresetBatch(base, current, groupLabel, target, en){
-  const n = base.length, ctl = new AbortController(), timer = setTimeout(()=>ctl.abort(), 30000);
+function presetRules(job){
+  const en = job.en, rules = {
+    'Rima': en ? 'Each one is an original two-line rhyming couplet, lines separated by \n.' : 'Cada uno es un pareado original con rima consonante, versos separados por \n.',
+    'Haiku': en ? 'Each one is a haiku of 3 lines (5, 7, 5 syllables), lines separated by \n.' : 'Cada uno es un haiku de 3 versos (5, 7 y 5 sílabas), separados por \n.',
+    'Refrán': en ? 'Each one is a real, traditional English proverb, never invented.' : 'Cada uno es un refrán español tradicional y real, nunca inventado.',
+    'Humor': en ? 'Each one is a short, family-friendly joke.' : 'Cada uno es un chiste corto y para todos los públicos.',
+    'Buenas noches': en ? 'Never use the word "rest".' : 'No uses nunca «descansar», «descanses», «descansa» ni «descanso».'
+  };
+  return rules[job.group] || '';
+}
+async function fetchPresetBatch(job){
+  const en = job.en, n = job.count, ctl = new AbortController(), timer = setTimeout(()=>ctl.abort(), 45000);
   const system = en
     ? 'You write short, warm, positive WhatsApp messages in English. Reply with ONLY a JSON array of strings, no markdown.'
     : 'Escribes mensajes de WhatsApp cortos, cálidos y positivos en español de España. Responde SOLO con un array JSON de cadenas, sin markdown.';
+  const who = job.target
+    ? (en ? ' Recipient: "' + job.target + '".' : ' Destinatario: «' + job.target + '».')
+    : (en ? ' Do not include any name or form of address; the app adds the name.' : ' No incluyas nombres ni apelativos; la app añade el nombre.');
   const user = (en
-    ? 'Write ' + n + ' new and different messages for the group "' + groupLabel + '", recipient "' + target + '". Each with 1 to 3 emojis. Same style and way of addressing the recipient as these examples, without repeating them: '
-    : 'Escribe ' + n + ' mensajes nuevos y distintos para el grupo «' + groupLabel + '», destinatario «' + target + '». Cada uno con 1 a 3 emojis. Mismo estilo, género y número que estos ejemplos, sin repetirlos: ')
-    + JSON.stringify(current.length ? current : base) + ' (#' + Math.floor(Math.random()*1e6) + ')';
+      ? 'Write ' + n + ' new, different messages for the group "' + job.label + '", each with 1 or 2 emojis, addressed to ' + (job.plural ? 'several people' : 'one person') + '.'
+      : 'Escribe ' + n + ' mensajes nuevos y distintos para el grupo «' + job.label + '», cada uno con 1 o 2 emojis, dirigidos a ' + (job.plural ? 'varias personas' : 'una sola persona') + '.')
+    + who + ' ' + presetRules(job)
+    + (en ? ' Do not repeat any of these: ' : ' No repitas ninguno de estos: ') + JSON.stringify(job.current.length ? job.current : job.base)
+    + ' (#' + Math.floor(Math.random()*1e6) + ')';
   try{
-    const res = await fetch(AI_ENDPOINT,{ method:'POST', mode:'cors', signal:ctl.signal,
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({model:'openai',messages:[{role:'system',content:system},{role:'user',content:user}],stream:false}) });
+    const models = ['openai/gpt-5.4-nano','openai'];
+    let res;
+    for(let i = 0; i < models.length; i++){
+      res = await fetch(AI_ENDPOINT,{ method:'POST', mode:'cors', signal:ctl.signal,
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({model:models[i],messages:[{role:'system',content:system},{role:'user',content:user}],stream:false}) });
+      if((res.status === 400 || res.status === 404) && i < models.length-1) continue;
+      break;
+    }
     if(!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-    const raw = String(data?.choices?.[0]?.message?.content || '');
-    const arr = JSON.parse(raw.slice(raw.indexOf('['), raw.lastIndexOf(']') + 1));
-    const out = arr.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim().slice(0,1000)).slice(0,n);
-    if(!out.length) throw new Error('empty');
+    const text = String(data?.choices?.[0]?.message?.content || '');
+    const arr = JSON.parse(text.slice(text.indexOf('['), text.lastIndexOf(']') + 1));
+    const banned = job.group === 'Buenas noches' ? (en ? /\brest(s|ed|ing)?\b/i : /descans/i) : null;
+    const out = [...new Set(arr.filter(x => typeof x === 'string').map(x => x.trim().slice(0,1000)))]
+      .filter(x => x && !(banned && banned.test(x)) && job.current.indexOf(x) === -1).slice(0,n);
+    if(out.length < Math.ceil(n/2)) throw new Error('too few');
     return out;
   }finally{ clearTimeout(timer); }
 }
@@ -2533,7 +2554,7 @@ function renderList(){
     const bar = document.createElement('div'); bar.className = 'ex-bar';
     const label = document.createElement('span'); label.textContent = en ? 'Examples' : 'Ejemplos';
     const rnd = document.createElement('button'); rnd.type = 'button'; rnd.className = 'ex-btn'; rnd.id = 'exRandom';
-    rnd.textContent = renewing ? (en ? '⏳ Renewing…' : '⏳ Renovando…') : (en ? '🎲 Random' : '🎲 Aleatorio');
+    rnd.textContent = renewing ? (en ? '⏳ Renewing…' : '⏳ Renovando…') : (en ? '🔄 Renew' : '🔄 Renovar');
     rnd.title = en ? 'Renew all the examples' : 'Renovar todos los ejemplos';
     rnd.disabled = renewing; rnd.onclick = renewPresets;
     bar.append(label, rnd);
