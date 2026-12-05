@@ -2213,10 +2213,13 @@ DAILY_POOLS.en["Horóscopo"] = ["The stars say you should have two snacks today 
 /* Adivinanzas: «pregunta ||solución». La solución se ve en la lista pero no se envía */
 const noRiddleLabel = t => String(t).replace(/^[\s"“«*]*(?:adivinanza|riddle)[\s*]*:[\s*"“«]*(¿?¡?)(\p{L})?/iu, (x,mark,first) => mark + (first || '').toUpperCase()).replace(/^([^«"“]*)[»"”]+(?=\s*(?:\|\||$))/, (x,body) => /^[\s"“«*]*(?:adivinanza|riddle)/i.test(t) ? body : x);
 const sendable = m => {
-  const parts = noRiddleLabel(m).split('||');
-  const q = parts[0].replace(/\s*(?:💡\s*)?(?<!\p{L})(?:soluci[oó]n|respuesta|answer)\s*:\s*([^\n]*)\s*$/iu, '').trim();
-  const found = parts[0].match(/(?<!\p{L})(?:soluci[oó]n|respuesta|answer)\s*:\s*([^\n]*)\s*$/iu);
-  const a = (parts[1] || (found && found[1]) || '').trim();
+  const text = noRiddleLabel(m).replace(/[*_]+/g,'').trim();
+  /* La solución empieza en «||» o en la primera etiqueta «Solución:»; todas las etiquetas repetidas se descartan */
+  const label = '(?:soluci[oó]n(?![\\p{L}])|respuesta(?![\\p{L}])|answer(?![\\p{L}]))\\s*[:：\\-–—]';
+  const cut = new RegExp('\\|\\||[(\\[]?(?:💡\\s*)?(?<![\\p{L}])' + label, 'iu').exec(text);
+  if(!cut) return text;
+  const q = text.slice(0, cut.index).trim();
+  const a = text.slice(cut.index).replace(new RegExp(label, 'giu'), '').replace(/\|\||💡|[()\[\]]/g, '').replace(/\s+/g, ' ').trim();
   return a ? q + '\n💡 ' + (language === 'en' ? 'Answer: ' : 'Solución: ') + a : q;
 };
 /* Pone el nombre de la persona seleccionada (todos los grupos diarios menos Humor).
@@ -3368,7 +3371,7 @@ async function runAI(styleIdx, silent){
   try{
     showAnswer('');
     const raw = await fetchAIMessage(false, styleIdx);
-    const text = group === 'Adivinanzas' || raw.indexOf('||') !== -1 ? sendable(raw) : raw.trim(), answer = '';
+    const text = group === 'Adivinanzas' || raw.indexOf('||') !== -1 || /^\W*(?:soluci[oó]n|answer)\W*:/im.test(raw) ? sendable(raw) : raw.trim(), answer = '';
     // Escribe el mensaje en «Tu mensaje» letra a letra
     ta.value = ''; ta.focus();
     const chars = Array.from(text); let i = 0;
