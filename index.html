@@ -326,6 +326,24 @@ p.credits a,footer.credits a{display:inline-block;margin-left:6px;padding:6px 16
 .msg .go{background:#25D366;color:#fff;border:0;border-radius:999px;padding:8px 15px;font-weight:800;transition:transform .15s ease;white-space:nowrap}
 .msg .go:hover{transform:translateY(-2px)}
 .msg .go:active{transform:scale(.95)}
+
+/* ---- Menú Datos ---- */
+.data-top{font-size:1.25rem;padding-bottom:5px}
+.data-menu{position:fixed;z-index:120;display:flex;flex-direction:column;gap:8px;padding:10px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);min-width:190px}
+.data-menu[hidden]{display:none}
+.data-menu .btn{width:100%;text-align:left;border:0;border-radius:999px;padding:11px 16px;font-size:.95rem;font-weight:700;color:#10302F;background:#CDE8FF}
+.data-menu #exportContacts{background:#CDEFD8}
+.data-menu #resetAll{background:#FFD9D6;color:#9B2222}
+@media(max-width:420px){
+  header h1{font-size:1.3rem;padding:.2em .55em .26em}
+  .brand-icon{width:38px;height:38px;border-radius:11px}
+  .share-top,.help-top{width:30px;height:30px}
+  .share-top svg{width:18px;height:18px}
+  .lang-toggle{padding:6px}
+  .brand-what{gap:6px}
+  .lang-toggle #langLabel{display:none}
+  .brand{gap:6px}
+}
 </style>
 </head>
 <body>
@@ -357,6 +375,7 @@ p.credits a,footer.credits a{display:inline-block;margin-left:6px;padding:6px 16
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>
   </button>
       <button id="helpTop" class="help-top" type="button" aria-label="Ayuda" title="Ayuda" aria-haspopup="dialog">?</button>
+      <button id="dataTop" class="help-top data-top" type="button" aria-label="Datos" title="Datos" aria-haspopup="menu" aria-expanded="false">⋯</button>
     </div>
     <div class="header-tools">
       <button id="installApp" class="install-app" type="button" hidden>＋ Instalar app</button>
@@ -364,6 +383,7 @@ p.credits a,footer.credits a{display:inline-block;margin-left:6px;padding:6px 16
     </div>
     <div class="gold-line"></div>
   </div>
+<div class="data-menu" id="dataMenu" role="menu" hidden></div>
 </header>
 
 <main class="wrap">
@@ -563,7 +583,7 @@ const I18N = {
     parents:'Parents', family:'Family', couple:'Partner', others:'Others', reply:'Replies',
     mother:'Mother', father:'Father', motherFather:'Mother & Father', grandmother:'Grandma', grandfather:'Grandpa', grandparents:'Grandparents', rename:'Change name',
     morning:'Good morning', night:'Good night', daily:'Everyday', thanks:'Thanks',
-    health:'Health & care', support:'Support', travel:'Travel', fun0:'Pets', fun1:'Excuses', fun2:'Riddles', fun3:'Would you rather', fun4:'Challenges', fun5:'Awards', fun6:'Compliments', fun7:'Fun facts', fun8:'Olden days', fun9:'Horoscope', fun20:'Emojis', fun13:'Fortune cookie', fun14:'Telegram', fun16:'Contract', fun17:'Narrator', fun18:'Voucher', fun19:'Translator', humor:'Humour', rhyme:'Rhyme', haiku:'Haiku', proverb:'Proverb', greetings:'Hello',
+    health:'Health & care', support:'Support', travel:'Travel', fun0:'Pets', fun1:'Excuses', fun2:'Riddles', fun3:'Would you rather', fun4:'Challenges', fun5:'Awards', fun6:'Compliments', fun7:'Fun facts', fun8:'Olden days', fun9:'Horoscope', fun20:'Emojis', fun13:'Cookie', fun14:'Telegram', fun16:'Contract', fun17:'Narrator', fun18:'Voucher', fun19:'Translator', humor:'Humour', rhyme:'Rhyme', haiku:'Haiku', proverb:'Proverb', greetings:'Hello',
     meet:'Making plans', thank:'Thanking', quick:'Quick replies', affectionate:'Affectionate', cheer:'Encouragement',
     singular:'Singular', plural:'Plural', person:'one person', group:'a group',
     setName:'Set name', changeName:'Change name', clearName:'Restore original name',
@@ -645,7 +665,7 @@ const GROUP_KEYS = {
 const CATEGORY_KEYS = {padres:'parents',familia:'family',mujer:'couple',amigos:'others',responder:'reply'};
 const WHO_KEYS = {'Mamá':'mother','Papá':'father','Mamá y Papá':'motherFather','Abuelita':'grandmother','Abuelito':'grandfather','Abuelitos':'grandparents'};
 const displayWho = w => names[w] || (language === 'en' ? tr(WHO_KEYS[w]) : w);
-const displayGroup = g => language === 'en' ? (tr(GROUP_KEYS[g]) || g) : (g === 'Saludos' ? 'Hola' : g);
+const displayGroup = g => language === 'en' ? (tr(GROUP_KEYS[g]) || g) : (g === 'Saludos' ? 'Hola' : g === 'Galleta de la suerte' ? 'Galleta' : g);
 function updateLanguage(){
   document.documentElement.lang = language;
   const en = language === 'en';
@@ -2651,15 +2671,11 @@ function renderPlusButton(cats){
     cancel.onclick = () => { form.remove(); plus.setAttribute('aria-expanded','false'); };
     form.addEventListener('click', ev => ev.stopPropagation());
     form.append(inp, sel, ok, cancel);
-    cats.insertBefore(form, tools.nextSibling);
+    cats.insertBefore(form, plus.nextSibling);
     plus.setAttribute('aria-expanded','true');
     inp.focus();
   };
   cats.appendChild(plus);
-  const tools = document.createElement('span'); tools.className = 'top-data-tools';
-  // Los botones se guardan en referencias estables: tras cats.innerHTML='' ya no
-  // están en el DOM y getElementById devolvería null.
-  tools.append(IMPORT_CONTACTS_BUTTON, EXPORT_CONTACTS_BUTTON, RESET_ALL_BUTTON); cats.appendChild(tools);
 }
 
 function renderTabs(){
@@ -3022,7 +3038,7 @@ $('cats').addEventListener('click', e => { if(tabDragged){ e.stopPropagation(); 
 const CREDITS = () => (language === 'en' ? 'Created by ' : 'Creado por ')
   + '<a href="https://easylandx.github.io/" target="_blank" rel="noopener">EasyLandX</a>';
 function renderHelp(){
-  $('helpTop').setAttribute('aria-label', tr('helpLabel')); $('helpTop').title = tr('helpLabel');
+  $('helpTop').setAttribute('aria-label', tr('helpLabel')); $('helpTop').title = tr('helpLabel'); { const dl = language === 'en' ? 'Data' : 'Datos'; $('dataTop').setAttribute('aria-label', dl); $('dataTop').title = dl; }
   $('helpTitle').textContent = tr('helpTitle');
   $('helpClose').setAttribute('aria-label', tr('helpClose')); $('helpClose').title = tr('helpClose');
   const body = $('helpBody'); body.innerHTML = '';
@@ -3044,6 +3060,24 @@ function closeHelp(){
   $('helpOv').classList.remove('show');
   if(helpFrom && helpFrom.focus) helpFrom.focus();
 }
+/* ---------- MENÚ «⋯ Datos» (Importar / Exportar / Borrar todo) ---------- */
+(function(){
+  const menu = $('dataMenu'), btn = $('dataTop');
+  menu.append(IMPORT_CONTACTS_BUTTON, EXPORT_CONTACTS_BUTTON, RESET_ALL_BUTTON);
+  const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded','false'); };
+  const open = () => {
+    menu.hidden = false; btn.setAttribute('aria-expanded','true');
+    const r = btn.getBoundingClientRect(), w = menu.offsetWidth;
+    menu.style.top = (r.bottom + 8) + 'px';
+    menu.style.left = Math.max(10, Math.min(window.innerWidth - w - 10, r.right - w)) + 'px';
+  };
+  btn.addEventListener('click', e => { e.stopPropagation(); menu.hidden ? open() : close(); });
+  menu.addEventListener('click', e => { if(e.target.closest('button')) setTimeout(close, 0); e.stopPropagation(); });
+  document.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
+  window.addEventListener('resize', close);
+  window.addEventListener('scroll', close, true);
+})();
 $('helpTop').addEventListener('click', e => { e.stopPropagation(); openHelp(); });
 $('helpClose').addEventListener('click', closeHelp);
 $('helpOv').addEventListener('click', e => { if(e.target === $('helpOv')) closeHelp(); });
