@@ -72,7 +72,7 @@
   .brand-what:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:12px}
   @media(max-width:420px){.brand-what{gap:8px}}
   .brand-icon{width:54px;height:54px;border-radius:14px;object-fit:cover;display:block}
-  header h1{font-size:2.2rem;letter-spacing:.5px}
+  header h1{font-size:2.2rem;letter-spacing:.5px;display:inline-block;line-height:1;padding:.2em .72em .26em;border-radius:999px;color:#fff;background:#25D366;border:0}
   header h1 span{color:var(--gold-light)}
   .install-app{margin-top:12px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:650;cursor:pointer}
   .install-app[hidden]{display:none}
@@ -307,6 +307,25 @@ p.credits a,footer.credits a{display:inline-block;margin-left:6px;padding:6px 16
 #cats .tab:not(.add-person),#cats .tab:not(.add-person):hover{background:var(--pill);border-color:var(--pill);color:#14130a;font-weight:700}
 #cats .tab.active:not(.add-person){background:var(--pill);font-weight:800;box-shadow:0 0 0 2px #0B6E6E,0 0 0 5px #fff}
 #cats .tab.add-person{background:#fff200;border-color:#fff200;color:#14130a}
+
+/* ---- Botones más bonitos ---- */
+.row .btn{border-radius:999px;padding:11px 18px;transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+.row .btn:hover{transform:translateY(-2px)}
+.row .btn:active{transform:translateY(1px) scale(.97)}
+.row .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.row .btn-wa{background:#25D366;color:#fff;border:0}
+.row #saveCustom{background:#F7C531;color:#3a2a00;border:0}
+.row #diceBtn,.row #copyBtn{background:#fff;color:#4b1fa3;border:2px solid #8e5bff;font-weight:800}
+.row #diceBtn{padding:9px 14px;font-size:1.2rem;line-height:1}
+.row #diceBtn:hover{transform:translateY(-2px) rotate(-12deg) scale(1.08)}
+.ex-bar .ex-btn{border:0;color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;letter-spacing:.2px;transition:transform .15s ease,box-shadow .15s ease}
+.ex-bar .ex-btn:hover:not(:disabled){transform:translateY(-2px)}
+.ex-bar .ex-btn:active:not(:disabled){transform:scale(.96)}
+.ex-bar #exRandom{background:#8e5bff}
+.ex-bar #exRestore{background:#ff7a1a}
+.msg .go{background:#25D366;color:#fff;border:0;border-radius:999px;padding:8px 15px;font-weight:800;transition:transform .15s ease;white-space:nowrap}
+.msg .go:hover{transform:translateY(-2px)}
+.msg .go:active{transform:scale(.95)}
 </style>
 </head>
 <body>
