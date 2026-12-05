@@ -344,6 +344,13 @@ p.credits a,footer.credits a{display:inline-block;margin-left:6px;padding:6px 16
   .lang-toggle #langLabel{display:none}
   .brand{gap:6px}
 }
+
+/* ---- Lista: sin titular, + junto a Renovar ---- */
+.head-btns{margin-left:auto}
+.list-head{margin-bottom:0}
+.ex-bar .plus{width:36px;height:36px;font-size:1.4rem;flex:0 0 auto;transition:transform .15s ease}
+.ex-bar .plus:hover{transform:translateY(-2px)}
+.ex-bar .plus:active{transform:scale(.94)}
 </style>
 </head>
 <body>
@@ -396,7 +403,6 @@ p.credits a,footer.credits a{display:inline-block;margin-left:6px;padding:6px 16
   </div>
   <p class="finder-info" id="finderInfo" aria-live="polite" hidden></p>
   <nav class="tabs" id="cats" aria-label="Categorías"></nav>
-  <nav class="tabs subtabs" id="groups" aria-label="Grupos"></nav>
 
   <section class="panel">
     <h2 id="composerTitle">✍️ Tu mensaje</h2>
@@ -418,6 +424,7 @@ p.credits a,footer.credits a{display:inline-block;margin-left:6px;padding:6px 16
     <p class="hint" id="hint"></p>
   </section>
 
+  <nav class="tabs subtabs" id="groups" aria-label="Grupos"></nav>
   <section class="panel" id="list"></section>
   <footer class="credits" id="credits"></footer>
 </main>
@@ -2865,8 +2872,6 @@ function renderList(){
   const box = $('list'); box.innerHTML = '';
 
   const head = document.createElement('div'); head.className = 'list-head';
-  const h = document.createElement('h2'); h.textContent = catIcon(cat) + ' ' + catName(cat) + ' · ' + displayGroup(group);
-  head.appendChild(h);
   const btns = document.createElement('div'); btns.className = 'head-btns';
   if(isCustomGroup(group) || isRemovablePreset(group)){
     const del = document.createElement('button'); del.className = 'small-del'; del.textContent = tr('deleteGroup');
@@ -2909,7 +2914,10 @@ function renderList(){
       rs.onclick = ()=>{ clearExampleState(ck(), g); renderList(); };
       bar.appendChild(rs);
     }
+    bar.appendChild(plus);
     box.appendChild(bar);
+    box.insertBefore(addrow, bar.nextSibling);
+    if(!btns.children.length) head.remove();
   }
   preset.forEach((m,i) => addMsg(box, m, false, undefined, i));
 
