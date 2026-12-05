@@ -308,6 +308,7 @@
   <section class="panel">
     <h2 id="composerTitle">✍️ Tu mensaje</h2>
     <textarea id="composer" placeholder="Pulsa AI para crear un mensaje, toca uno de la lista o escribe el tuyo…"></textarea>
+    <p class="hint" id="aiAnswer" hidden></p>
     <div class="row">
       <input id="phone" type="tel" inputmode="numeric" placeholder="Número con código de país (opcional) · ej. 34600111222">
     </div>
@@ -2226,7 +2227,7 @@ async function renewPresets(){
   const base = raw ? raw.slice(0,8).map(m => m.replace('{n}','')) : presetGroups(cat)[g];
   const current = listOf(key) || base.filter((m,i) => off.indexOf(i) === -1);
   const job = { base, current, group:g, label:displayGroup(g), en, count: raw ? 8 : base.length,
-    target: NAMED_GROUPS.indexOf(g) === -1 ? catName(cat) : '', plural: recipient(cat).pl };
+    target: NAMED_GROUPS.indexOf(g) === -1 && FUN_GROUPS.indexOf(g) === -1 ? catName(cat) : '', plural: recipient(cat).pl };
   renewing = true; renderList();
   try{
     store.set(key, await fetchPresetBatch(job));
@@ -2235,6 +2236,30 @@ async function renewPresets(){
     toast(en ? 'Could not renew. Check your connection and try again.' : 'No se han podido renovar. Revisa la conexión e inténtalo de nuevo.');
   }
   renewing = false; renderList();
+}
+const FUN_THEMES = {
+  es:['animales','comida','la casa','la naturaleza','el mar','el cielo','el cuerpo','los objetos del colegio','los transportes','la ropa','la música','los deportes','el campo','la cocina','los oficios','el tiempo atmosférico','la tecnología','los viajes','las fiestas','la ciudad','la historia','la ciencia','el sueño','el jardín'],
+  en:['animals','food','the home','nature','the sea','the sky','the body','school things','transport','clothes','music','sport','the countryside','the kitchen','jobs','the weather','technology','travel','parties','the city','history','science','sleep','the garden']
+};
+const funThemes = (en,n) => FUN_THEMES[en ? 'en' : 'es'].map(t => [Math.random(),t]).sort((a,b) => a[0]-b[0]).slice(0,n).map(x => x[1]).join(', ');
+const funHistKey = (g,en) => 'whatpro_recent_fun_' + g + '_' + (en ? 'en' : 'es');
+const funNorm = t => sendable(t).toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+function funPrompt(g, en){
+  const recent = (store.get(funHistKey(g,en), []) || []).concat(visiblePresets(g)).slice(-30).map(sendable);
+  const system = (en
+    ? 'You create fun, family-friendly WhatsApp content in English. Reply with ONLY the text of one item, no quotes, no markdown, no explanations, with 1 or 2 emojis. '
+    : 'Creas contenido divertido y para todos los públicos para WhatsApp, en español de España. Responde SOLO con el texto de una pieza, sin comillas, sin markdown ni explicaciones, con 1 o 2 emojis. ')
+    + presetRules({ group:g, en }).replace(en ? 'Each string is' : 'Cada cadena es', en ? 'Reply as' : 'Responde como');
+  const user = (en
+    ? 'Create a new, original and unusual one, inspired by this theme: ' + funThemes(en,1) + '. Do not address anyone by name or personalise it. Do not repeat or imitate any of these: '
+    : 'Crea una nueva, original y poco conocida, inspirada en este tema: ' + funThemes(en,1) + '. No nombres a nadie ni la personalices. No repitas ni imites ninguna de estas: ')
+    + JSON.stringify(recent) + ' (#' + Math.floor(Math.random()*1e6) + ')';
+  return [system, user];
+}
+function showAnswer(answer){
+  const el = $('aiAnswer');
+  el.hidden = !answer;
+  el.textContent = answer ? (language === 'en' ? '💡 Answer (not sent): ' : '💡 Solución (no se envía): ') + answer : '';
 }
 function presetRules(job){
   const en = job.en, rules = {
@@ -2263,6 +2288,8 @@ async function fetchPresetBatch(job){
     : 'Escribes mensajes de WhatsApp cortos, cálidos y positivos en español de España. Responde SOLO con un array JSON de cadenas, sin markdown.';
   const who = job.target
     ? (en ? ' Recipient: "' + job.target + '".' : ' Destinatario: «' + job.target + '».')
+    : FUN_GROUPS.indexOf(job.group) !== -1
+    ? (en ? ' Do not personalise them or name anyone. Make them very varied and original, drawing on these themes: ' : ' No las personalices ni nombres a nadie. Que sean muy variadas y originales, inspiradas en estos temas: ') + funThemes(en, 8) + '.'
     : (en ? ' Do not include any name or form of address; the app adds the name.' : ' No incluyas nombres ni apelativos; la app añade el nombre.');
   const user = (en
       ? 'Write ' + n + ' new, different messages for the group "' + job.label + '", each with 1 or 2 emojis, addressed to ' + (job.plural ? 'several people' : 'one person') + '.'
@@ -2599,7 +2626,7 @@ function renderTabs(){
     const b = document.createElement('button');
     b.className = 'tab' + (g===group ? ' active':'');
     b.textContent = displayGroup(g);
-    b.onclick = ()=>{ group = g; ddOpen = false; render(); };
+    b.onclick = ()=>{ showAnswer(''); group = g; ddOpen = false; render(); };
     gr.appendChild(b);
   });
   const add = document.createElement('button');
@@ -2639,7 +2666,7 @@ function addMsg(container, text, mine, idx, exPos){
   const row = document.createElement('div'); row.className = 'msg' + (mine ? ' mine' : '');
   const t = document.createElement('div'); t.className = 'txt'; t.textContent = text;
   t.title = tr('tapEdit');
-  t.onclick = ()=>{ $('composer').value = text; $('composer').focus(); window.scrollTo({top:0,behavior:'smooth'}); };
+  t.onclick = ()=>{ showAnswer(answer); $('composer').value = text; $('composer').focus(); window.scrollTo({top:0,behavior:'smooth'}); };
   const go = document.createElement('button'); go.className = 'go'; go.textContent = language === 'en' ? 'Send ➤' : 'Enviar ➤';
   go.title = language === 'en' ? 'Open in WhatsApp' : 'Abrir en WhatsApp';
   go.onclick = ()=> sendWhatsApp(text);
@@ -3240,6 +3267,11 @@ async function fetchAIMessage(strict, styleIdx, attempt){
       + (strict ? (en ? ' IMPORTANT: your previous answer was in the wrong language. Use ONLY English.' : ' IMPORTANTE: tu respuesta anterior estaba en el idioma equivocado. Usa SOLO español, nada de inglés.') : '')
       + ' (#' + Math.floor(Math.random()*1e6) + ')';
   }
+  const funGroup = FUN_GROUPS.indexOf(group) !== -1 ? group : '';
+  if(funGroup){
+    [system, user] = funPrompt(funGroup, en);
+    if(strict) user += en ? ' Use ONLY English.' : ' Usa SOLO español.';
+  }
   const ctl = new AbortController(), timer = setTimeout(()=>ctl.abort(), 30000);
   try{
     let res, raw = '';
@@ -3266,6 +3298,12 @@ async function fetchAIMessage(strict, styleIdx, attempt){
       const sp = looksSpanish(a);
       if((!en && !sp && looksEnglish(a)) || (en && /[¿¡ñáéíóú]/i.test(a)) || (night && bannedRe.test(a)) || (form === 'Rima' && a.split(/\n+/).filter(x => x.trim()).length !== rhymeN)) return fetchAIMessage(true, isHumor ? sIdx : styleIdx);
     }
+    if(funGroup){
+      const k = funHistKey(funGroup,en), hist = store.get(k, []) || [];
+      const seen = hist.concat(visiblePresets(funGroup)).map(funNorm);
+      if(seen.indexOf(funNorm(a)) !== -1 && (attempt || 0) < 2) return fetchAIMessage(strict, styleIdx, (attempt || 0) + 1);
+      hist.push(a); store.set(k, hist.slice(-40));
+    }
     // Refranes: si se repite uno reciente, se pide otro (hasta 2 veces) y se guarda el historial
     if(form === 'Refrán'){
       const norm = t => String(t).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,'').replace(/\s+/g,' ').trim();
@@ -3288,7 +3326,9 @@ async function runAI(styleIdx, silent){
   btn.classList.add('loading'); btn.disabled = true; label.textContent = tr('aiLoading');
   clearInterval(aiTypeTimer);
   try{
-    const text = await fetchAIMessage(false, styleIdx);
+    showAnswer('');
+    const parts = String(await fetchAIMessage(false, styleIdx)).split('||');
+    const text = parts[0].trim(), answer = (parts[1] || '').trim();
     // Escribe el mensaje en «Tu mensaje» letra a letra
     ta.value = ''; ta.focus();
     const chars = Array.from(text); let i = 0;
@@ -3302,6 +3342,7 @@ async function runAI(styleIdx, silent){
       }, 22);
     });
     ta.value = text; ok = true;
+    showAnswer(answer);
   }catch(e){
     if(!silent) toast(e && e.message==='timeout' ? tr('aiTimeout') : tr('aiError'));
   }finally{
@@ -3373,11 +3414,13 @@ $('diceBtn').onclick = async ()=>{
   // Si la IA falla, se usa un mensaje guardado al azar como antes
   const pool = store.get(msgsKey(ck(), group), []).concat(visiblePresets(group).map(sendable));
   if(!pool.length){ toast(tr('aiError')); return; }
+  showAnswer('');
   const cur = $('composer').value;
   const options = pool.length > 1 ? pool.filter(m => m !== cur) : pool;
   $('composer').value = options[Math.floor(Math.random() * options.length)];
   $('composer').focus();
 };
+$('composer').addEventListener('input', ()=> showAnswer(''));
 $('phone').addEventListener('input', ()=> store.set(phoneKey(ck()), $('phone').value));
 
 document.addEventListener('click', ()=>{ if(ddOpen){ ddOpen = false; render(); } });
