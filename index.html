@@ -1457,7 +1457,7 @@ function englishPresetGroups(c){
 
 function presetGroups(c){
   const out = Object.assign({}, basePresetGroups(c));
-  Object.keys(POETIC_POOLS[language]).forEach(g => { if(out[g]) out[g] = POETIC_POOLS[language][g].slice(0,8); });
+  Object.keys(out).forEach(g => { const pool = examplePool(c,g); if(pool) out[g] = pool.slice(0,8); });
   return out;
 }
 function basePresetGroups(c){
@@ -1649,8 +1649,407 @@ const POETIC_POOLS = {
   ]
  }
 };
+const DAILY_POOLS = {
+ "es1": {
+  "Buenos días": [
+   "¡Buenos días{n}! ☀️ Que hoy todo te salga bonito",
+   "Feliz mañana{n} 🌷 Te mando un abrazo enorme",
+   "Arriba esa sonrisa, que hoy es un gran día 😊",
+   "Buenos días 🌞 Que no te falten motivos para reír",
+   "Te deseo un café rico y un día aún mejor ☕",
+   "Hoy me he despertado pensando en ti 💛 ¡Feliz día!",
+   "Que la mañana te traiga buenas noticias 📬✨",
+   "Un beso bien grande para empezar el día 😘",
+   "¡A por el día{n}! Tú puedes con todo 💪",
+   "Que hoy encuentres algo que te haga muy feliz 🍀",
+   "Sol, café y cariño: mi receta para tu mañana ☀️☕",
+   "Buenos días 🌻 Disfruta cada ratito",
+   "Te envío energía de la buena para hoy ⚡😊",
+   "Que tengas un día ligero y alegre 🎈",
+   "Paso a saludarte y a desearte lo mejor 👋💕",
+   "Hoy toca sonreír, y yo empiezo pensando en ti 🥰"
+  ],
+  "Buenas noches": [
+   "Buenas noches{n} 🌙 Que duermas de maravilla",
+   "Dulces sueños 💫 Mañana será otro día bonito",
+   "Te mando un beso de buenas noches 😘",
+   "Que la almohada te abrace y el sueño te mime 🛌",
+   "Cierra los ojos con una sonrisa 😊🌙",
+   "Que sueñes cosas preciosas ✨",
+   "Antes de dormir: te quiero mucho ❤️",
+   "Felices sueños{n} ⭐ Hasta mañana",
+   "Que la noche te llene de calma 🌌",
+   "Felices sueños, que te los has ganado 😴💛",
+   "Un abrazo calentito para dormir a gusto 🤗",
+   "La luna te da las buenas noches de mi parte 🌝",
+   "Que mañana despiertes con energía y alegría ☀️",
+   "Apaga las prisas y enciende los sueños 🌠",
+   "Gracias por un día más a tu lado 💕",
+   "Hasta mañana, que duermas muy bien 🌷"
+  ],
+  "Día a día": [
+   "¿Qué tal va el día? 😊",
+   "Me he acordado de ti y quería saludarte 👋",
+   "¿Te apetece un café esta semana? ☕",
+   "Cuéntame algo bueno que te haya pasado hoy ✨",
+   "Que aproveches la comida 🍽️😋",
+   "Avísame cuando tengas un ratito y hablamos 📞",
+   "Te mando un achuchón a mitad del día 🤗",
+   "¿Damos un paseo pronto? 🚶🌳",
+   "Espero que la tarde te esté tratando bien 🌤️",
+   "He visto algo bonito y he pensado en ti 💛",
+   "¿Qué plan tienes para el finde? 🎉",
+   "Ánimo, que ya queda menos para descansar 💪",
+   "Solo paso a decirte que te quiero ❤️",
+   "¿Cenamos juntos un día de estos? 🍕",
+   "Que tengas una tarde estupenda 🌻",
+   "Un saludo rápido y una sonrisa grande 😄"
+  ],
+  "Agradecimiento": [
+   "Gracias por estar siempre ahí 💛",
+   "Qué suerte tenerte en mi vida 🍀",
+   "Gracias de corazón por todo ❤️",
+   "Tu ayuda ha significado mucho para mí 🙏",
+   "Gracias por tu paciencia y tu cariño 🤗",
+   "Contigo todo es más fácil, gracias ✨",
+   "Gracias por hacerme reír tanto 😄",
+   "No lo digo bastante: gracias 💐",
+   "Gracias por escucharme con tanto cariño 👂💕",
+   "Lo que haces por mí vale oro 🏅",
+   "Gracias por ese detalle tan bonito 🎁",
+   "Me siento muy afortunado de contar contigo 🌟",
+   "Gracias por tus consejos, siempre suman 💡",
+   "Tu generosidad me alegra el alma 🌷",
+   "Gracias por los buenos ratos 🥂",
+   "Te debo un abrazo enorme de agradecimiento 🫂"
+  ],
+  "Salud y cuidados": [
+   "¿Cómo te encuentras hoy? 😊",
+   "Acuérdate de beber agua 💧",
+   "Un paseíto al sol sienta de maravilla 🚶☀️",
+   "Cuídate mucho, que vales un montón 💚",
+   "Que hoy encuentres un rato para ti 🛋️",
+   "Fruta fresca y buen humor: gran combinación 🍎😄",
+   "Descansa bien esta noche 😴",
+   "Estira un poco las piernas, te sentará genial 🤸",
+   "Abrígate si refresca 🧣",
+   "Respira hondo y disfruta del momento 🌿",
+   "¿Necesitas que te eche una mano con algo? 🤝",
+   "Te deseo salud y mucha energía ✨",
+   "Una comida rica y tranquila también es cuidarse 🥗",
+   "Si vas al médico, aquí me tienes para acompañarte 🩺",
+   "Mímate un poquito hoy, te lo mereces 🌸",
+   "Te mando un abrazo lleno de salud 🤗"
+  ],
+  "Apoyo": [
+   "Aquí me tienes para lo que necesites 🤝",
+   "Creo en ti muchísimo 💪",
+   "Paso a paso, vas muy bien 👣✨",
+   "Te mando toda mi fuerza y cariño ❤️",
+   "Lo estás haciendo mejor de lo que crees 🌟",
+   "Cuando quieras hablar, te escucho 👂💛",
+   "Confía en ti, tienes mucho talento 🚀",
+   "Vienen cosas buenas, ya verás 🌈",
+   "Estoy a tu lado, siempre 🫂",
+   "Tu esfuerzo merece un gran aplauso 👏",
+   "Eres más fuerte de lo que imaginas 🌳",
+   "Cuenta conmigo, hacemos equipo 🙌",
+   "Cada día es una nueva oportunidad 🌅",
+   "Me siento orgulloso de ti 🏆",
+   "Un abrazo de los que recargan las pilas 🔋🤗",
+   "Ánimo, que tú puedes con esto 🍀"
+  ],
+  "Humor": [
+   "—¿Qué le dice una impresora a otra? —¿Esa hoja es tuya o es impresión mía? 🖨️😄",
+   "—¿Por qué el libro de mates fue al psicólogo? —Tenía muchos problemas. 📘😂",
+   "—¿Qué le dice el cero al ocho? —¡Bonito cinturón! 0️⃣8️⃣",
+   "—¿Cómo se despiden los químicos? —Ácido un placer. 🧪😄",
+   "—¿Qué hace una abeja en el gimnasio? —¡Zum-ba! 🐝💃",
+   "—¿Qué le dice una pared a otra? —Nos vemos en la esquina. 🧱😂",
+   "—¿Cuál es el último animal que subió al arca? —El del-fin. 🐬",
+   "—¿Qué le dice un jaguar a otro? —Jaguar you? 🐆😄",
+   "—¿Por qué el tomate se puso rojo? —Porque vio a la ensalada sin aliñar. 🍅🥗",
+   "—¿Qué le dice la luna al sol? —Tan grande y no te dejan salir de noche. 🌙☀️",
+   "—¿Cómo se llama el campeón japonés de buceo? —Tokofondo. 🤿😂",
+   "—¿Qué le dice una taza a otra? —¿Qué taza-ciendo? ☕",
+   "—¿Qué hace un pez en el cine? —¡Nada! 🐟🎬",
+   "—¿Por qué las focas miran siempre hacia arriba? —Porque ahí están los focos. 🦭💡",
+   "—¿Qué le dice un semáforo a otro? —No me mires, que me estoy cambiando. 🚦😄",
+   "—¿Cuál es el colmo de un jardinero? —Que su novia se llame Rosa y le dé plantón. 🌹😂"
+  ]
+ },
+ "es2": {
+  "Buenos días": [
+   "¡Buenos días{n}! ☀️ Que hoy todo os salga bonito",
+   "Feliz mañana{n} 🌷 Os mando un abrazo enorme",
+   "Arriba esas sonrisas, que hoy es un gran día 😊",
+   "Buenos días 🌞 Que no os falten motivos para reír",
+   "Os deseo un café rico y un día aún mejor ☕",
+   "Hoy me he despertado pensando en vosotros 💛 ¡Feliz día!",
+   "Que la mañana os traiga buenas noticias 📬✨",
+   "Un beso bien grande para empezar el día 😘",
+   "¡A por el día{n}! Podéis con todo 💪",
+   "Que hoy encontréis algo que os haga muy felices 🍀",
+   "Sol, café y cariño: mi receta para vuestra mañana ☀️☕",
+   "Buenos días 🌻 Disfrutad cada ratito",
+   "Os envío energía de la buena para hoy ⚡😊",
+   "Que tengáis un día ligero y alegre 🎈",
+   "Paso a saludaros y a desearos lo mejor 👋💕",
+   "Hoy toca sonreír, y yo empiezo pensando en vosotros 🥰"
+  ],
+  "Buenas noches": [
+   "Buenas noches{n} 🌙 Que durmáis de maravilla",
+   "Dulces sueños 💫 Mañana será otro día bonito",
+   "Os mando un beso de buenas noches 😘",
+   "Que la almohada os abrace y el sueño os mime 🛌",
+   "Cerrad los ojos con una sonrisa 😊🌙",
+   "Que soñéis cosas preciosas ✨",
+   "Antes de dormir: os quiero mucho ❤️",
+   "Felices sueños{n} ⭐ Hasta mañana",
+   "Que la noche os llene de calma 🌌",
+   "Felices sueños, que os los habéis ganado 😴💛",
+   "Un abrazo calentito para dormir a gusto 🤗",
+   "La luna os da las buenas noches de mi parte 🌝",
+   "Que mañana despertéis con energía y alegría ☀️",
+   "Apagad las prisas y encended los sueños 🌠",
+   "Gracias por un día más a vuestro lado 💕",
+   "Hasta mañana, que durmáis muy bien 🌷"
+  ],
+  "Día a día": [
+   "¿Qué tal va el día? 😊",
+   "Me he acordado de vosotros y quería saludaros 👋",
+   "¿Os apetece un café esta semana? ☕",
+   "Contadme algo bueno que os haya pasado hoy ✨",
+   "Que aproveche la comida 🍽️😋",
+   "Avisadme cuando tengáis un ratito y hablamos 📞",
+   "Os mando un achuchón a mitad del día 🤗",
+   "¿Damos un paseo pronto? 🚶🌳",
+   "Espero que la tarde os esté tratando bien 🌤️",
+   "He visto algo bonito y he pensado en vosotros 💛",
+   "¿Qué plan tenéis para el finde? 🎉",
+   "Ánimo, que ya queda menos para descansar 💪",
+   "Solo paso a deciros que os quiero ❤️",
+   "¿Cenamos juntos un día de estos? 🍕",
+   "Que tengáis una tarde estupenda 🌻",
+   "Un saludo rápido y una sonrisa grande 😄"
+  ],
+  "Agradecimiento": [
+   "Gracias por estar siempre ahí 💛",
+   "Qué suerte teneros en mi vida 🍀",
+   "Gracias de corazón por todo ❤️",
+   "Vuestra ayuda ha significado mucho para mí 🙏",
+   "Gracias por vuestra paciencia y vuestro cariño 🤗",
+   "Con vosotros todo es más fácil, gracias ✨",
+   "Gracias por hacerme reír tanto 😄",
+   "No lo digo bastante: gracias 💐",
+   "Gracias por escucharme con tanto cariño 👂💕",
+   "Lo que hacéis por mí vale oro 🏅",
+   "Gracias por ese detalle tan bonito 🎁",
+   "Qué fortuna poder contar con vosotros 🌟",
+   "Gracias por vuestros consejos, siempre suman 💡",
+   "Vuestra generosidad me alegra el alma 🌷",
+   "Gracias por los buenos ratos 🥂",
+   "Os debo un abrazo enorme de agradecimiento 🫂"
+  ],
+  "Salud y cuidados": [
+   "¿Cómo os encontráis hoy? 😊",
+   "Acordaos de beber agua 💧",
+   "Un paseíto al sol sienta de maravilla 🚶☀️",
+   "Cuidaos mucho, que valéis un montón 💚",
+   "Que hoy encontréis un rato para vosotros 🛋️",
+   "Fruta fresca y buen humor: gran combinación 🍎😄",
+   "Descansad bien esta noche 😴",
+   "Estirad un poco las piernas, os sentará genial 🤸",
+   "Abrigaos si refresca 🧣",
+   "Respirad hondo y disfrutad del momento 🌿",
+   "¿Necesitáis que os eche una mano con algo? 🤝",
+   "Os deseo salud y mucha energía ✨",
+   "Una comida rica y tranquila también es cuidarse 🥗",
+   "Si vais al médico, aquí me tenéis para acompañaros 🩺",
+   "Mimaos un poquito hoy, os lo merecéis 🌸",
+   "Os mando un abrazo lleno de salud 🤗"
+  ],
+  "Apoyo": [
+   "Aquí me tenéis para lo que necesitéis 🤝",
+   "Creo en vosotros muchísimo 💪",
+   "Paso a paso, vais muy bien 👣✨",
+   "Os mando toda mi fuerza y cariño ❤️",
+   "Lo estáis haciendo mejor de lo que creéis 🌟",
+   "Cuando queráis hablar, os escucho 👂💛",
+   "Confiad en vosotros, tenéis mucho talento 🚀",
+   "Vienen cosas buenas, ya veréis 🌈",
+   "Estoy a vuestro lado, siempre 🫂",
+   "Vuestro esfuerzo merece un gran aplauso 👏",
+   "Sois más fuertes de lo que imagináis 🌳",
+   "Contad conmigo, hacemos equipo 🙌",
+   "Cada día es una nueva oportunidad 🌅",
+   "Me siento orgulloso de vosotros 🏆",
+   "Un abrazo de los que recargan las pilas 🔋🤗",
+   "Ánimo, que podéis con esto 🍀"
+  ],
+  "Humor": [
+   "—¿Qué le dice una impresora a otra? —¿Esa hoja es tuya o es impresión mía? 🖨️😄",
+   "—¿Por qué el libro de mates fue al psicólogo? —Tenía muchos problemas. 📘😂",
+   "—¿Qué le dice el cero al ocho? —¡Bonito cinturón! 0️⃣8️⃣",
+   "—¿Cómo se despiden los químicos? —Ácido un placer. 🧪😄",
+   "—¿Qué hace una abeja en el gimnasio? —¡Zum-ba! 🐝💃",
+   "—¿Qué le dice una pared a otra? —Nos vemos en la esquina. 🧱😂",
+   "—¿Cuál es el último animal que subió al arca? —El del-fin. 🐬",
+   "—¿Qué le dice un jaguar a otro? —Jaguar you? 🐆😄",
+   "—¿Por qué el tomate se puso rojo? —Porque vio a la ensalada sin aliñar. 🍅🥗",
+   "—¿Qué le dice la luna al sol? —Tan grande y no te dejan salir de noche. 🌙☀️",
+   "—¿Cómo se llama el campeón japonés de buceo? —Tokofondo. 🤿😂",
+   "—¿Qué le dice una taza a otra? —¿Qué taza-ciendo? ☕",
+   "—¿Qué hace un pez en el cine? —¡Nada! 🐟🎬",
+   "—¿Por qué las focas miran siempre hacia arriba? —Porque ahí están los focos. 🦭💡",
+   "—¿Qué le dice un semáforo a otro? —No me mires, que me estoy cambiando. 🚦😄",
+   "—¿Cuál es el colmo de un jardinero? —Que su novia se llame Rosa y le dé plantón. 🌹😂"
+  ]
+ },
+ "en": {
+  "Buenos días": [
+   "Good morning{n}! ☀️ I hope everything goes beautifully today",
+   "Happy morning{n} 🌷 Sending you a huge hug",
+   "Bring out that smile, today is a great day 😊",
+   "Good morning 🌞 May you find lots of reasons to laugh",
+   "Wishing you a lovely coffee and an even better day ☕",
+   "I woke up thinking of you 💛 Have a happy day!",
+   "May the morning bring you good news 📬✨",
+   "A big kiss to start your day 😘",
+   "Go get the day{n}! You’ve got this 💪",
+   "I hope something makes you really happy today 🍀",
+   "Sun, coffee and love: my recipe for your morning ☀️☕",
+   "Good morning 🌻 Enjoy every little moment",
+   "Sending you the good kind of energy today ⚡😊",
+   "Have a light and cheerful day 🎈",
+   "Just popping by to say hi and wish you the best 👋💕",
+   "Today is for smiling, and I’m starting by thinking of you 🥰"
+  ],
+  "Buenas noches": [
+   "Good night{n} 🌙 Sleep wonderfully",
+   "Sweet dreams 💫 Tomorrow is another lovely day",
+   "Sending you a goodnight kiss 😘",
+   "May your pillow hug you and sleep spoil you 🛌",
+   "Close your eyes with a smile 😊🌙",
+   "Dream of beautiful things ✨",
+   "Before you sleep: I love you lots ❤️",
+   "Happy dreams{n} ⭐ See you tomorrow",
+   "May the night fill you with calm 🌌",
+   "Sweet dreams, you’ve earned them 😴💛",
+   "A warm hug so you can sleep cosily 🤗",
+   "The moon says good night from me 🌝",
+   "May you wake up full of energy and joy ☀️",
+   "Switch off the rush and switch on the dreams 🌠",
+   "Thank you for one more day by your side 💕",
+   "Until tomorrow, sleep tight 🌷"
+  ],
+  "Día a día": [
+   "How’s your day going? 😊",
+   "I thought of you and wanted to say hi 👋",
+   "Fancy a coffee this week? ☕",
+   "Tell me something good that happened today ✨",
+   "Enjoy your meal 🍽️😋",
+   "Let me know when you have a moment to chat 📞",
+   "Sending you a midday squeeze 🤗",
+   "Shall we go for a walk soon? 🚶🌳",
+   "I hope your afternoon is treating you well 🌤️",
+   "I saw something lovely and thought of you 💛",
+   "Any plans for the weekend? 🎉",
+   "Keep going, rest time is getting closer 💪",
+   "Just dropping by to say I love you ❤️",
+   "Dinner together one of these days? 🍕",
+   "Have a great afternoon 🌻",
+   "A quick hello and a big smile 😄"
+  ],
+  "Agradecimiento": [
+   "Thank you for always being there 💛",
+   "How lucky I am to have you in my life 🍀",
+   "Thank you from the heart for everything ❤️",
+   "Your help has meant a lot to me 🙏",
+   "Thank you for your patience and affection 🤗",
+   "Everything is easier with you, thank you ✨",
+   "Thank you for making me laugh so much 😄",
+   "I don’t say it enough: thank you 💐",
+   "Thank you for listening so kindly 👂💕",
+   "What you do for me is pure gold 🏅",
+   "Thank you for such a lovely gesture 🎁",
+   "I feel very fortunate to count on you 🌟",
+   "Thanks for your advice, it always helps 💡",
+   "Your generosity warms my heart 🌷",
+   "Thank you for the good times 🥂",
+   "I owe you a huge thank-you hug 🫂"
+  ],
+  "Salud y cuidados": [
+   "How are you feeling today? 😊",
+   "Remember to drink some water 💧",
+   "A little walk in the sun does wonders 🚶☀️",
+   "Take good care, you’re worth a lot 💚",
+   "I hope you find some time for yourself today 🛋️",
+   "Fresh fruit and good humour: a great mix 🍎😄",
+   "Have a good rest tonight 😴",
+   "Stretch your legs a bit, it’ll feel great 🤸",
+   "Wrap up warm if it gets chilly 🧣",
+   "Breathe deeply and enjoy the moment 🌿",
+   "Do you need a hand with anything? 🤝",
+   "Wishing you health and lots of energy ✨",
+   "A tasty, unhurried meal is self-care too 🥗",
+   "If you see the doctor, I’m happy to go with you 🩺",
+   "Treat yourself a little today, you deserve it 🌸",
+   "Sending you a hug full of good health 🤗"
+  ],
+  "Apoyo": [
+   "I’m here for whatever you need 🤝",
+   "I believe in you so much 💪",
+   "Step by step, you’re doing great 👣✨",
+   "Sending you all my strength and love ❤️",
+   "You’re doing better than you think 🌟",
+   "Whenever you want to talk, I’ll listen 👂💛",
+   "Trust yourself, you have real talent 🚀",
+   "Good things are coming, you’ll see 🌈",
+   "I’m by your side, always 🫂",
+   "Your effort deserves a big round of applause 👏",
+   "You’re stronger than you imagine 🌳",
+   "Count on me, we’re a team 🙌",
+   "Every day is a new opportunity 🌅",
+   "I’m proud of you 🏆",
+   "A hug of the kind that recharges you 🔋🤗",
+   "Go for it, you can do this 🍀"
+  ],
+  "Humor": [
+   "Why did the maths book visit a counsellor? It had too many problems! 📘😂",
+   "What do you call a fake noodle? An impasta! 🍝",
+   "What did the zero say to the eight? Nice belt! 0️⃣8️⃣",
+   "Why don’t eggs tell jokes? They’d crack each other up! 🥚😄",
+   "What do you call a bear with no teeth? A gummy bear! 🐻",
+   "Why did the tomato blush? It saw the salad dressing! 🍅🥗",
+   "What did one wall say to the other? I’ll meet you at the corner! 🧱",
+   "Why can’t a bicycle stand by itself? It’s two tyred! 🚲",
+   "What do you call a sleeping bull? A bulldozer! 🐂😴",
+   "How does the ocean say hello? It waves! 🌊👋",
+   "Why did the scarecrow win a prize? He was outstanding in his field! 🌾🏆",
+   "What do you call cheese that isn’t yours? Nacho cheese! 🧀",
+   "Why did the golfer bring spare trousers? In case he got a hole in one! ⛳😂",
+   "What kind of music do planets like? Neptunes! 🪐🎶",
+   "Why did the cookie go to the nurse? It felt crumby! 🍪",
+   "What do you call a fish wearing a bow tie? So-fish-ticated! 🐟🎀"
+  ]
+ }
+};
+function recipient(c){
+  if(isPerson(c)){ const p = personOf(c); return { name:p.name, pl:!!p.pl }; }
+  if(c === 'amigos') return { name:otherNames[num] || '', pl:num === 'plur' };
+  if(c === 'familia') return { name:fam, pl:num === 'plur' };
+  if(c === 'mujer') return { name:love, pl:false };
+  if(c === 'responder') return { name:'', pl:false };
+  return { name:displayWho(who), pl:!!WHO[who].pl };
+}
+function examplePool(c,g){
+  if(POETIC_POOLS[language][g]) return POETIC_POOLS[language][g];
+  const r = recipient(c), list = DAILY_POOLS[language === 'en' ? 'en' : (r.pl ? 'es2' : 'es1')][g];
+  return list && list.map(m => m.replace('{n}', () => r.name ? ', ' + r.name : ''));
+}
 /* Ejemplos preseleccionados: se pueden borrar uno a uno, renovar y restaurar */
-const SET_PREFIX = 'whatpro_exset_', OFF_PREFIX = 'whatpro_exoff_';
+const SET_PREFIX = 'whatpro_exset2_', OFF_PREFIX = 'whatpro_exoff2_';
 const setKey = (c,g) => SET_PREFIX + c + '::' + g + '::' + language;
 const offKey = (c,g) => OFF_PREFIX + c + '::' + g;
 const listOf = k => { const v = store.get(k, null); return Array.isArray(v) ? v : null; };
@@ -1682,8 +2081,8 @@ async function renewPresets(){
   if(!base.length) return;
   const current = visiblePresets(g);
   let next;
-  if(POETIC_POOLS[lang][g]){
-    const pool = POETIC_POOLS[lang][g];
+  const pool = examplePool(cat, g);
+  if(pool){
     const fresh = shuffled(pool.filter(m => current.indexOf(m) === -1));
     next = fresh.concat(shuffled(pool.filter(m => current.indexOf(m) !== -1))).slice(0,8);
   } else {
