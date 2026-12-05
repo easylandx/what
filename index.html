@@ -390,7 +390,7 @@ const I18N = {
     parents:'Padres', family:'Familia', couple:'Pareja', others:'Otros', reply:'Responder',
     mother:'Mamá', father:'Papá', motherFather:'Mamá y Papá', grandmother:'Abuelita', grandfather:'Abuelito', grandparents:'Abuelitos', rename:'Cambiar nombre',
     morning:'Buenos días', night:'Buenas noches', daily:'Día a día', thanks:'Agradecimiento',
-    health:'Salud y cuidados', support:'Apoyo', humor:'Humor', greetings:'Saludos',
+    health:'Salud y cuidados', support:'Apoyo', humor:'Humor', rhyme:'Rima', haiku:'Haiku', proverb:'Refrán', greetings:'Saludos',
     meet:'Quedar', thank:'Agradecer', quick:'Rápidas', affectionate:'Cariñosas', cheer:'Ánimo',
     singular:'Singular', plural:'Plural', person:'una persona', group:'un grupo',
     setName:'Poner nombre', changeName:'Cambiar nombre', clearName:'Volver al nombre original',
@@ -437,7 +437,7 @@ const I18N = {
     parents:'Parents', family:'Family', couple:'Partner', others:'Others', reply:'Replies',
     mother:'Mother', father:'Father', motherFather:'Mother & Father', grandmother:'Grandma', grandfather:'Grandpa', grandparents:'Grandparents', rename:'Change name',
     morning:'Good morning', night:'Good night', daily:'Everyday', thanks:'Thanks',
-    health:'Health & care', support:'Support', humor:'Humour', greetings:'Greetings',
+    health:'Health & care', support:'Support', humor:'Humour', rhyme:'Rhyme', haiku:'Haiku', proverb:'Proverb', greetings:'Greetings',
     meet:'Making plans', thank:'Thanking', quick:'Quick replies', affectionate:'Affectionate', cheer:'Encouragement',
     singular:'Singular', plural:'Plural', person:'one person', group:'a group',
     setName:'Set name', changeName:'Change name', clearName:'Restore original name',
@@ -474,7 +474,7 @@ const tr = key => (I18N[language] && I18N[language][key]) || I18N.es[key] || key
 const GROUP_KEYS = {
   'Buenos días':'morning','Buenas noches':'night','Día a día':'daily',
   'Agradecimiento':'thanks','Salud y cuidados':'health','Apoyo':'support',
-  'Humor':'humor','Saludos':'greetings','Quedar':'meet','Agradecer':'thank',
+  'Humor':'humor','Rima':'rhyme','Haiku':'haiku','Refrán':'proverb','Saludos':'greetings','Quedar':'meet','Agradecer':'thank',
   'Rápidas':'quick','Cariñosas':'affectionate','Ánimo':'cheer'
 };
 const CATEGORY_KEYS = {padres:'parents',familia:'family',mujer:'couple',amigos:'others',responder:'reply'};
@@ -597,6 +597,30 @@ const DATA = {
       '—¿Cuál es el colmo de un electricista? —Que su mujer se llame Luz y sus hijos le sigan la corriente. ⚡😂',
       '—¿Qué le dice un pez a otro? —¡Nada, nada! 🐟😄',
       '—¿Qué hace un ordenador cuando tiene frío? —¡Cierra Windows! 💻🤣'
+    ],
+    'Rima':[
+      'Tu cariño es un tesoro que vale más que el oro 💛',
+      'Que el sol te acompañe en cada camino, y que la alegría sea tu destino ☀️',
+      'Si el día se nubla y te cuesta sonreír, acuérdate de que aquí me tienes para ti 🤗',
+      'Una flor para ti, un abrazo también; que tengas un día de mucho bien 🌸',
+      'Hoy te mando un beso con mucho cariño, y un fuerte abrazo como de niño 🤗',
+      'Eres un regalo, un tesoro del día; contigo hasta lo simple se llena de alegría 🌟'
+    ],
+    'Haiku':[
+      'Luz de mañana,\nabre despacio el día,\nsonríe, ya es hoy ☀️',
+      'Luna callada,\ncuida tu sueño en calma\nhasta el amanecer 🌙',
+      'Flor del camino,\ntu risa la despierta,\nperfuma el aire 🌸',
+      'Café y silencio,\nla lluvia suave canta,\nhoy todo es calma ☕',
+      'Estrellas lejos,\npero tu abrazo cerca,\nque duermas muy bien 🌟',
+      'Un buen amigo,\nabrigo en el invierno\ny sombra al calor 🌳'
+    ],
+    'Refrán':[
+      'Al mal tiempo, buena cara. 😊',
+      'Más vale tarde que nunca. ⏰',
+      'Quien tiene un amigo, tiene un tesoro. 💛',
+      'A quien madruga, Dios le ayuda. 🌅',
+      'Después de la tormenta viene la calma. 🌈',
+      'No hay mal que por bien no venga. 🍀'
     ]
   }},
   familia:{ name:'Familia', icon:'👨‍👩‍👧‍👦', groups:{
@@ -677,6 +701,30 @@ const DATA = {
       '—¿Cuál es el colmo de un electricista? —Que su mujer se llame Luz y sus hijos le sigan la corriente. ⚡😂',
       '—¿Qué le dice un pez a otro? —¡Nada, nada! 🐟😄',
       '—¿Qué hace un ordenador cuando tiene frío? —¡Cierra Windows! 💻🤣'
+    ],
+    'Rima':[
+      'Tu cariño es un tesoro que vale más que el oro 💛',
+      'Que el sol te acompañe en cada camino, y que la alegría sea tu destino ☀️',
+      'Si el día se nubla y te cuesta sonreír, acuérdate de que aquí me tienes para ti 🤗',
+      'Una flor para ti, un abrazo también; que tengas un día de mucho bien 🌸',
+      'Hoy te mando un beso con mucho cariño, y un fuerte abrazo como de niño 🤗',
+      'Eres un regalo, un tesoro del día; contigo hasta lo simple se llena de alegría 🌟'
+    ],
+    'Haiku':[
+      'Luz de mañana,\nabre despacio el día,\nsonríe, ya es hoy ☀️',
+      'Luna callada,\ncuida tu sueño en calma\nhasta el amanecer 🌙',
+      'Flor del camino,\ntu risa la despierta,\nperfuma el aire 🌸',
+      'Café y silencio,\nla lluvia suave canta,\nhoy todo es calma ☕',
+      'Estrellas lejos,\npero tu abrazo cerca,\nque duermas muy bien 🌟',
+      'Un buen amigo,\nabrigo en el invierno\ny sombra al calor 🌳'
+    ],
+    'Refrán':[
+      'Al mal tiempo, buena cara. 😊',
+      'Más vale tarde que nunca. ⏰',
+      'Quien tiene un amigo, tiene un tesoro. 💛',
+      'A quien madruga, Dios le ayuda. 🌅',
+      'Después de la tormenta viene la calma. 🌈',
+      'No hay mal que por bien no venga. 🍀'
     ]
   }},
   mujer:{ name:'Pareja', icon:'💑', groups:{
@@ -758,6 +806,30 @@ const DATA = {
       '—¿Cuál es el colmo de un electricista? —Que su mujer se llame Luz y sus hijos le sigan la corriente. ⚡😂',
       '—¿Qué le dice un pez a otro? —¡Nada, nada! 🐟😄',
       '—¿Qué hace un ordenador cuando tiene frío? —¡Cierra Windows! 💻🤣'
+    ],
+    'Rima':[
+      'Tu cariño es un tesoro que vale más que el oro 💛',
+      'Que el sol te acompañe en cada camino, y que la alegría sea tu destino ☀️',
+      'Si el día se nubla y te cuesta sonreír, acuérdate de que aquí me tienes para ti 🤗',
+      'Una flor para ti, un abrazo también; que tengas un día de mucho bien 🌸',
+      'Hoy te mando un beso con mucho cariño, y un fuerte abrazo como de niño 🤗',
+      'Eres un regalo, un tesoro del día; contigo hasta lo simple se llena de alegría 🌟'
+    ],
+    'Haiku':[
+      'Luz de mañana,\nabre despacio el día,\nsonríe, ya es hoy ☀️',
+      'Luna callada,\ncuida tu sueño en calma\nhasta el amanecer 🌙',
+      'Flor del camino,\ntu risa la despierta,\nperfuma el aire 🌸',
+      'Café y silencio,\nla lluvia suave canta,\nhoy todo es calma ☕',
+      'Estrellas lejos,\npero tu abrazo cerca,\nque duermas muy bien 🌟',
+      'Un buen amigo,\nabrigo en el invierno\ny sombra al calor 🌳'
+    ],
+    'Refrán':[
+      'Al mal tiempo, buena cara. 😊',
+      'Más vale tarde que nunca. ⏰',
+      'Quien tiene un amigo, tiene un tesoro. 💛',
+      'A quien madruga, Dios le ayuda. 🌅',
+      'Después de la tormenta viene la calma. 🌈',
+      'No hay mal que por bien no venga. 🍀'
     ]
   }},
   amigos:{ name:'Otros', icon:'🤝', groups:{
@@ -857,6 +929,30 @@ const DATA = {
       '—¿Cuál es el colmo de un electricista? —Que su mujer se llame Luz y sus hijos le sigan la corriente. ⚡😂',
       '—¿Qué le dice un pez a otro? —¡Nada, nada! 🐟😄',
       '—¿Qué hace un ordenador cuando tiene frío? —¡Cierra Windows! 💻🤣'
+    ],
+    'Rima':[
+      'Tu cariño es un tesoro que vale más que el oro 💛',
+      'Que el sol te acompañe en cada camino, y que la alegría sea tu destino ☀️',
+      'Si el día se nubla y te cuesta sonreír, acuérdate de que aquí me tienes para ti 🤗',
+      'Una flor para ti, un abrazo también; que tengas un día de mucho bien 🌸',
+      'Hoy te mando un beso con mucho cariño, y un fuerte abrazo como de niño 🤗',
+      'Eres un regalo, un tesoro del día; contigo hasta lo simple se llena de alegría 🌟'
+    ],
+    'Haiku':[
+      'Luz de mañana,\nabre despacio el día,\nsonríe, ya es hoy ☀️',
+      'Luna callada,\ncuida tu sueño en calma\nhasta el amanecer 🌙',
+      'Flor del camino,\ntu risa la despierta,\nperfuma el aire 🌸',
+      'Café y silencio,\nla lluvia suave canta,\nhoy todo es calma ☕',
+      'Estrellas lejos,\npero tu abrazo cerca,\nque duermas muy bien 🌟',
+      'Un buen amigo,\nabrigo en el invierno\ny sombra al calor 🌳'
+    ],
+    'Refrán':[
+      'Al mal tiempo, buena cara. 😊',
+      'Más vale tarde que nunca. ⏰',
+      'Quien tiene un amigo, tiene un tesoro. 💛',
+      'A quien madruga, Dios le ayuda. 🌅',
+      'Después de la tormenta viene la calma. 🌈',
+      'No hay mal que por bien no venga. 🍀'
     ]
   }},
   responder:{ name:'Responder', icon:'↩️', groups:{
@@ -1171,6 +1267,30 @@ const EN_PRESETS = {
     'Why did the coffee call the police? It got mugged! ☕😂',
     'What did one wall say to the other? I’ll meet you at the corner! 🧱😄'
   ],
+  'Rima':[
+    'Roses are red, violets are blue, today I’m just glad that I have you 🌹',
+    'A smile for you, a hug on the way, I hope you have a wonderful day ☀️',
+    'When skies turn gray and days feel slow, remember you’re loved wherever you go 🤗',
+    'Thank you for being kind and true, the world is better with you 💛',
+    'Sweet dreams tonight, the stars are bright, may peace be with you through the night 🌙',
+    'You’re bright as the sun and kind as can be, the best kind of friend a person could see 🌟'
+  ],
+  'Haiku':[
+    'Morning light arrives,\nsoftly opening the day,\nsmile, it is today ☀️',
+    'Quiet moon above\nkeeps watch over all your dreams\nuntil the sunrise 🌙',
+    'Flower by the path,\nyour laughter wakes the garden,\nspring is in the air 🌸',
+    'Coffee and silence,\nrain is singing on the glass,\nall is calm today ☕',
+    'Stars are far away\nbut your hug is always near,\nsleep well, my dear one 🌟',
+    'A true friend is warmth\nin winter, shade in summer,\na gift of the heart 🌳'
+  ],
+  'Refrán':[
+    'Every cloud has a silver lining. 🌈',
+    'Better late than never. ⏰',
+    'A friend in need is a friend indeed. 💛',
+    'The early bird catches the worm. 🌅',
+    'It’s always darkest before the dawn. 🌄',
+    'Where there’s a will, there’s a way. 💪'
+  ],
   'Saludos':[
     'Hello, {target}! Just stopping by to send you a smile 😊',
     'A big hello and a warm hug! 🤗',
@@ -1245,7 +1365,7 @@ function englishPresetGroups(c){
   const source = c === 'responder'
     ? ['Rápidas','Cariñosas','Ánimo']
     : (c === 'amigos' || isPerson(c))
-      ? ['Saludos','Quedar','Agradecer','Buenos días','Buenas noches','Día a día','Agradecimiento','Salud y cuidados','Apoyo','Humor']
+      ? ['Saludos','Quedar','Agradecer','Buenos días','Buenas noches','Día a día','Agradecimiento','Salud y cuidados','Apoyo','Humor','Rima','Haiku','Refrán']
       : Object.keys(EN_PRESETS).filter(g => !['Saludos','Quedar','Agradecer','Rápidas','Cariñosas','Ánimo'].includes(g));
   source.forEach(g => {
     groups[g] = (EN_PRESETS[g] || []).map(m => m.replace(/\{target\}/g, target || 'there'));
@@ -2075,6 +2195,7 @@ const AI_ENDPOINT = 'https://easylandx.paniaguai.workers.dev/';
 let aiBusy = false, aiTypeTimer = null;
 // Idioma actual de la app (el que muestra el selector de bandera)
 const currentLang = () => language === 'en' ? 'en' : 'es';
+const looksEnglish = t => (t.toLowerCase().match(/\b(the|and|you|your|is|are|of|to|with|that|it|for|my|in|on|be|a)\b/g) || []).length >= 2;
 const looksSpanish = t => /[¿¡ñáéíóú]/i.test(t) || (t.toLowerCase().match(/\b(el|la|los|las|un|una|que|qué|de|del|por|con|para|es|se|en|y|le|me|mi|tu)\b/g) || []).length >= 3;
 /* ---------- Tipos de chiste (orden idéntico en es / en / etiquetas) ---------- */
 const HUMOR_STYLES_BY_LANG = {
@@ -2120,14 +2241,14 @@ async function fetchAIMessage(strict, styleIdx){
   const HUMOR_STYLES = HUMOR_STYLES_BY_LANG[en ? 'en' : 'es'];
   const sIdx = isHumor ? ((typeof styleIdx === 'number' && styleIdx >= 0 && styleIdx < HUMOR_STYLES.length) ? styleIdx : Math.floor(Math.random()*HUMOR_STYLES.length)) : -1;
   const hStyle = isHumor ? HUMOR_STYLES[sIdx] : '';
-  const system = isHumor
+  let system = isHumor
     ? (en
       ? 'You are a very witty comedian who writes original jokes to send on WhatsApp, in English. Reply with ONLY the joke, keep it SHORT (maximum 2 or 3 short sentences): no quotes, no markdown, no preface, no explanation. It must be a real joke with a surprising punchline, clean and family-friendly. Avoid overused classic jokes everyone already knows and never add a moral. End with 1 or 2 laughing emojis.'
       : 'Eres un humorista con mucha gracia que escribe chistes originales para enviar por WhatsApp, en español de España. Responde SOLO con el chiste, que sea CORTO (máximo 2 o 3 frases cortas): sin comillas, sin markdown, sin introducción y sin explicaciones. Tiene que ser un chiste de verdad con un remate sorprendente, limpio y apto para toda la familia. Evita los chistes manidos que todo el mundo conoce y no añadas moraleja. Termina con 1 o 2 emojis de risa.')
     : (en
       ? 'You write short, warm, ready-to-send WhatsApp messages in English. Reply with ONLY the message text: 1 to 3 short sentences, natural and friendly, with 1 to 3 fitting emojis. No quotes, no markdown, no preface, no explanations.'
       : 'Escribes mensajes de WhatsApp cortos, cálidos y listos para enviar, en español de España. Responde SOLO con el texto del mensaje: de 1 a 3 frases cortas, naturales y cariñosas, con 1 a 3 emojis adecuados. Sin comillas, sin markdown, sin introducción, sin explicaciones.');
-  const user = isHumor
+  let user = isHumor
     ? (en ? 'Tell me a new, original and really funny joke (not a classic everyone knows). ' : 'Cuéntame un chiste nuevo, original y muy gracioso (que no sea un clásico muy conocido). ') + hStyle
       + (en ? ' Write it entirely in English.' : ' Escríbelo completamente en español.')
     + (strict ? (en ? ' IMPORTANT: your previous answer was in the wrong language. Use ONLY English.' : ' IMPORTANTE: tu respuesta anterior estaba en el idioma equivocado. Usa SOLO español, nada de inglés.') : '')
@@ -2139,6 +2260,33 @@ async function fetchAIMessage(strict, styleIdx){
       + avoid
       + (strict ? (en ? ' IMPORTANT: your previous answer was in the wrong language. Use ONLY English.' : ' IMPORTANTE: tu respuesta anterior estaba en el idioma equivocado. Usa SOLO español, nada de inglés.') : '')
       + ' (#' + Math.floor(Math.random()*1e6) + ')';
+  // Grupos poéticos: rima, haiku y refrán
+  const form = (group === 'Rima' || group === 'Haiku' || group === 'Refrán') ? group : '';
+  if(form){
+    const who = catName(cat);
+    const lines = {
+      Rima: en
+        ? ['You are a warm, cheerful poet. You write short rhymes to send on WhatsApp, in English. Reply with ONLY the rhyme: 2 to 4 lines with a clear end rhyme, affectionate or cheerful, no title, no quotes, no markdown, no explanations. End with 1 or 2 emojis.',
+           'Write a new, original rhyme dedicated to: "' + who + '".']
+        : ['Eres un poeta cercano y alegre. Escribes rimas cortas para enviar por WhatsApp, en español de España. Responde SOLO con la rima: de 2 a 4 versos con rima consonante clara, cariñosa o alegre, sin título, sin comillas, sin markdown y sin explicaciones. Termina con 1 o 2 emojis.',
+           'Escribe una rima nueva y original dedicada a: «' + who + '».'],
+      Haiku: en
+        ? ['You are a haiku poet. Reply with ONLY one haiku in English: exactly 3 lines of 5, 7 and 5 syllables, each line on its own line, about nature, the seasons or a simple feeling, gentle and positive. No title, no quotes, no markdown, no explanations. Put 1 emoji at the end of the last line.',
+           'Write a new, original haiku to send to: "' + who + '".']
+        : ['Eres un poeta de haikus. Responde SOLO con un haiku en español: exactamente 3 versos de 5, 7 y 5 sílabas, cada verso en su propia línea, sobre la naturaleza, las estaciones o un sentimiento sencillo, amable y positivo. Sin título, sin comillas, sin markdown y sin explicaciones. Pon 1 emoji al final del último verso.',
+           'Escribe un haiku nuevo y original para enviar a: «' + who + '».'],
+      'Refrán': en
+        ? ['Reply with ONLY one authentic, traditional English proverb (a real one, never invented) that is suitable to send to a loved one on WhatsApp, followed by 1 emoji. No quotes, no markdown, no explanations, no extra text.',
+           'Give me a real traditional proverb (it can be a less obvious one) that fits this person: "' + who + '".']
+        : ['Responde SOLO con un refrán popular español auténtico y tradicional (real, nunca inventado), adecuado para enviar por WhatsApp a alguien querido, seguido de 1 emoji. Sin comillas, sin markdown, sin explicaciones y sin texto adicional.',
+           'Dame un refrán tradicional auténtico (puede ser uno menos obvio) que le venga bien a esta persona: «' + who + '».']
+    }[form];
+    system = lines[0];
+    user = lines[1]
+      + (en ? ' Write it entirely in English.' : ' Escríbelo completamente en español.')
+      + (strict ? (en ? ' IMPORTANT: your previous answer was in the wrong language. Use ONLY English.' : ' IMPORTANTE: tu respuesta anterior estaba en el idioma equivocado. Usa SOLO español, nada de inglés.') : '')
+      + ' (#' + Math.floor(Math.random()*1e6) + ')';
+  }
   const ctl = new AbortController(), timer = setTimeout(()=>ctl.abort(), 30000);
   try{
     let res, raw = '';
@@ -2163,7 +2311,7 @@ async function fetchAIMessage(strict, styleIdx){
     // Si la IA responde en otro idioma que el de la app, reintenta una vez con instrucción más estricta
     if(!strict){
       const sp = looksSpanish(a);
-      if((!en && !sp) || (en && /[¿¡ñáéíóú]/i.test(a)) || (night && bannedRe.test(a))) return fetchAIMessage(true, sIdx);
+      if((!en && !sp && looksEnglish(a)) || (en && /[¿¡ñáéíóú]/i.test(a)) || (night && bannedRe.test(a))) return fetchAIMessage(true, sIdx);
     }
     return a.length>700 ? a.slice(0,697).replace(/\s+\S*$/,'…') : a;
   }catch(e){
