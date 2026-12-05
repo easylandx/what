@@ -2278,14 +2278,17 @@ async function fetchAIMessage(strict, styleIdx){
       + ' (#' + Math.floor(Math.random()*1e6) + ')';
   // Grupos poéticos: rima, haiku y refrán
   const form = (group === 'Rima' || group === 'Haiku' || group === 'Refrán') ? group : '';
+  const rhymeN = (form === 'Rima' && typeof styleIdx === 'number' && styleIdx >= 2 && styleIdx <= 10 && styleIdx !== 4) ? styleIdx : 2; // por defecto: pareado
   if(form){
     const who = catName(cat);
     const lines = {
       Rima: en
-        ? ['You are a warm, cheerful poet. You write short rhymes to send on WhatsApp, in English. Reply with ONLY the rhyme: 2 to 4 lines with a clear end rhyme, affectionate or cheerful, no title, no quotes, no markdown, no explanations. End with 1 or 2 emojis.',
-           'Write a new, original rhyme dedicated to: "' + who + '".']
-        : ['Eres un poeta cercano y alegre. Escribes rimas cortas para enviar por WhatsApp, en español de España. Responde SOLO con la rima: de 2 a 4 versos con rima consonante clara, cariñosa o alegre, sin título, sin comillas, sin markdown y sin explicaciones. Termina con 1 o 2 emojis.',
-           'Escribe una rima nueva y original dedicada a: «' + who + '».'],
+        ? ['You are a warm, cheerful poet. You write rhymes to send on WhatsApp, in English. Reply with ONLY the rhyme, with EXACTLY the number of lines requested, each line on its own line, with a clear end rhyme, affectionate or cheerful. No title, no quotes, no markdown, no explanations. End the last line with 1 or 2 emojis.',
+           (rhymeN === 2 ? 'Write a new, original couplet: exactly 2 lines that rhyme with each other, dedicated to: "' + who + '".'
+                         : 'Write a new, original rhyme of exactly ' + rhymeN + ' lines, one per line, dedicated to: "' + who + '".')]
+        : ['Eres un poeta cercano y alegre. Escribes rimas para enviar por WhatsApp, en español de España. Responde SOLO con la rima, con EXACTAMENTE el número de versos que se pide, cada verso en su propia línea, con rima consonante clara, cariñosa o alegre. Sin título, sin comillas, sin markdown y sin explicaciones. Termina el último verso con 1 o 2 emojis.',
+           (rhymeN === 2 ? 'Escribe un pareado nuevo y original: exactamente 2 versos que riman entre sí, dedicado a: «' + who + '».'
+                         : 'Escribe una rima nueva y original de exactamente ' + rhymeN + ' versos, uno por línea, dedicada a: «' + who + '».')],
       Haiku: en
         ? ['You are a haiku poet. Reply with ONLY one haiku in English: exactly 3 lines of 5, 7 and 5 syllables, each line on its own line, about nature, the seasons or a simple feeling, gentle and positive. No title, no quotes, no markdown, no explanations. Put 1 emoji at the end of the last line.',
            'Write a new, original haiku to send to: "' + who + '".']
@@ -2327,9 +2330,9 @@ async function fetchAIMessage(strict, styleIdx){
     // Si la IA responde en otro idioma que el de la app, reintenta una vez con instrucción más estricta
     if(!strict){
       const sp = looksSpanish(a);
-      if((!en && !sp && looksEnglish(a)) || (en && /[¿¡ñáéíóú]/i.test(a)) || (night && bannedRe.test(a))) return fetchAIMessage(true, sIdx);
+      if((!en && !sp && looksEnglish(a)) || (en && /[¿¡ñáéíóú]/i.test(a)) || (night && bannedRe.test(a)) || (form === 'Rima' && a.split(/\n+/).filter(x => x.trim()).length !== rhymeN)) return fetchAIMessage(true, isHumor ? sIdx : styleIdx);
     }
-    return a.length>700 ? a.slice(0,697).replace(/\s+\S*$/,'…') : a;
+    return a.length>1000 ? a.slice(0,997).replace(/\s+\S*$/,'…') : a;
   }catch(e){
     if(e && e.name==='AbortError') throw new Error('timeout');
     throw e;
@@ -2367,35 +2370,47 @@ async function runAI(styleIdx, silent){
 }
 
 /* Menú de tipos de chiste: solo cuando el grupo seleccionado es «Humor» */
+function aiMenuKind(){ return group === 'Humor' ? 'humor' : (group === 'Rima' ? 'rhyme' : ''); }
+let lastRhymeLines = 2; // versos de la rima: por defecto 2 (pareado)
 function updateAIButton(){
   const btn = $('aiMsg'); if(!btn) return;
-  const humor = group === 'Humor';
-  btn.classList.toggle('has-menu', humor);
-  if(humor){ btn.setAttribute('aria-haspopup','menu'); btn.setAttribute('aria-expanded','false'); }
+  const has = !!aiMenuKind();
+  btn.classList.toggle('has-menu', has);
+  if(has){ btn.setAttribute('aria-haspopup','menu'); btn.setAttribute('aria-expanded','false'); }
   else { btn.removeAttribute('aria-haspopup'); btn.removeAttribute('aria-expanded'); }
   const m = $('aiMenu'); if(m) m.hidden = true;
 }
 function closeAIMenu(){ const m = $('aiMenu'); if(m && !m.hidden){ m.hidden = true; $('aiMsg').setAttribute('aria-expanded','false'); } }
 function openAIMenu(){
-  const en = language === 'en', m = $('aiMenu');
-  const labels = HUMOR_LABELS[en ? 'en' : 'es'];
+  const en = language === 'en', m = $('aiMenu'), kind = aiMenuKind();
   m.innerHTML = '';
-  const t = document.createElement('small'); t.textContent = en ? 'Joke type' : 'Tipo de chiste'; m.appendChild(t);
-  const mk = (txt, idx, cls)=>{
+  const t = document.createElement('small');
+  t.textContent = kind === 'rhyme' ? (en ? 'Number of lines' : 'Número de versos') : (en ? 'Joke type' : 'Tipo de chiste');
+  m.appendChild(t);
+  const mk = (txt, onPick, cls)=>{
     const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role','menuitem'); b.textContent = txt;
     if(cls) b.className = cls;
-    b.onclick = e => { e.stopPropagation(); closeAIMenu(); lastHumorIdx = idx; runAI(idx); };
+    b.onclick = e => { e.stopPropagation(); closeAIMenu(); onPick(); };
     m.appendChild(b);
   };
-  mk(en ? 'Random' : 'Aleatorio', undefined, 'rand');
-  labels.forEach((l,i)=> mk(l, i));
+  if(kind === 'rhyme'){
+    // de 2 a 10 versos, sin el de 4; el pareado (2) es el valor por defecto
+    [2,3,5,6,7,8,9,10].forEach(n=>{
+      const label = n === 2 ? (en ? 'Couplet (2 lines)' : 'Pareado (2 versos)') : (n + (en ? ' lines' : ' versos'));
+      mk(label + (n === lastRhymeLines ? ' ✓' : ''), ()=>{ lastRhymeLines = n; runAI(n); }, n === 2 ? 'rand' : '');
+    });
+  } else {
+    const labels = HUMOR_LABELS[en ? 'en' : 'es'];
+    mk(en ? 'Random' : 'Aleatorio', ()=>{ lastHumorIdx = undefined; runAI(undefined); }, 'rand');
+    labels.forEach((l,i)=> mk(l, ()=>{ lastHumorIdx = i; runAI(i); }));
+  }
   m.hidden = false; $('aiMsg').setAttribute('aria-expanded','true');
   const first = m.querySelector('button'); if(first) first.focus({preventScroll:true});
   setTimeout(()=>m.scrollIntoView({block:'nearest',behavior:'smooth'}), 30);
 }
 $('aiMsg').onclick = e => {
   if(aiBusy) return;
-  if(group === 'Humor'){
+  if(aiMenuKind()){
     e.stopPropagation();
     if($('aiMenu').hidden) openAIMenu(); else closeAIMenu();
   } else runAI();
@@ -2412,7 +2427,7 @@ $('diceBtn').onclick = async ()=>{
   if(aiBusy) return;
   window.scrollTo({top:0,behavior:'smooth'});
   // Mensaje al azar con IA sobre el grupo actual; en Humor, del último tipo de chiste elegido
-  const ok = await runAI(group === 'Humor' ? lastHumorIdx : undefined, true);
+  const ok = await runAI(group === 'Humor' ? lastHumorIdx : (group === 'Rima' ? lastRhymeLines : undefined), true);
   if(ok) return;
   // Si la IA falla, se usa un mensaje guardado al azar como antes
   const pool = store.get(msgsKey(ck(), group), []).concat(presetGroups(cat)[group] || []);
