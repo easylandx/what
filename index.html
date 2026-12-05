@@ -504,8 +504,8 @@ const I18N = {
     parents:'Padres', family:'Familia', couple:'Pareja', others:'Otros', reply:'Responder',
     mother:'Mamá', father:'Papá', motherFather:'Mamá y Papá', grandmother:'Abuelita', grandfather:'Abuelito', grandparents:'Abuelitos', rename:'Cambiar nombre',
     morning:'Buenos días', night:'Buenas noches', daily:'Día a día', thanks:'Agradecimiento',
-    health:'Salud y cuidados', support:'Apoyo', travel:'Viajes', tips:'Consejos', fun0:'Mascotas', fun1:'Excusas', fun2:'Adivinanzas', fun3:'Prefieres', fun4:'Retos', fun5:'Premios', fun6:'Piropos', fun7:'Curiosidades', fun8:'Época', fun9:'Horóscopo', fun20:'Emojis', fun21:'Acróstico', fun22:'Abuela cursi', fun13:'Galleta de la suerte', fun14:'Telegrama', fun16:'Contrato', fun17:'Narrador', fun18:'Vale por', fun19:'Traductor', humor:'Humor', rhyme:'Rima', haiku:'Haiku', proverb:'Refrán', greetings:'Hola',
-    meet:'Quedar', thank:'Agradecer', quick:'Rápidas', affectionate:'Cariñosas', cheer:'Ánimo',
+    health:'Salud y cuidados', support:'Apoyo', travel:'Viajes', tips:'Consejos', fun0:'Mascotas', fun1:'Excusas', fun2:'Adivinanzas', fun3:'Prefieres', fun4:'Retos', fun5:'Premios', fun6:'Piropos', fun7:'Curiosidades', fun8:'Época', fun9:'Horóscopo', fun20:'Emojis', fun21:'Acróstico', fun22:'Abuela cursi', fun23:'Opiniones', fun24:'Recordatorios', fun13:'Galleta de la suerte', fun14:'Telegrama', fun16:'Contrato', fun17:'Narrador', fun18:'Vale por', fun19:'Traductor', humor:'Humor', rhyme:'Rima', haiku:'Haiku', proverb:'Refrán', greetings:'Hola',
+    meet:'Quedar', thank:'Agradecer', quick:'Rápidas', affectionate:'Cariñosas', cheer:'Ánimo', opinion:'Opinión', approved:'Aprobado', tactful:'Con tacto', nofilter:'Sin filtro', nope:'Mejor no',
     singular:'Singular', plural:'Plural', person:'una persona', group:'un grupo',
     setName:'Poner nombre', changeName:'Cambiar nombre', clearName:'Volver al nombre original',
     personName:'Nombre de la persona', groupLabel:'Nombre del grupo',
@@ -590,8 +590,8 @@ const I18N = {
     parents:'Parents', family:'Family', couple:'Partner', others:'Others', reply:'Replies',
     mother:'Mother', father:'Father', motherFather:'Mother & Father', grandmother:'Grandma', grandfather:'Grandpa', grandparents:'Grandparents', rename:'Change name',
     morning:'Good morning', night:'Good night', daily:'Everyday', thanks:'Thanks',
-    health:'Health & care', support:'Support', travel:'Travel', tips:'Tips', fun0:'Pets', fun1:'Excuses', fun2:'Riddles', fun3:'Would you rather', fun4:'Challenges', fun5:'Awards', fun6:'Compliments', fun7:'Fun facts', fun8:'Olden days', fun9:'Horoscope', fun20:'Emojis', fun21:'Acrostic', fun22:'Sweet granny', fun13:'Cookie', fun14:'Telegram', fun16:'Contract', fun17:'Narrator', fun18:'Voucher', fun19:'Translator', humor:'Humour', rhyme:'Rhyme', haiku:'Haiku', proverb:'Proverb', greetings:'Hello',
-    meet:'Making plans', thank:'Thanking', quick:'Quick replies', affectionate:'Affectionate', cheer:'Encouragement',
+    health:'Health & care', support:'Support', travel:'Travel', tips:'Tips', fun0:'Pets', fun1:'Excuses', fun2:'Riddles', fun3:'Would you rather', fun4:'Challenges', fun5:'Awards', fun6:'Compliments', fun7:'Fun facts', fun8:'Olden days', fun9:'Horoscope', fun20:'Emojis', fun21:'Acrostic', fun22:'Sweet granny', fun23:'Opinions', fun24:'Reminders', fun13:'Cookie', fun14:'Telegram', fun16:'Contract', fun17:'Narrator', fun18:'Voucher', fun19:'Translator', humor:'Humour', rhyme:'Rhyme', haiku:'Haiku', proverb:'Proverb', greetings:'Hello',
+    meet:'Making plans', thank:'Thanking', quick:'Quick replies', affectionate:'Affectionate', cheer:'Encouragement', opinion:'Opinion', approved:'Approved', tactful:'Tactful', nofilter:'No filter', nope:'Better not',
     singular:'Singular', plural:'Plural', person:'one person', group:'a group',
     setName:'Set name', changeName:'Change name', clearName:'Restore original name',
     personName:'Person’s name', groupLabel:'Group name',
@@ -666,8 +666,9 @@ const tr = key => (I18N[language] && I18N[language][key]) || I18N.es[key] || key
 const GROUP_KEYS = {
   'Buenos días':'morning','Buenas noches':'night','Día a día':'daily',
   'Agradecimiento':'thanks','Salud y cuidados':'health','Apoyo':'support',
-  'Viajes':'travel','Consejos':'tips','Mascotas':'fun0','Excusas':'fun1','Adivinanzas':'fun2','Prefieres':'fun3','Retos':'fun4','Premios':'fun5','Piropos':'fun6','Curiosidades':'fun7','Época':'fun8','Horóscopo':'fun9','Emojis':'fun20','Acróstico':'fun21','Abuela cursi':'fun22','Galleta de la suerte':'fun13','Telegrama':'fun14','Contrato':'fun16','Narrador':'fun17','Vale por':'fun18','Traductor':'fun19','Humor':'humor','Rima':'rhyme','Haiku':'haiku','Refrán':'proverb','Saludos':'greetings','Quedar':'meet','Agradecer':'thank',
-  'Rápidas':'quick','Cariñosas':'affectionate','Ánimo':'cheer'
+  'Viajes':'travel','Consejos':'tips','Mascotas':'fun0','Excusas':'fun1','Adivinanzas':'fun2','Prefieres':'fun3','Retos':'fun4','Premios':'fun5','Piropos':'fun6','Curiosidades':'fun7','Época':'fun8','Horóscopo':'fun9','Emojis':'fun20','Acróstico':'fun21','Abuela cursi':'fun22','Opiniones':'fun23','Recordatorios':'fun24','Galleta de la suerte':'fun13','Telegrama':'fun14','Contrato':'fun16','Narrador':'fun17','Vale por':'fun18','Traductor':'fun19','Humor':'humor','Rima':'rhyme','Haiku':'haiku','Refrán':'proverb','Saludos':'greetings','Quedar':'meet','Agradecer':'thank',
+  'Rápidas':'quick','Cariñosas':'affectionate','Ánimo':'cheer','Opinión':'opinion',
+  'Aprobado':'approved','Con tacto':'tactful','Sin filtro':'nofilter','Mejor no':'nope'
 };
 const CATEGORY_KEYS = {padres:'parents',familia:'family',mujer:'couple',amigos:'others',responder:'reply'};
 const WHO_KEYS = {'Mamá':'mother','Papá':'father','Mamá y Papá':'motherFather','Abuelita':'grandmother','Abuelito':'grandfather','Abuelitos':'grandparents'};
@@ -1241,6 +1242,56 @@ const DATA = {
       'Cuenta conmigo para lo que sea 🤝💪❤️💪🤝',
       'Qué alegría tan grande me das 🎉😍👏😍🎉',
       'Seguro que saldrá genial ✨🙌😊🙌✨'
+    ],
+    'Opinión':[
+      'Me parece una gran idea 💡👍',
+      'Lo veo muy bien, adelante 👌😊',
+      'Tienes toda la razón 🙌',
+      'Yo lo pensaría un poco más 🤔',
+      'Cuenta con mi apoyo, sea lo que sea 🤝❤️',
+      'Qué bien te queda, de verdad 😍👏',
+      'Es una decisión muy acertada ✅',
+      'Te lo digo con cariño: mejor esperar un poco 🤗'
+    ],
+    'Aprobado':[
+      'Me encanta. Y no lo digo por quedar bien: lo digo porque hoy estoy de buen humor 😍👏',
+      'Aprobado con matrícula de honor 🎓✨',
+      'Esto merece una ovación de pie, aunque yo la dé sentado 👏🛋️',
+      'Está tan bien que hasta me da envidia 😅💚',
+      'Diez de diez. Y eso que soy un crítico muy exigente 🧐⭐',
+      'Pocas veces se acierta tanto. Apúntalo en el calendario 📅🎉',
+      'Me parece genial. Y mi opinión es la mejor, porque es la mía 😎👍',
+      'Si esto fuera una película, ya tendría cuatro secuelas 🎬🍿'
+    ],
+    'Con tacto':[
+      'Tiene mucho potencial. Muchísimo. Casi todo, de hecho 🌱😅',
+      'Es… diferente. Y «diferente» es una palabra preciosa 🎨🙂',
+      'Me gusta la intención, y la intención es lo que cuenta 💛',
+      'Déjame dormirlo y mañana te cuento. Spoiler: seguiré con tacto 🛌🤭',
+      'Es muy tuyo, y eso siempre es un acierto 😊✨',
+      'No es que no me guste, es que mi cerebro aún lo está procesando 🧠⏳',
+      'Lo veo… con ojos de cariño 💕👀',
+      'Cuéntame más, que estoy buscando algo bueno que decir 🔍😂'
+    ],
+    'Sin filtro':[
+      'Mi opinión sincera: mejor me la guardo, que quiero seguir en tu equipo 🤐😂',
+      'Te lo digo con todo el cariño del mundo: no 🙅❤️',
+      'Si quieres la verdad, prepárate un té primero ☕😬',
+      'Mi cara ya te lo ha dicho todo, no hace falta que escriba nada 😐',
+      'Honestidad al 100 %. Cariño al 100 %. Ganas de repetirlo, al 0 % 😅',
+      'Lo hemos votado y ha perdido por goleada 🗳️🤣',
+      'Hay ideas buenas, ideas malas y esta 🤷😂',
+      'Pregúntame otra vez, a ver si cambia mi respuesta. Spoiler: no 🔁😬'
+    ],
+    'Mejor no':[
+      'Mi sexto sentido dice que no, y casi nunca falla 🔮🙅',
+      'Yo lo pensaría dos veces. Y luego una tercera, por si acaso 🤔🤔🤔',
+      'Mi consejo: respira, cuenta hasta diez y no lo envíes 🫁🔟',
+      'Suena a esas ideas que a las 3 de la mañana parecen geniales 🌙💡😅',
+      'No lo veo claro. Ni oscuro. Lo veo borroso 🌫️😂',
+      'Te apoyo en todo, menos en esto. Es lo justo 🤝🙃',
+      'Si te lo pide el cuerpo, que se lo pida otra semana 🗓️😅',
+      'Esto tiene pinta de acabar en anécdota para contar en las cenas 🍽️🤣'
     ]
   }}
 };
@@ -1674,6 +1725,56 @@ const EN_PRESETS = {
     'Keep your spirits up. Better days are ahead ☀️',
     'I’m here for you, every step of the way ❤️',
     'A big hug and lots of encouragement! 🙌'
+  ],
+  'Opinión':[
+    'I think that’s a great idea 💡👍',
+    'It looks good to me. Go for it 👌😊',
+    'You’re absolutely right 🙌',
+    'I’d think about it a little more 🤔',
+    'You have my support, whatever you decide 🤝❤️',
+    'It really suits you 😍👏',
+    'That’s a very wise decision ✅',
+    'I say this with love: maybe wait a little 🤗'
+  ],
+  'Aprobado':[
+    'I love it. And not just to be nice: I’m in a good mood today 😍👏',
+    'Top marks with honours 🎓✨',
+    'This deserves a standing ovation, even if I’m giving it from the sofa 👏🛋️',
+    'It’s so good I’m almost jealous 😅💚',
+    'Ten out of ten. And I’m a very tough critic 🧐⭐',
+    'You rarely nail it this well. Mark the calendar 📅🎉',
+    'I think it’s great. And my opinion is the best one, because it’s mine 😎👍',
+    'If this were a film, it would already have four sequels 🎬🍿'
+  ],
+  'Con tacto':[
+    'It has a lot of potential. A lot. Almost all of it, really 🌱😅',
+    'It’s… different. And “different” is a lovely word 🎨🙂',
+    'I like the thought behind it, and the thought is what counts 💛',
+    'Let me sleep on it and I’ll tell you tomorrow. Spoiler: I’ll still be tactful 🛌🤭',
+    'It’s so very you, and that’s always a win 😊✨',
+    'It’s not that I don’t like it, my brain is still processing 🧠⏳',
+    'I’m looking at it… through loving eyes 💕👀',
+    'Tell me more, I’m still looking for something nice to say 🔍😂'
+  ],
+  'Sin filtro':[
+    'My honest opinion: I’ll keep it to myself, I’d like to stay on your team 🤐😂',
+    'I say this with all the love in the world: no 🙅❤️',
+    'If you want the truth, make yourself a cup of tea first ☕😬',
+    'My face has already told you everything, no need to type a word 😐',
+    'Honesty at 100%. Affection at 100%. Desire to repeat it at 0% 😅',
+    'We took a vote and it lost by a landslide 🗳️🤣',
+    'There are good ideas, bad ideas and this one 🤷😂',
+    'Ask me again, maybe my answer will change. Spoiler: it won’t 🔁😬'
+  ],
+  'Mejor no':[
+    'My sixth sense says no, and it’s rarely wrong 🔮🙅',
+    'I’d think twice. Then a third time, just in case 🤔🤔🤔',
+    'My advice: breathe, count to ten and don’t send it 🫁🔟',
+    'This sounds like one of those ideas that seem brilliant at 3 a.m. 🌙💡😅',
+    'I can’t see it clearly. Or darkly. It’s just blurry 🌫️😂',
+    'I back you on everything except this. Fair is fair 🤝🙃',
+    'If you feel the urge, ask it to come back next week 🗓️😅',
+    'This looks like a future dinner-party anecdote 🍽️🤣'
   ]
 };
 function englishPresetGroups(c){
@@ -1687,10 +1788,10 @@ function englishPresetGroups(c){
   const target = isPerson(c) ? personOf(c).name : (namesByCategory[c] || '');
   const groups = {};
   const source = c === 'responder'
-    ? ['Rápidas','Cariñosas','Ánimo']
+    ? ['Rápidas','Cariñosas','Ánimo','Opinión','Aprobado','Con tacto','Sin filtro','Mejor no']
     : (c === 'amigos' || isPerson(c))
       ? ['Saludos','Quedar','Agradecer','Buenos días','Buenas noches','Día a día','Agradecimiento','Salud y cuidados','Apoyo','Humor','Rima','Haiku','Refrán']
-      : Object.keys(EN_PRESETS).filter(g => !['Saludos','Quedar','Agradecer','Rápidas','Cariñosas','Ánimo'].includes(g));
+      : Object.keys(EN_PRESETS).filter(g => !['Saludos','Quedar','Agradecer','Rápidas','Cariñosas','Ánimo','Opinión','Aprobado','Con tacto','Sin filtro','Mejor no'].includes(g));
   source.forEach(g => {
     groups[g] = (EN_PRESETS[g] || []).map(m => { m = m.replace(/\{target\}/g, target || 'there'); return recipient(c).pl ? enPlural(m) : m; });
   });
@@ -2340,7 +2441,13 @@ DAILY_POOLS.en["Abuela cursi"] = ["My sweet little pumpkin, my darling, my treas
 DAILY_POOLS.es1["Consejos"] = ["Cuídate: hoy camina un ratito y bebe agua, que el cuerpo lo agradece 🚶💧", "Duerme tus horas, que con el descanso todo se ve mejor 😴🌙", "Ojo con los mensajes que piden datos o dinero con prisa: antes de pulsar, comprueba y pregunta 🛡️📱", "Apunta tus gastos un par de semanas y verás dónde se te escapa el dinero 💶📒", "Nunca compartas tu contraseña ni los códigos que te llegan por SMS, ni con quien dice ser del banco 🔐", "Como decía la abuela: «A quien madruga, Dios le ayuda», pero un buen desayuno también 🥣☀️", "Ahorra un poquito cada mes, aunque sea poco: lo pequeño, constante, se hace grande 🐷✨", "Desconecta del móvil un rato al día y mira por la ventana, que el mundo sigue ahí 🌳📵"];
 DAILY_POOLS.es2["Consejos"] = ["Cuidaos: hoy caminad un ratito y bebed agua, que el cuerpo lo agradece 🚶💧", "Dormid vuestras horas, que con el descanso todo se ve mejor 😴🌙", "Ojo con los mensajes que piden datos o dinero con prisa: antes de pulsar, comprobad y preguntad 🛡️📱", "Apuntad vuestros gastos un par de semanas y veréis dónde se escapa el dinero 💶📒", "Nunca compartáis vuestra contraseña ni los códigos que os llegan por SMS, ni con quien dice ser del banco 🔐", "Como decía la abuela: «A quien madruga, Dios le ayuda», pero un buen desayuno también 🥣☀️", "Ahorrad un poquito cada mes, aunque sea poco: lo pequeño, constante, se hace grande 🐷✨", "Desconectad del móvil un rato al día y mirad por la ventana, que el mundo sigue ahí 🌳📵"];
 DAILY_POOLS.en["Consejos"] = ["Take care: walk a little and drink some water today, your body will thank you 🚶💧", "Get your hours of sleep, everything looks better after a good rest 😴🌙", "Watch out for messages asking for data or money in a hurry: check and ask before you tap 🛡️📱", "Track your spending for a couple of weeks and you'll see where the money slips away 💶📒", "Never share your password or the codes sent by SMS, not even with someone claiming to be the bank 🔐", "As Grandma used to say: an early start helps, but so does a good breakfast 🥣☀️", "Save a little every month, even if it's small: small and steady becomes big 🐷✨", "Unplug from your phone for a while each day and look out the window, the world is still there 🌳📵"];
-const FUN_GROUPS = ["Mascotas", "Excusas", "Adivinanzas", "Prefieres", "Retos", "Premios", "Piropos", "Curiosidades", "Época", "Horóscopo", "Galleta de la suerte", "Telegrama", "Contrato", "Narrador", "Vale por", "Traductor", "Acróstico", "Abuela cursi", "Emojis"];
+DAILY_POOLS.es1["Opiniones"] = ["Mi opinión es como el wifi: va y viene, pero hoy tiene buena cobertura 📶😂", "Tengo una opinión sobre eso, pero me la guardo por el bien de la paz mundial 🕊️🤐", "Opino que sí. Y si dices que no, opino que sí con matices 😎👍", "Opinión de experto: lo que tú digas, pero con mi voto en contra 🗳️😅", "Lo he consultado con la almohada y dice que adelante 🛌✅", "Opinión oficial: me parece estupendo. Opinión extraoficial: también 😂❤️", "Aprobado por unanimidad: mi yo de la mañana y mi yo de la noche votan que sí 🌅🌙", "Si me preguntas con calma, opino con calma. Si me preguntas con prisa, opino que lo dejes para mañana ⏰😅"];
+DAILY_POOLS.es2["Opiniones"] = DAILY_POOLS.es1["Opiniones"];
+DAILY_POOLS.en["Opiniones"] = ["My opinion is like wifi: it comes and goes, but today the signal is strong 📶😂", "I have an opinion about that, but I’m keeping it for the sake of world peace 🕊️🤐", "I say yes. And if you say no, I say yes with caveats 😎👍", "Expert opinion: whatever you say, but with my vote against 🗳️😅", "I’ve consulted my pillow and it says go for it 🛌✅", "Official opinion: I think it’s wonderful. Unofficial opinion: same 😂❤️", "Approved unanimously: my morning self and my night self both vote yes 🌅🌙", "Ask me calmly and I’ll answer calmly. Ask me in a rush and I’ll say sleep on it ⏰😅"];
+DAILY_POOLS.es1["Recordatorios"] = ["Recordatorio amistoso: hoy es el día que dijiste que ibas a hacer eso 📅😏", "Pi, pi, pi. Este es tu recordatorio. No tiene snooze, pero tiene cariño ⏰❤️", "Te recuerdo que existe el agua. Beber, no mirarla 💧😂", "Recordatorio: lo que no haces hoy, mañana también te estará esperando, con cara de pocos amigos 😅📝", "Aviso de tu yo del pasado: «¡acuérdate de esto!». Yo solo soy el mensajero 📬🤭", "Recordatorio importante: estirarse, respirar y no discutir con el router 🧘📶", "Si lees esto, es que ya te lo había recordado tres veces. A la cuarta va la vencida 🔔😂", "Recordatorio: no es que tengas mala memoria, es que tu cabeza tiene demasiadas pestañas abiertas 🧠💻"];
+DAILY_POOLS.es2["Recordatorios"] = DAILY_POOLS.es1["Recordatorios"];
+DAILY_POOLS.en["Recordatorios"] = ["Friendly reminder: today is the day you said you’d do that thing 📅😏", "Beep beep beep. This is your reminder. No snooze button, but plenty of love ⏰❤️", "Just a reminder that water exists. Drink it, don’t just stare at it 💧😂", "Reminder: what you don’t do today will still be waiting tomorrow, looking unimpressed 😅📝", "Message from your past self: “remember this!” I’m just the messenger 📬🤭", "Important reminder: stretch, breathe and don’t argue with the router 🧘📶", "If you’re reading this, I’ve already reminded you three times. Fourth time’s the charm 🔔😂", "Reminder: you don’t have a bad memory, your brain just has too many tabs open 🧠💻"];
+const FUN_GROUPS = ["Mascotas", "Excusas", "Adivinanzas", "Prefieres", "Retos", "Premios", "Piropos", "Curiosidades", "Época", "Horóscopo", "Galleta de la suerte", "Telegrama", "Contrato", "Narrador", "Vale por", "Traductor", "Acróstico", "Abuela cursi", "Opiniones", "Recordatorios", "Emojis"];
 DAILY_POOLS.es1["Mascotas"] = ["Soy tu gato. El cuenco está medio vacío. Es una emergencia 🐱", "Soy tu perro. He mirado la correa 37 veces. Tú verás 🐶", "Firmado, el pez: llevo todo el día dando vueltas pensando en ti 🐟", "Soy el loro. Prometo no repetir lo que dijiste ayer. Quizá 🦜", "Habla tu gata: te dejo sentarte en mi sofá, pero solo un rato 😼", "Soy tu perro: has tardado 5 minutos y para mí han sido 3 años 🐕", "La tortuga informa: salí a saludarte el martes, ya casi llego 🐢", "Soy el hámster. He corrido 8 km en la rueda y sigo en el salón 🐹"];
 DAILY_POOLS.es2["Mascotas"] = ["Soy el gato. El cuenco está medio vacío. Hacedme caso 🐱", "Soy el perro. He mirado la correa 37 veces. Vosotros veréis 🐶", "Firmado, el pez: llevo todo el día dando vueltas pensando en vosotros 🐟", "Soy el loro. Prometo no repetir lo que dijisteis ayer. Quizá 🦜", "Habla la gata: os dejo sentaros en mi sofá, pero solo un rato 😼", "Soy el perro: habéis tardado 5 minutos y para mí han sido 3 años 🐕", "La tortuga informa: salí a saludaros el martes, ya casi llego 🐢", "Soy el hámster. He corrido 8 km en la rueda y sigo en el salón 🐹"];
 DAILY_POOLS.en["Mascotas"] = ["This is your cat. The bowl is half empty. It’s an emergency 🐱", "This is your dog. I’ve looked at the lead 37 times. Your move 🐶", "Signed, the fish: I’ve been swimming in circles thinking of you 🐟", "Parrot here. I promise not to repeat what you said yesterday. Maybe 🦜", "Your cat speaking: you may sit on my sofa, but only briefly 😼", "Dog here: you were gone 5 minutes and it felt like 3 years 🐕", "Tortoise report: I set off to greet you on Tuesday, nearly there 🐢", "Hamster here. I ran 5 miles on my wheel and I’m still in the lounge 🐹"];
@@ -2524,6 +2631,8 @@ function presetRules(job){
     'Vale por': en ? 'Each one is a kind or funny gift voucher starting with "🎟️ Good for".' : 'Cada uno es un vale de regalo cariñoso o gracioso que empieza por «🎟️ Vale por».',
     'Consejos': en ? 'Each one is a short, kind, practical piece of advice (wellbeing, saving money, safety against scams, or a grandmother\'s tip), phrased gently and ending with emojis.' : 'Cada uno es un consejo breve, amable y práctico (bienestar, ahorro, seguridad ante estafas o un truco de la abuela), dicho con cariño y con emojis al final.',
     'Abuela cursi': en ? 'Each one is an over-the-top sweet grandmother message: diminutives, "my darling/sweetheart/treasure", food, worry about eating and staying warm, many emojis.' : 'Cada uno es un mensaje de abuela empalagosa y cursi: diminutivos, «mi vida/cielo/tesoro», comida, preocupación por que coman y se abriguen, muchos emojis.',
+    'Opiniones': en ? 'Each one is a funny, kind-hearted opinion or verdict on someone\'s idea, plan or choice, with a jokey twist.' : 'Cada uno es una opinión o veredicto gracioso y cariñoso sobre una idea, plan o decisión de alguien, con un giro de humor.',
+    'Recordatorios': en ? 'Each one is a funny, affectionate reminder (drinking water, an appointment, a pending task, calling someone), with a jokey twist.' : 'Cada uno es un recordatorio gracioso y cariñoso (beber agua, una cita, una tarea pendiente, llamar a alguien), con un giro de humor.',
     'Traductor': en ? 'Each one is a jokey translation of an everyday phrase: "When I say X, I mean Y".' : 'Cada uno traduce en broma una frase cotidiana: «Cuando digo X, quiero decir Y».',
     'Buenas noches': en ? 'Never use the word "rest".' : 'No uses nunca «descansar», «descanses», «descansa» ni «descanso».'
   };
