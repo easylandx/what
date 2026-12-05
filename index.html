@@ -1692,7 +1692,7 @@ function englishPresetGroups(c){
       ? ['Saludos','Quedar','Agradecer','Buenos días','Buenas noches','Día a día','Agradecimiento','Salud y cuidados','Apoyo','Humor','Rima','Haiku','Refrán']
       : Object.keys(EN_PRESETS).filter(g => !['Saludos','Quedar','Agradecer','Rápidas','Cariñosas','Ánimo'].includes(g));
   source.forEach(g => {
-    groups[g] = (EN_PRESETS[g] || []).map(m => m.replace(/\{target\}/g, target || 'there'));
+    groups[g] = (EN_PRESETS[g] || []).map(m => { m = m.replace(/\{target\}/g, target || 'there'); return recipient(c).pl ? enPlural(m) : m; });
   });
   return groups;
 }
@@ -2296,7 +2296,15 @@ function recipient(c){
   if(c === 'responder') return { name:'', pl:false };
   return { name:displayWho(who), pl:!!WHO[who].pl };
 }
+const EN_PL_RULES = [[/\byourself\b/gi, m => m[0]==='Y' ? 'Yourselves' : 'yourselves'], [/\bmy dear\b/g,'my dears'], [/\bmy darling\b/g,'my darlings'], [/\bhoney\b/g,'honeys'], [/\bsweetheart\b/g,'sweethearts'], [/\bsweetie\b/g,'sweeties']];
+const enPlural = t => EN_PL_RULES.reduce((x,[r,v]) => x.replace(r,v), t);
+DAILY_POOLS.en2 = {};
+DAILY_POOLS.en2["Abuela cursi"] = ["My sweet little pumpkins, my darlings, my treasures 🥰 Have you eaten yet? Grandma worries 🍲","Oh, my loves, bundle up, it's chilly out, Grandma can't rest easy 🧣💕","I saved you a container of croquettes, my angels. Don't say no 🥘😘","Eat well, sleep better and love each other a lot, Grandma's love never expires 💝🍪","My precious darlings, did you all get home? Tell Grandma, my little heart is aching 🏠💗","A big smooch for each of you, my loves. Mwah! 😘😘 Grandma loves you more than pudding 🍮","Today I prayed for you, cooked for you and thought of you all day, my treasures 🥹🍲","Put your little jackets on, my sweeties, and call me when you can, Grandma misses you 🧥📞💞"];
 function examplePool(c,g){
+  if(language === 'en' && recipient(c).pl && g !== 'Acróstico'){
+    const p = DAILY_POOLS.en2[g] || (POETIC_POOLS.en && POETIC_POOLS.en[g]) || DAILY_POOLS.en[g];
+    return p ? p.map(enPlural) : p;
+  }
   if(g === 'Acróstico') return acrosticSet(c,0);
   if(POETIC_POOLS[language][g]) return POETIC_POOLS[language][g];
   return DAILY_POOLS[language === 'en' ? 'en' : (recipient(c).pl ? 'es2' : 'es1')][g];
