@@ -253,6 +253,11 @@
 .msg .answer{display:block;margin-top:4px;opacity:.7}
 .credits{text-align:center;margin:18px auto 8px;padding:10px 14px;background:#fff3cf;color:#4a3200;border-radius:14px;font-weight:600}
 .credits a{color:#7a4b00;font-weight:800;text-decoration:underline}
+.answer-bar{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:auto;z-index:50;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;background:#fff3cf;color:#4a3200;border:2px solid #e0a82e;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-weight:700}
+.answer-bar[hidden]{display:none}
+.answer-bar span{flex:1 1 160px}
+.answer-bar button{border:0;border-radius:999px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer;background:#fff;color:#4a3200}
+.answer-bar #answerSend{background:#1faa59;color:#fff}
 </style>
 </head>
 <body>
@@ -329,6 +334,11 @@
   <section class="panel" id="list"></section>
   <footer class="credits" id="credits"></footer>
 </main>
+<div class="answer-bar" id="answerBar" role="status" hidden>
+  <span id="answerText"></span>
+  <button type="button" id="answerSend"></button>
+  <button type="button" id="answerClose">✕</button>
+</div>
 <div hidden aria-hidden="true">
   <button class="btn btn-line" id="importContacts" type="button">＋ Importar</button>
   <button class="btn btn-line" id="exportContacts" type="button">⇩ Exportar</button>
@@ -427,7 +437,7 @@ const I18N = {
  ],
  [
   "Grupos",
-  "Hola, Quedar y Agradecer (en Otros y contactos), Buenos días, Buenas noches, Día a día, Agradecimiento, Salud y cuidados, Apoyo, Viajes, Rima, Haiku, Refrán, Humor, Mascotas, Excusas, Adivinanzas, Prefieres, Retos, Premios, Piropos, Curiosidades, Época y Horóscopo. Responder tiene sus propios grupos. De Buenos días a Viajes, los ejemplos incluyen el nombre de la persona. En Adivinanzas, la solución se ve en la lista pero no se envía. Lo que genera la IA puede tener errores: revísalo antes de enviarlo."
+  "Hola, Quedar y Agradecer (en Otros y contactos), Buenos días, Buenas noches, Día a día, Agradecimiento, Salud y cuidados, Apoyo, Viajes, Rima, Haiku, Refrán, Humor, Mascotas, Excusas, Adivinanzas, Prefieres, Retos, Premios, Piropos, Curiosidades, Época y Horóscopo. Responder tiene sus propios grupos. De Buenos días a Viajes, los ejemplos incluyen el nombre de la persona. En Adivinanzas, la solución no va con la pregunta: al enviarla aparece el botón «Enviar solución» para mandarla en un segundo mensaje. Lo que genera la IA puede tener errores: revísalo antes de enviarlo."
  ],
  [
   "Enviar mensajes",
@@ -513,7 +523,7 @@ const I18N = {
  ],
  [
   "Groups",
-  "Hello, Making plans and Thanking (in Others and contacts), Good morning, Good night, Everyday, Thanks, Health & care, Support, Travel, Rhyme, Haiku, Proverb, Humour, Pets, Excuses, Riddles, Would you rather, Challenges, Awards, Compliments, Fun facts, Olden days and Horoscope. Replies has its own groups. From Good morning to Travel, examples include the person’s name. In Riddles, the answer shows in the list but is not sent. AI text can contain mistakes: check it before sending."
+  "Hello, Making plans and Thanking (in Others and contacts), Good morning, Good night, Everyday, Thanks, Health & care, Support, Travel, Rhyme, Haiku, Proverb, Humour, Pets, Excuses, Riddles, Would you rather, Challenges, Awards, Compliments, Fun facts, Olden days and Horoscope. Replies has its own groups. From Good morning to Travel, examples include the person’s name. In Riddles, the answer does not go with the question: after sending it, a “Send answer” button lets you send it as a second message. AI text can contain mistakes: check it before sending."
  ],
  [
   "Sending messages",
@@ -1311,9 +1321,30 @@ const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 /* ---------- ENVÍO ---------- */
 function digits(s){ return (s||'').replace(/\D/g,''); }
 
+/* Adivinanzas: tras enviar una, se ofrece mandar la solución en un segundo mensaje */
+function rememberRiddle(q, answer){
+  q = String(q || '').trim();
+  if(!q || !answer) return;
+  const list = (store.get('whatpro_riddles', []) || []).filter(x => x[0] !== q);
+  list.push([q, answer]); store.set('whatpro_riddles', list.slice(-200));
+}
+function offerAnswer(sent){
+  const bar = $('answerBar');
+  if(sent.indexOf('💡') === 0){ bar.hidden = true; return; }
+  const hit = (store.get('whatpro_riddles', []) || []).find(x => x[0] === sent);
+  bar.hidden = !hit;
+  if(!hit) return;
+  const en = language === 'en';
+  $('answerText').textContent = (en ? 'Answer: ' : 'Solución: ') + hit[1];
+  $('answerSend').textContent = en ? 'Send answer ➤' : 'Enviar solución ➤';
+  $('answerClose').setAttribute('aria-label', en ? 'Close' : 'Cerrar');
+  $('answerSend').onclick = ()=> sendWhatsApp('💡 ' + (en ? 'Answer: ' : 'Solución: ') + hit[1]);
+  $('answerClose').onclick = ()=>{ bar.hidden = true; };
+}
 function sendWhatsApp(text){
   text = (text||'').trim();
   if(!text){ toast(tr('noMessage')); return; }
+  offerAnswer(text);
   const phone = digits($('phone').value);
   const q = (phone ? 'phone=' + phone + '&' : '') + 'text=' + encodeURIComponent(text);
 
@@ -2256,10 +2287,11 @@ function funPrompt(g, en){
     + JSON.stringify(recent) + ' (#' + Math.floor(Math.random()*1e6) + ')';
   return [system, user];
 }
-function showAnswer(answer){
+function showAnswer(answer, riddle){
+  rememberRiddle(riddle, answer);
   const el = $('aiAnswer');
   el.hidden = !answer;
-  el.textContent = answer ? (language === 'en' ? '💡 Answer (not sent): ' : '💡 Solución (no se envía): ') + answer : '';
+  el.textContent = answer ? (language === 'en' ? '💡 Answer (sent separately): ' : '💡 Solución (se envía aparte): ') + answer : '';
 }
 function presetRules(job){
   const en = job.en, rules = {
@@ -2663,6 +2695,7 @@ function renderTabs(){
 function addMsg(container, text, mine, idx, exPos){
   const answer = mine ? '' : (text.split('||')[1] || '').trim();
   if(!mine) text = sendable(text);
+  rememberRiddle(text, answer);
   const row = document.createElement('div'); row.className = 'msg' + (mine ? ' mine' : '');
   const t = document.createElement('div'); t.className = 'txt'; t.textContent = text;
   t.title = tr('tapEdit');
@@ -2672,7 +2705,7 @@ function addMsg(container, text, mine, idx, exPos){
   go.onclick = ()=> sendWhatsApp(text);
   if(answer){
     const a = document.createElement('small'); a.className = 'answer';
-    a.textContent = (language === 'en' ? '💡 Answer (not sent): ' : '💡 Solución (no se envía): ') + answer;
+    a.textContent = (language === 'en' ? '💡 Answer (sent separately): ' : '💡 Solución (se envía aparte): ') + answer;
     t.appendChild(a);
   }
   row.appendChild(t);
@@ -3342,7 +3375,7 @@ async function runAI(styleIdx, silent){
       }, 22);
     });
     ta.value = text; ok = true;
-    showAnswer(answer);
+    showAnswer(answer, text);
   }catch(e){
     if(!silent) toast(e && e.message==='timeout' ? tr('aiTimeout') : tr('aiError'));
   }finally{
