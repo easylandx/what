@@ -395,7 +395,7 @@ const I18N = {
     parents:'Padres', family:'Familia', couple:'Pareja', others:'Otros', reply:'Responder',
     mother:'Mamá', father:'Papá', motherFather:'Mamá y Papá', grandmother:'Abuelita', grandfather:'Abuelito', grandparents:'Abuelitos', rename:'Cambiar nombre',
     morning:'Buenos días', night:'Buenas noches', daily:'Día a día', thanks:'Agradecimiento',
-    health:'Salud y cuidados', support:'Apoyo', humor:'Humor', rhyme:'Rima', haiku:'Haiku', proverb:'Refrán', greetings:'Saludos',
+    health:'Salud y cuidados', support:'Apoyo', travel:'Viajes', humor:'Humor', rhyme:'Rima', haiku:'Haiku', proverb:'Refrán', greetings:'Saludos',
     meet:'Quedar', thank:'Agradecer', quick:'Rápidas', affectionate:'Cariñosas', cheer:'Ánimo',
     singular:'Singular', plural:'Plural', person:'una persona', group:'un grupo',
     setName:'Poner nombre', changeName:'Cambiar nombre', clearName:'Volver al nombre original',
@@ -442,7 +442,7 @@ const I18N = {
     parents:'Parents', family:'Family', couple:'Partner', others:'Others', reply:'Replies',
     mother:'Mother', father:'Father', motherFather:'Mother & Father', grandmother:'Grandma', grandfather:'Grandpa', grandparents:'Grandparents', rename:'Change name',
     morning:'Good morning', night:'Good night', daily:'Everyday', thanks:'Thanks',
-    health:'Health & care', support:'Support', humor:'Humour', rhyme:'Rhyme', haiku:'Haiku', proverb:'Proverb', greetings:'Greetings',
+    health:'Health & care', support:'Support', travel:'Travel', humor:'Humour', rhyme:'Rhyme', haiku:'Haiku', proverb:'Proverb', greetings:'Greetings',
     meet:'Making plans', thank:'Thanking', quick:'Quick replies', affectionate:'Affectionate', cheer:'Encouragement',
     singular:'Singular', plural:'Plural', person:'one person', group:'a group',
     setName:'Set name', changeName:'Change name', clearName:'Restore original name',
@@ -479,7 +479,7 @@ const tr = key => (I18N[language] && I18N[language][key]) || I18N.es[key] || key
 const GROUP_KEYS = {
   'Buenos días':'morning','Buenas noches':'night','Día a día':'daily',
   'Agradecimiento':'thanks','Salud y cuidados':'health','Apoyo':'support',
-  'Humor':'humor','Rima':'rhyme','Haiku':'haiku','Refrán':'proverb','Saludos':'greetings','Quedar':'meet','Agradecer':'thank',
+  'Viajes':'travel','Humor':'humor','Rima':'rhyme','Haiku':'haiku','Refrán':'proverb','Saludos':'greetings','Quedar':'meet','Agradecer':'thank',
   'Rápidas':'quick','Cariñosas':'affectionate','Ánimo':'cheer'
 };
 const CATEGORY_KEYS = {padres:'parents',familia:'family',mujer:'couple',amigos:'others',responder:'reply'};
@@ -1456,8 +1456,9 @@ function englishPresetGroups(c){
 }
 
 function presetGroups(c){
-  const out = Object.assign({}, basePresetGroups(c));
-  Object.keys(out).forEach(g => { const pool = examplePool(c,g); if(pool) out[g] = pool.slice(0,8); });
+  const base = basePresetGroups(c), out = {};
+  Object.keys(base).forEach(g => { out[g] = base[g]; if(g === 'Apoyo') out['Viajes'] = []; }); /* Viajes va tras Apoyo */
+  Object.keys(out).forEach(g => { const pool = examplePool(c,g); if(pool) out[g] = pool.slice(0,8).map(m => withRecipient(m,c,g)); });
   return out;
 }
 function basePresetGroups(c){
@@ -2045,17 +2046,30 @@ function recipient(c){
 }
 function examplePool(c,g){
   if(POETIC_POOLS[language][g]) return POETIC_POOLS[language][g];
-  const r = recipient(c), list = DAILY_POOLS[language === 'en' ? 'en' : (r.pl ? 'es2' : 'es1')][g];
-  return list && list.map(m => m.replace('{n}', () => r.name ? ', ' + r.name : ''));
+  return DAILY_POOLS[language === 'en' ? 'en' : (recipient(c).pl ? 'es2' : 'es1')][g];
+}
+DAILY_POOLS.es1['Viajes'] = ["¡Buen viaje! ✈️ Disfruta muchísimo", "Avísame cuando llegues 📍😊", "Que el camino sea tranquilo y bonito 🚗🌄", "Mándame fotos de todo lo que veas 📸", "Que vuelvas con mil historias para contar 🗺️✨", "¿Qué tal va el viaje? 🧳", "Disfruta cada rincón y cada sabor 🍝🌍", "Te deseo un vuelo estupendo ☁️✈️", "No te olvides del cargador y de la sonrisa 🔌😄", "Que te acompañe el buen tiempo ☀️", "¿Hacemos una escapada pronto? 🏖️", "Aprovecha para desconectar y pasarlo en grande 🌴", "Ya tengo ganas de que me lo cuentes todo ☕", "Que cada parada te regale algo especial 🎁", "Feliz estancia y buenos paseos 🚶🏙️", "Buen regreso a casa, aquí te espero 🏡❤️"];
+DAILY_POOLS.es2['Viajes'] = ["¡Buen viaje! ✈️ Disfrutad muchísimo", "Avisadme cuando lleguéis 📍😊", "Que el camino sea tranquilo y bonito 🚗🌄", "Mandadme fotos de todo lo que veáis 📸", "Que volváis con mil historias para contar 🗺️✨", "¿Qué tal va el viaje? 🧳", "Disfrutad cada rincón y cada sabor 🍝🌍", "Os deseo un vuelo estupendo ☁️✈️", "No os olvidéis del cargador y de la sonrisa 🔌😄", "Que os acompañe el buen tiempo ☀️", "¿Hacemos una escapada pronto? 🏖️", "Aprovechad para desconectar y pasarlo en grande 🌴", "Ya tengo ganas de que me lo contéis todo ☕", "Que cada parada os regale algo especial 🎁", "Feliz estancia y buenos paseos 🚶🏙️", "Buen regreso a casa, aquí os espero 🏡❤️"];
+DAILY_POOLS.en['Viajes'] = ["Have a great trip! ✈️ Enjoy every minute", "Let me know when you get there 📍😊", "May the road be calm and beautiful 🚗🌄", "Send me photos of everything you see 📸", "Come back with a thousand stories to tell 🗺️✨", "How’s the trip going? 🧳", "Enjoy every corner and every flavour 🍝🌍", "Wishing you a wonderful flight ☁️✈️", "Don’t forget your charger and your smile 🔌😄", "May the good weather follow you ☀️", "Shall we plan a getaway soon? 🏖️", "Take the chance to switch off and have a ball 🌴", "I can’t wait to hear all about it ☕", "May every stop bring you something special 🎁", "Enjoy your stay and your wanderings 🚶🏙️", "Safe journey home, I’ll be waiting 🏡❤️"];
+/* Pone el nombre de la persona seleccionada (todos los grupos diarios menos Humor).
+   Se aplica al mostrar, así un cambio de nombre se refleja también en ejemplos renovados. */
+const NAMED_GROUPS = ['Buenos días','Buenas noches','Día a día','Agradecimiento','Salud y cuidados','Apoyo','Viajes'];
+function withRecipient(m,c,g){
+  if(NAMED_GROUPS.indexOf(g) === -1) return m;
+  const name = recipient(c).name;
+  if(!name) return m.replace('{n}', '');
+  if(m.indexOf('{n}') !== -1) return m.replace('{n}', () => ', ' + name);
+  const rest = /^I\b/.test(m) ? m : m.replace(/\p{L}/u, x => x.toLowerCase());
+  return name + ', ' + rest;
 }
 /* Ejemplos preseleccionados: se pueden borrar uno a uno, renovar y restaurar */
-const SET_PREFIX = 'whatpro_exset2_', OFF_PREFIX = 'whatpro_exoff2_';
+const SET_PREFIX = 'whatpro_exset3_', OFF_PREFIX = 'whatpro_exoff3_';
 const setKey = (c,g) => SET_PREFIX + c + '::' + g + '::' + language;
 const offKey = (c,g) => OFF_PREFIX + c + '::' + g;
 const listOf = k => { const v = store.get(k, null); return Array.isArray(v) ? v : null; };
 function visiblePresets(g){
   const own = listOf(setKey(ck(), g));
-  if(own) return own;
+  if(own) return own.map(m => withRecipient(m,cat,g));
   const off = listOf(offKey(ck(), g)) || [];
   return (presetGroups(cat)[g] || []).filter((m,i) => off.indexOf(i) === -1);
 }
@@ -2079,7 +2093,8 @@ async function renewPresets(){
   const c = ck(), g = group, lang = language, key = setKey(c,g), en = lang === 'en';
   const base = presetGroups(cat)[g] || [];
   if(!base.length) return;
-  const current = visiblePresets(g);
+  const raw = examplePool(cat, g);
+  const current = raw ? (listOf(key) || raw.slice(0,8).filter((m,i) => (listOf(offKey(c,g)) || []).indexOf(i) === -1)) : visiblePresets(g);
   let next;
   const pool = examplePool(cat, g);
   if(pool){
