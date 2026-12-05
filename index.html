@@ -1214,24 +1214,24 @@ const DATA = {
   }},
   responder:{ name:'Responder', icon:'↩️', groups:{
     'Rápidas':[
-      '👍👍👍',
-      'Recibido ✅ gracias 🙏👍👍🙏✅',
-      'Gracias 🙏🙏🙏🙏🙏🥰🙏🙏🙏🙏🙏',
-      'Vale 👌 perfecto 👍👍👍👍👍👌',
-      'Amén 🙏🙏🙏🙏🙏🥰🙏🙏🙏🙏🙏',
-      '10 minutos ⏰⏰⏰',
-      'Llamo enseguida 😘📞😘',
-      'Ahora escribo ✍️📱👍📱✍️'
+      'Perfecto 👌😊👌',
+      'Entendido ✅ muchas gracias 🙏🙏',
+      'De nada 🥰🙏🥰',
+      'Genial 👏 hablamos luego 📱😊',
+      'Hecho ✅✅✅',
+      'Ahora mismo voy 🏃💨👍',
+      'En cinco minutos te llamo 📞⏰😘',
+      'Quedamos así 🤝👍🤝'
     ],
     'Cariñosas':[
-      'Un abrazo 🥰🍀💕😘😊😘💕🍀🥰',
-      'Yo también 😍❤️😍',
-      'Besitos 😘😘😘😘😘🥰😘😘😘😘😘',
-      'Abrazos y besos 🤗😘🤗',
-      '🍀🍀🍀🍀🍀',
-      '😍😍😍😍😍',
-      '🥰🥰🥰🥰🥰',
-      'Igualmente ❤️🙏🥰😘😊😘🥰🙏❤️'
+      'Te quiero mucho 😍❤️😍❤️😍',
+      'Un besazo enorme 😘😘😘💕😘😘😘',
+      'Y yo a ti, de todo corazón ❤️🥰❤️',
+      'Muchos abrazos 🤗🤗🤗🤗🤗💕',
+      'Eres lo mejor 🥰✨🥰',
+      'Gracias, cariño 💕😘💕',
+      'Un abrazo fuerte, fuerte 🤗💖🤗',
+      'Besos y más besos 😘💋😘🌷'
     ],
     'Ánimo':[
       '¡Ánimo, tú puedes! 💪🔥👏🔥💪',
@@ -1697,24 +1697,24 @@ const EN_PRESETS = {
     'It was a pleasure. Thank you again! 🌟'
   ],
   'Rápidas':[
-    'Absolutely! 😊',
-    'Of course! ❤️',
-    'Sounds good to me! 👍',
-    'Thank you so much! 🙏',
-    'I’ll let you know shortly 📞',
-    'Perfect, speak soon! 😘',
-    'Sending you a big hug 🤗',
-    'Have a lovely day! ☀️'
+    'Perfect, thank you! 👌😊',
+    'Got it, thanks a lot! ✅🙏',
+    'You’re welcome! 🥰',
+    'Great, talk later! 📱😊',
+    'Done! ✅✅✅',
+    'On my way! 🏃💨👍',
+    'I’ll call you in five minutes 📞⏰',
+    'It’s a deal! 🤝👍'
   ],
   'Cariñosas':[
-    'Sending you a huge hug and lots of love ❤️🤗',
-    'You’re always in my thoughts 🥰',
-    'A big kiss and all my affection 😘💕',
-    'So lucky to have you in my life ❤️',
-    'Sending you warmth, love and a big smile 🌷',
-    'You mean a lot to me. Never forget that 💖',
-    'A little message full of love just for you 💌',
-    'Lots of hugs and kisses! 🤗😘'
+    'I love you so much 😍❤️',
+    'A huge kiss for you 😘😘💕',
+    'Love you too, with all my heart ❤️🥰',
+    'Lots of hugs 🤗🤗💕',
+    'You’re the best 🥰✨',
+    'Thank you, sweetheart 💕😘',
+    'A big, big hug 🤗💖',
+    'Kisses and more kisses 😘💋🌷'
   ],
   'Ánimo':[
     'You’ve got this! I’m cheering you on 💪❤️',
@@ -2634,6 +2634,8 @@ function showAnswer(answer, riddle){
 }
 function presetRules(job){
   const en = job.en, rules = {
+    'Rápidas': en ? 'These are very short REPLIES to someone else\'s message (1 to 6 words: thanks, got it, on my way, I\'ll call you, deal), with 1 to 3 emojis. Always statements, never questions.' : 'Son RESPUESTAS muy cortas al mensaje de otra persona (de 1 a 6 palabras: gracias, entendido, voy ahora, te llamo, hecho), con 1 a 3 emojis. Siempre afirmaciones, nunca preguntas.',
+    'Cariñosas': en ? 'These are short affectionate REPLIES to a loving message (I love you too, big hug, kisses, you are the best), with 1 to 3 emojis, some repeated. Always statements, never questions.' : 'Son RESPUESTAS cariñosas y cortas a un mensaje cariñoso (yo también te quiero, un abrazo fuerte, besos, eres lo mejor), con 1 a 3 emojis, alguno repetido. Siempre afirmaciones, nunca preguntas.',
     'Rima': en ? 'Each one is an original two-line rhyming couplet, lines separated by \n.' : 'Cada uno es un pareado original con rima consonante, versos separados por \n.',
     'Haiku': en ? 'Each one is a haiku of 3 lines (5, 7, 5 syllables), lines separated by \n.' : 'Cada uno es un haiku de 3 versos (5, 7 y 5 sílabas), separados por \n.',
     'Refrán': en ? 'Each one is a real, traditional English proverb, never invented.' : 'Cada uno es un refrán español tradicional y real, nunca inventado.',
@@ -2703,7 +2705,7 @@ async function fetchPresetBatch(job){
     const arr = JSON.parse(text.slice(text.indexOf('['), text.lastIndexOf(']') + 1));
     const banned = job.group === 'Buenas noches' ? (en ? /\brest(s|ed|ing)?\b/i : /descans/i) : null;
     const out = [...new Set(arr.filter(x => typeof x === 'string').map(x => x.trim().slice(0,1000)))]
-      .filter(x => x && !(banned && banned.test(x)) && !(job.group === 'Consejos' && /[?¿]/.test(x)) && job.current.indexOf(x) === -1).slice(0,n);
+      .filter(x => x && !(banned && banned.test(x)) && !((job.group === 'Consejos' || job.group === 'Rápidas' || job.group === 'Cariñosas') && /[?¿]/.test(x)) && job.current.indexOf(x) === -1).slice(0,n);
     if(out.length < Math.ceil(n/2)) throw new Error('too few');
     return out;
   }finally{ clearTimeout(timer); }
@@ -3646,6 +3648,26 @@ async function fetchAIMessage(strict, styleIdx, attempt){
       + avoid
       + (strict ? (en ? ' IMPORTANT: your previous answer was in the wrong language. Use ONLY English.' : ' IMPORTANTE: tu respuesta anterior estaba en el idioma equivocado. Usa SOLO español, nada de inglés.') : '')
       + ' (#' + Math.floor(Math.random()*1e6) + ')';
+  // Responder: la IA escribe RESPUESTAS (afirmaciones), nunca preguntas
+  if(cat === 'responder'){
+    const base = en ? (EN_PRESETS[group] || []) : ((DATA.responder.groups[group]) || []);
+    const shots = base.slice().sort(() => Math.random() - 0.5).slice(0, 4);
+    const kind = group === 'Rápidas'
+      ? (en ? 'a very short reply (1 to 6 words) such as thanks, got it, perfect, on my way, I\'ll call you, done or deal'
+            : 'una respuesta muy corta (de 1 a 6 palabras) del tipo gracias, entendido, perfecto, voy ahora, te llamo, hecho o quedamos así')
+      : group === 'Cariñosas'
+      ? (en ? 'a short affectionate reply to a loving message, such as I love you too, a big hug, kisses, you\'re the best or thank you, sweetheart'
+            : 'una respuesta cariñosa y corta a un mensaje cariñoso, del tipo yo también te quiero, un abrazo fuerte, besos, eres lo mejor o gracias, cariño')
+      : (en ? 'a short, friendly reply to someone\'s message' : 'una respuesta corta y amable al mensaje de otra persona');
+    system = en
+      ? 'You write short WhatsApp REPLIES in English, sent in answer to a message the other person has just sent. Reply with ONLY the reply itself, with 1 to 3 fitting emojis (repeating an emoji is fine). A reply is always a statement: NEVER ask a question, never use question marks, never ask for anything. No quotes, no markdown, no preface, no explanations.'
+      : 'Escribes RESPUESTAS cortas de WhatsApp en español de España, para contestar a un mensaje que la otra persona acaba de enviar. Responde SOLO con la respuesta, con 1 a 3 emojis adecuados (repetir algún emoji está bien). Una respuesta es siempre una afirmación: NUNCA hagas preguntas, no uses signos de interrogación ni pidas nada. Sin comillas, sin markdown, sin introducción, sin explicaciones.';
+    user = (en
+      ? 'Write a new reply of this type: ' + kind + '. Similar in style and length to these examples: ' + JSON.stringify(shots) + '. Do not copy them. Write it entirely in English.'
+      : 'Escribe una respuesta nueva de este tipo: ' + kind + '. Parecida en estilo y longitud a estos ejemplos: ' + JSON.stringify(shots) + '. No los copies. Escríbela completamente en español.')
+      + (strict ? (en ? ' IMPORTANT: your previous answer was in the wrong language. Use ONLY English.' : ' IMPORTANTE: tu respuesta anterior estaba en el idioma equivocado. Usa SOLO español, nada de inglés.') : '')
+      + ' (#' + Math.floor(Math.random()*1e6) + ')';
+  }
   // Consejos: la IA debe DAR un consejo, nunca pedirlo ni preguntar
   if(group === 'Consejos'){
     const who = catName(cat);
@@ -3730,7 +3752,7 @@ async function fetchAIMessage(strict, styleIdx, attempt){
     if(Array.isArray(a)) a = a.map(x=>typeof x==='string'?x:(x?.text||'')).join('');
     a = String(a||'').trim().replace(/^["“«]+|["”»]+$/g,'').trim();
     if(!a) throw new Error('empty');
-    if(group === 'Consejos' && /[?¿]/.test(a) && (attempt || 0) < 2) return fetchAIMessage(strict, styleIdx, (attempt || 0) + 1);
+    if((group === 'Consejos' || cat === 'responder') && /[?¿]/.test(a) && (attempt || 0) < 2) return fetchAIMessage(strict, styleIdx, (attempt || 0) + 1);
     // Si la IA responde en otro idioma que el de la app, reintenta una vez con instrucción más estricta
     if(!strict){
       const sp = looksSpanish(a);
