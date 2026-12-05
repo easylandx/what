@@ -274,6 +274,22 @@
 /* Créditos en colores vivos (pie y ventana de ayuda) */
 p.credits,footer.credits{background:#fff200;color:#c4005a;border:2px solid #ff2d8d;font-weight:800;font-size:1rem}
 p.credits a,footer.credits a{display:inline-block;margin-left:6px;padding:6px 16px;border-radius:999px;background:#e6006e;color:#fff;text-decoration:none;box-shadow:0 0 10px rgba(255,45,141,.7)}
+
+/* Cada categoría de mensajes con su color; la seleccionada lleva aro blanco */
+.subtabs .tab:not(.add):nth-of-type(12n+1){--pill:#ffd54a}
+.subtabs .tab:not(.add):nth-of-type(12n+2){--pill:#ff8a80}
+.subtabs .tab:not(.add):nth-of-type(12n+3){--pill:#80d8ff}
+.subtabs .tab:not(.add):nth-of-type(12n+4){--pill:#b9f6ca}
+.subtabs .tab:not(.add):nth-of-type(12n+5){--pill:#ffab91}
+.subtabs .tab:not(.add):nth-of-type(12n+6){--pill:#d1b3ff}
+.subtabs .tab:not(.add):nth-of-type(12n+7){--pill:#ff9ecf}
+.subtabs .tab:not(.add):nth-of-type(12n+8){--pill:#84ffff}
+.subtabs .tab:not(.add):nth-of-type(12n+9){--pill:#e6ff7a}
+.subtabs .tab:not(.add):nth-of-type(12n+10){--pill:#ffcc80}
+.subtabs .tab:not(.add):nth-of-type(12n+11){--pill:#a7c4ff}
+.subtabs .tab:not(.add):nth-of-type(12n+12){--pill:#7ff0c4}
+.subtabs .tab:not(.add),.subtabs .tab:not(.add):hover{background:var(--pill);border-color:var(--pill);color:#14130a;font-weight:600}
+.subtabs .tab.active:not(.add){background:var(--pill);font-weight:800;box-shadow:0 0 0 2px #0B6E6E,0 0 0 5px #fff}
 </style>
 </head>
 <body>
