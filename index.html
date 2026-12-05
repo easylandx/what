@@ -410,7 +410,7 @@ const I18N = {
     parents:'Padres', family:'Familia', couple:'Pareja', others:'Otros', reply:'Responder',
     mother:'Mamá', father:'Papá', motherFather:'Mamá y Papá', grandmother:'Abuelita', grandfather:'Abuelito', grandparents:'Abuelitos', rename:'Cambiar nombre',
     morning:'Buenos días', night:'Buenas noches', daily:'Día a día', thanks:'Agradecimiento',
-    health:'Salud y cuidados', support:'Apoyo', travel:'Viajes', fun0:'Mascotas', fun1:'Excusas', fun2:'Adivinanzas', fun3:'Prefieres', fun4:'Retos', fun5:'Premios', fun6:'Piropos', fun7:'Curiosidades', fun8:'Época', fun9:'Horóscopo', fun13:'Galleta de la suerte', fun14:'Telegrama', fun16:'Contrato', fun17:'Narrador', fun18:'Vale por', fun19:'Traductor', humor:'Humor', rhyme:'Rima', haiku:'Haiku', proverb:'Refrán', greetings:'Hola',
+    health:'Salud y cuidados', support:'Apoyo', travel:'Viajes', fun0:'Mascotas', fun1:'Excusas', fun2:'Adivinanzas', fun3:'Prefieres', fun4:'Retos', fun5:'Premios', fun6:'Piropos', fun7:'Curiosidades', fun8:'Época', fun9:'Horóscopo', fun20:'Emojis', fun13:'Galleta de la suerte', fun14:'Telegrama', fun16:'Contrato', fun17:'Narrador', fun18:'Vale por', fun19:'Traductor', humor:'Humor', rhyme:'Rima', haiku:'Haiku', proverb:'Refrán', greetings:'Hola',
     meet:'Quedar', thank:'Agradecer', quick:'Rápidas', affectionate:'Cariñosas', cheer:'Ánimo',
     singular:'Singular', plural:'Plural', person:'una persona', group:'un grupo',
     setName:'Poner nombre', changeName:'Cambiar nombre', clearName:'Volver al nombre original',
@@ -437,7 +437,7 @@ const I18N = {
  ],
  [
   "Grupos",
-  "Hola, Quedar y Agradecer (en Otros y contactos), Buenos días, Buenas noches, Día a día, Agradecimiento, Salud y cuidados, Apoyo, Viajes, Rima, Haiku, Refrán, Humor, Mascotas, Excusas, Adivinanzas, Prefieres, Retos, Premios, Piropos, Curiosidades, Época, Horóscopo, Galleta de la suerte, Telegrama, Contrato, Narrador, Vale por y Traductor. Responder tiene sus propios grupos. De Buenos días a Viajes, los ejemplos incluyen el nombre de la persona. En Adivinanzas, la solución va dentro del mismo mensaje, debajo de la pregunta. Lo que genera la IA puede tener errores: revísalo antes de enviarlo."
+  "Hola, Quedar y Agradecer (en Otros y contactos), Buenos días, Buenas noches, Día a día, Agradecimiento, Salud y cuidados, Apoyo, Viajes, Rima, Haiku, Refrán, Humor, Mascotas, Excusas, Adivinanzas, Prefieres, Retos, Premios, Piropos, Curiosidades, Época, Horóscopo, Galleta de la suerte, Telegrama, Contrato, Narrador, Vale por, Traductor y Emojis. Responder tiene sus propios grupos. De Buenos días a Viajes, los ejemplos incluyen el nombre de la persona. En Adivinanzas, la solución va dentro del mismo mensaje, debajo de la pregunta. Lo que genera la IA puede tener errores: revísalo antes de enviarlo."
  ],
  [
   "Enviar mensajes",
@@ -496,7 +496,7 @@ const I18N = {
     parents:'Parents', family:'Family', couple:'Partner', others:'Others', reply:'Replies',
     mother:'Mother', father:'Father', motherFather:'Mother & Father', grandmother:'Grandma', grandfather:'Grandpa', grandparents:'Grandparents', rename:'Change name',
     morning:'Good morning', night:'Good night', daily:'Everyday', thanks:'Thanks',
-    health:'Health & care', support:'Support', travel:'Travel', fun0:'Pets', fun1:'Excuses', fun2:'Riddles', fun3:'Would you rather', fun4:'Challenges', fun5:'Awards', fun6:'Compliments', fun7:'Fun facts', fun8:'Olden days', fun9:'Horoscope', fun13:'Fortune cookie', fun14:'Telegram', fun16:'Contract', fun17:'Narrator', fun18:'Voucher', fun19:'Translator', humor:'Humour', rhyme:'Rhyme', haiku:'Haiku', proverb:'Proverb', greetings:'Hello',
+    health:'Health & care', support:'Support', travel:'Travel', fun0:'Pets', fun1:'Excuses', fun2:'Riddles', fun3:'Would you rather', fun4:'Challenges', fun5:'Awards', fun6:'Compliments', fun7:'Fun facts', fun8:'Olden days', fun9:'Horoscope', fun20:'Emojis', fun13:'Fortune cookie', fun14:'Telegram', fun16:'Contract', fun17:'Narrator', fun18:'Voucher', fun19:'Translator', humor:'Humour', rhyme:'Rhyme', haiku:'Haiku', proverb:'Proverb', greetings:'Hello',
     meet:'Making plans', thank:'Thanking', quick:'Quick replies', affectionate:'Affectionate', cheer:'Encouragement',
     singular:'Singular', plural:'Plural', person:'one person', group:'a group',
     setName:'Set name', changeName:'Change name', clearName:'Restore original name',
@@ -523,7 +523,7 @@ const I18N = {
  ],
  [
   "Groups",
-  "Hello, Making plans and Thanking (in Others and contacts), Good morning, Good night, Everyday, Thanks, Health & care, Support, Travel, Rhyme, Haiku, Proverb, Humour, Pets, Excuses, Riddles, Would you rather, Challenges, Awards, Compliments, Fun facts, Olden days, Horoscope, Fortune cookie, Telegram, Contract, Narrator, Voucher and Translator. Replies has its own groups. From Good morning to Travel, examples include the person’s name. In Riddles, the answer is included in the same message, below the question. AI text can contain mistakes: check it before sending."
+  "Hello, Making plans and Thanking (in Others and contacts), Good morning, Good night, Everyday, Thanks, Health & care, Support, Travel, Rhyme, Haiku, Proverb, Humour, Pets, Excuses, Riddles, Would you rather, Challenges, Awards, Compliments, Fun facts, Olden days, Horoscope, Fortune cookie, Telegram, Contract, Narrator, Voucher, Translator and Emojis. Replies has its own groups. From Good morning to Travel, examples include the person’s name. In Riddles, the answer is included in the same message, below the question. AI text can contain mistakes: check it before sending."
  ],
  [
   "Sending messages",
@@ -572,7 +572,7 @@ const tr = key => (I18N[language] && I18N[language][key]) || I18N.es[key] || key
 const GROUP_KEYS = {
   'Buenos días':'morning','Buenas noches':'night','Día a día':'daily',
   'Agradecimiento':'thanks','Salud y cuidados':'health','Apoyo':'support',
-  'Viajes':'travel','Mascotas':'fun0','Excusas':'fun1','Adivinanzas':'fun2','Prefieres':'fun3','Retos':'fun4','Premios':'fun5','Piropos':'fun6','Curiosidades':'fun7','Época':'fun8','Horóscopo':'fun9','Galleta de la suerte':'fun13','Telegrama':'fun14','Contrato':'fun16','Narrador':'fun17','Vale por':'fun18','Traductor':'fun19','Humor':'humor','Rima':'rhyme','Haiku':'haiku','Refrán':'proverb','Saludos':'greetings','Quedar':'meet','Agradecer':'thank',
+  'Viajes':'travel','Mascotas':'fun0','Excusas':'fun1','Adivinanzas':'fun2','Prefieres':'fun3','Retos':'fun4','Premios':'fun5','Piropos':'fun6','Curiosidades':'fun7','Época':'fun8','Horóscopo':'fun9','Emojis':'fun20','Galleta de la suerte':'fun13','Telegrama':'fun14','Contrato':'fun16','Narrador':'fun17','Vale por':'fun18','Traductor':'fun19','Humor':'humor','Rima':'rhyme','Haiku':'haiku','Refrán':'proverb','Saludos':'greetings','Quedar':'meet','Agradecer':'thank',
   'Rápidas':'quick','Cariñosas':'affectionate','Ánimo':'cheer'
 };
 const CATEGORY_KEYS = {padres:'parents',familia:'family',mujer:'couple',amigos:'others',responder:'reply'};
@@ -2179,7 +2179,7 @@ function examplePool(c,g){
 DAILY_POOLS.es1['Viajes'] = ["¡Buen viaje! ✈️ Disfruta muchísimo", "Avísame cuando llegues 📍😊", "Que el camino sea tranquilo y bonito 🚗🌄", "Mándame fotos de todo lo que veas 📸", "Que vuelvas con mil historias para contar 🗺️✨", "¿Qué tal va el viaje? 🧳", "Disfruta cada rincón y cada sabor 🍝🌍", "Te deseo un vuelo estupendo ☁️✈️", "No te olvides del cargador y de la sonrisa 🔌😄", "Que te acompañe el buen tiempo ☀️", "¿Hacemos una escapada pronto? 🏖️", "Aprovecha para desconectar y pasarlo en grande 🌴", "Ya tengo ganas de que me lo cuentes todo ☕", "Que cada parada te regale algo especial 🎁", "Feliz estancia y buenos paseos 🚶🏙️", "Buen regreso a casa, aquí te espero 🏡❤️"];
 DAILY_POOLS.es2['Viajes'] = ["¡Buen viaje! ✈️ Disfrutad muchísimo", "Avisadme cuando lleguéis 📍😊", "Que el camino sea tranquilo y bonito 🚗🌄", "Mandadme fotos de todo lo que veáis 📸", "Que volváis con mil historias para contar 🗺️✨", "¿Qué tal va el viaje? 🧳", "Disfrutad cada rincón y cada sabor 🍝🌍", "Os deseo un vuelo estupendo ☁️✈️", "No os olvidéis del cargador y de la sonrisa 🔌😄", "Que os acompañe el buen tiempo ☀️", "¿Hacemos una escapada pronto? 🏖️", "Aprovechad para desconectar y pasarlo en grande 🌴", "Ya tengo ganas de que me lo contéis todo ☕", "Que cada parada os regale algo especial 🎁", "Feliz estancia y buenos paseos 🚶🏙️", "Buen regreso a casa, aquí os espero 🏡❤️"];
 DAILY_POOLS.en['Viajes'] = ["Have a great trip! ✈️ Enjoy every minute", "Let me know when you get there 📍😊", "May the road be calm and beautiful 🚗🌄", "Send me photos of everything you see 📸", "Come back with a thousand stories to tell 🗺️✨", "How’s the trip going? 🧳", "Enjoy every corner and every flavour 🍝🌍", "Wishing you a wonderful flight ☁️✈️", "Don’t forget your charger and your smile 🔌😄", "May the good weather follow you ☀️", "Shall we plan a getaway soon? 🏖️", "Take the chance to switch off and have a ball 🌴", "I can’t wait to hear all about it ☕", "May every stop bring you something special 🎁", "Enjoy your stay and your wanderings 🚶🏙️", "Safe journey home, I’ll be waiting 🏡❤️"];
-const FUN_GROUPS = ["Mascotas", "Excusas", "Adivinanzas", "Prefieres", "Retos", "Premios", "Piropos", "Curiosidades", "Época", "Horóscopo", "Galleta de la suerte", "Telegrama", "Contrato", "Narrador", "Vale por", "Traductor"];
+const FUN_GROUPS = ["Mascotas", "Excusas", "Adivinanzas", "Prefieres", "Retos", "Premios", "Piropos", "Curiosidades", "Época", "Horóscopo", "Galleta de la suerte", "Telegrama", "Contrato", "Narrador", "Vale por", "Traductor", "Emojis"];
 DAILY_POOLS.es1["Mascotas"] = ["Soy tu gato. El cuenco está medio vacío. Es una emergencia 🐱", "Soy tu perro. He mirado la correa 37 veces. Tú verás 🐶", "Firmado, el pez: llevo todo el día dando vueltas pensando en ti 🐟", "Soy el loro. Prometo no repetir lo que dijiste ayer. Quizá 🦜", "Habla tu gata: te dejo sentarte en mi sofá, pero solo un rato 😼", "Soy tu perro: has tardado 5 minutos y para mí han sido 3 años 🐕", "La tortuga informa: salí a saludarte el martes, ya casi llego 🐢", "Soy el hámster. He corrido 8 km en la rueda y sigo en el salón 🐹"];
 DAILY_POOLS.es2["Mascotas"] = ["Soy el gato. El cuenco está medio vacío. Hacedme caso 🐱", "Soy el perro. He mirado la correa 37 veces. Vosotros veréis 🐶", "Firmado, el pez: llevo todo el día dando vueltas pensando en vosotros 🐟", "Soy el loro. Prometo no repetir lo que dijisteis ayer. Quizá 🦜", "Habla la gata: os dejo sentaros en mi sofá, pero solo un rato 😼", "Soy el perro: habéis tardado 5 minutos y para mí han sido 3 años 🐕", "La tortuga informa: salí a saludaros el martes, ya casi llego 🐢", "Soy el hámster. He corrido 8 km en la rueda y sigo en el salón 🐹"];
 DAILY_POOLS.en["Mascotas"] = ["This is your cat. The bowl is half empty. It’s an emergency 🐱", "This is your dog. I’ve looked at the lead 37 times. Your move 🐶", "Signed, the fish: I’ve been swimming in circles thinking of you 🐟", "Parrot here. I promise not to repeat what you said yesterday. Maybe 🦜", "Your cat speaking: you may sit on my sofa, but only briefly 😼", "Dog here: you were gone 5 minutes and it felt like 3 years 🐕", "Tortoise report: I set off to greet you on Tuesday, nearly there 🐢", "Hamster here. I ran 5 miles on my wheel and I’m still in the lounge 🐹"];
@@ -2228,6 +2228,22 @@ DAILY_POOLS.en["Vale por"] = ["🎟️ Good for one long hug, no expiry date �
 DAILY_POOLS.es1["Traductor"] = ["Cuando digo «cinco minutos», quiero decir cuarenta ⏰", "Cuando digo «ya casi estoy», sigo en pijama 😅", "Cuando digo «solo una galleta», me refiero al paquete 🍪", "Cuando digo «luego lo hago», hablo del año que viene 📅", "Cuando digo «no tengo hambre», no te fíes de tus patatas 🍟", "Cuando digo «un capítulo más», nos vemos al amanecer 📺", "Cuando digo «voy de camino», estoy buscando las llaves 🔑", "Cuando digo «qué tal», quiero saberlo de verdad 💛"];
 DAILY_POOLS.es2["Traductor"] = ["Cuando digo «cinco minutos», quiero decir cuarenta ⏰", "Cuando digo «ya casi estoy», sigo en pijama 😅", "Cuando digo «solo una galleta», me refiero al paquete 🍪", "Cuando digo «luego lo hago», hablo del año que viene 📅", "Cuando digo «no tengo hambre», no te fíes de tus patatas 🍟", "Cuando digo «un capítulo más», nos vemos al amanecer 📺", "Cuando digo «voy de camino», estoy buscando las llaves 🔑", "Cuando digo «qué tal», quiero saberlo de verdad 💛"];
 DAILY_POOLS.en["Traductor"] = ["When I say “five minutes”, I mean forty ⏰", "When I say “almost ready”, I’m still in pyjamas 😅", "When I say “just one biscuit”, I mean one packet 🍪", "When I say “I’ll do it later”, I mean next year 📅", "When I say “I’m not hungry”, guard your chips 🍟", "When I say “one more episode”, see you at sunrise 📺", "When I say “on my way”, I’m looking for my keys 🔑", "When I say “how are you”, I really want to know 💛"];
+/* Emojis: ristras de 17 sin repetir, siempre con salud, dinero y amor (se crean en la app, sin IA) */
+const LUCKY = { health:['💪','🍎','🥗','🩺'], money:['💰','💵','💶','💷'], love:['❤️','💕','😍','💞'] };
+const PRETTY = ['🌸','🌺','🌻','🌷','🌹','🌼','🌈','✨','⭐','🌟','💫','☀️','🌙','🦋','🐞','🍀','🌿','🌊','🐚','🕊️','🦄','🐬','🍓','🍒','🎉','🎈','🎁','🎶','☕','🍰','🥂','💎','👑','🔆','😊','🥰','🤗','🏖️','🪷','🎀'];
+function emojiString(){
+  const shuffle = a => a.map(x => [Math.random(),x]).sort((x,y) => x[0]-y[0]).map(x => x[1]);
+  const base = [LUCKY.health, LUCKY.money, LUCKY.love].map(l => shuffle(l)[0]);
+  return shuffle(base.concat(shuffle(PRETTY).slice(0, 14))).join('');
+}
+DAILY_POOLS.es1["Emojis"] = [0,1,2,3,4,5,6,7].map(n => {
+  const pick = (l,count,step) => Array.from({length:count}, (x,i) => l[(n*step+i) % l.length]);
+  const list = pick(PRETTY,14,5);
+  list.splice(2,0,LUCKY.health[n%4]); list.splice(8,0,LUCKY.money[n%4]); list.splice(14,0,LUCKY.love[n%4]);
+  return list.join('');
+});
+DAILY_POOLS.es2["Emojis"] = DAILY_POOLS.es1["Emojis"];
+DAILY_POOLS.en["Emojis"] = DAILY_POOLS.es1["Emojis"];
 /* Adivinanzas: «pregunta ||solución». La solución se ve en la lista pero no se envía */
 const noRiddleLabel = t => String(t).replace(/^[\s"“«*]*(?:adivinanza|riddle)[\s*]*:[\s*"“«]*(¿?¡?)(\p{L})?/iu, (x,mark,first) => mark + (first || '').toUpperCase()).replace(/^([^«"“]*)[»"”]+(?=\s*(?:\|\||$))/, (x,body) => /^[\s"“«*]*(?:adivinanza|riddle)/i.test(t) ? body : x);
 /* Telegramas: todo en minúsculas menos STOP */
@@ -2350,6 +2366,7 @@ function presetRules(job){
   return rules[job.group] || '';
 }
 async function fetchPresetBatch(job){
+  if(job.group === 'Emojis') return Array.from({length:job.count}, emojiString);
   const en = job.en, n = job.count, ctl = new AbortController(), timer = setTimeout(()=>ctl.abort(), 45000);
   const system = en
     ? 'You write short, warm, positive WhatsApp messages in English. Reply with ONLY a JSON array of strings, no markdown.'
@@ -3396,7 +3413,7 @@ async function runAI(styleIdx, silent){
   clearInterval(aiTypeTimer);
   try{
     showAnswer('');
-    const raw = await fetchAIMessage(false, styleIdx);
+    const raw = group === 'Emojis' ? emojiString() : await fetchAIMessage(false, styleIdx);
     const text = group === 'Telegrama' || group === 'Adivinanzas' || raw.indexOf('||') !== -1 || /^\W*(?:soluci[oó]n|answer)\W*:/im.test(raw) ? sendable(raw) : raw.trim(), answer = '';
     // Escribe el mensaje en «Tu mensaje» letra a letra
     ta.value = ''; ta.focus();
