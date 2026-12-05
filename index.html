@@ -2171,8 +2171,10 @@ async function fetchAIMessage(strict, styleIdx){
     throw e;
   }finally{ clearTimeout(timer); }
 }
-async function runAI(styleIdx){
-  if(aiBusy) return;
+let lastHumorIdx; // último tipo de chiste elegido en el menú (undefined = aleatorio)
+async function runAI(styleIdx, silent){
+  if(aiBusy) return false;
+  let ok = false;
   aiBusy = true;
   const btn = $('aiMsg'), label = $('aiMsgText'), ta = $('composer');
   btn.classList.add('loading'); btn.disabled = true; label.textContent = tr('aiLoading');
@@ -2191,12 +2193,13 @@ async function runAI(styleIdx){
         if(i>=chars.length){ clearInterval(aiTypeTimer); done(); }
       }, 22);
     });
-    ta.value = text;
+    ta.value = text; ok = true;
   }catch(e){
-    toast(e && e.message==='timeout' ? tr('aiTimeout') : tr('aiError'));
+    if(!silent) toast(e && e.message==='timeout' ? tr('aiTimeout') : tr('aiError'));
   }finally{
     btn.classList.remove('loading'); btn.disabled = false; label.textContent = 'AI'; aiBusy = false;
   }
+  return ok;
 }
 
 /* Menú de tipos de chiste: solo cuando el grupo seleccionado es «Humor» */
@@ -2217,7 +2220,7 @@ function openAIMenu(){
   const mk = (txt, idx, cls)=>{
     const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role','menuitem'); b.textContent = txt;
     if(cls) b.className = cls;
-    b.onclick = e => { e.stopPropagation(); closeAIMenu(); runAI(idx); };
+    b.onclick = e => { e.stopPropagation(); closeAIMenu(); lastHumorIdx = idx; runAI(idx); };
     m.appendChild(b);
   };
   mk(en ? 'Random' : 'Aleatorio', undefined, 'rand');
@@ -2241,14 +2244,19 @@ $('copyBtn').onclick = async ()=>{
   try{ await navigator.clipboard.writeText(v); toast(tr('copied')); }catch(e){ toast(tr('copyFailed')); }
 };
 $('saveCustom').onclick = ()=>{ if(saveMsg($('composer').value)) renderList(); };
-$('diceBtn').onclick = ()=>{
+$('diceBtn').onclick = async ()=>{
+  if(aiBusy) return;
+  window.scrollTo({top:0,behavior:'smooth'});
+  // Mensaje al azar con IA sobre el grupo actual; en Humor, del último tipo de chiste elegido
+  const ok = await runAI(group === 'Humor' ? lastHumorIdx : undefined, true);
+  if(ok) return;
+  // Si la IA falla, se usa un mensaje guardado al azar como antes
   const pool = store.get(msgsKey(ck(), group), []).concat(presetGroups(cat)[group] || []);
-  if(!pool.length){ toast(tr('diceEmpty')); return; }
+  if(!pool.length){ toast(tr('aiError')); return; }
   const cur = $('composer').value;
   const options = pool.length > 1 ? pool.filter(m => m !== cur) : pool;
   $('composer').value = options[Math.floor(Math.random() * options.length)];
   $('composer').focus();
-  window.scrollTo({top:0,behavior:'smooth'});
 };
 $('phone').addEventListener('input', ()=> store.set(phoneKey(ck()), $('phone').value));
 
