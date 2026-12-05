@@ -1118,6 +1118,8 @@ const ck = () => cat === 'padres' ? 'padres.' + who : cat;
 const phoneKey  = c => 'zapmimo_phone_' + c;
 const groupsKey = c => 'whatpro_groups_' + c;
 const msgsKey   = (c,g) => 'whatpro_msgs_' + c + '::' + g;
+const hiddenKey = c => 'whatpro_hidden_' + c; /* grupos de ejemplo que la persona ha borrado */
+const REMOVABLE_PRESETS = ['Rima','Haiku','Refrán']; /* grupos de ejemplo que se pueden borrar */
 const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
 /* ---------- MIGRACIONES ---------- */
@@ -1401,8 +1403,13 @@ function presetGroups(c){
 }
 
 function customGroups(){ return store.get(groupsKey(ck()), []); }
-function groupNames(){ return Object.keys(presetGroups(cat)).concat(customGroups()); }
+function hiddenGroups(){ const h = store.get(hiddenKey(ck()), []); return Array.isArray(h) ? h : []; }
+function groupNames(){
+  const hid = hiddenGroups();
+  return Object.keys(presetGroups(cat)).filter(g => hid.indexOf(g) === -1).concat(customGroups());
+}
 function isCustomGroup(g){ return customGroups().indexOf(g) !== -1; }
+function isRemovablePreset(g){ return REMOVABLE_PRESETS.indexOf(g) !== -1 && hiddenGroups().indexOf(g) === -1 && Object.prototype.hasOwnProperty.call(presetGroups(cat), g); }
 
 function loadPhone(){ $('phone').value = store.get(phoneKey(ck()), ''); }
 
@@ -1411,6 +1418,13 @@ function addGroup(name){
   if(!name){ toast(tr('enterGroup')); return false; }
   if(groupNames().some(g => g.toLowerCase() === name.toLowerCase())){
     toast(tr('groupExists')); return false;
+  }
+  // Si el nombre es el de un grupo de ejemplo borrado (Rima, Haiku, Refrán), se recupera
+  const back = hiddenGroups().find(g => g.toLowerCase() === name.toLowerCase());
+  if(back){
+    store.set(hiddenKey(ck()), hiddenGroups().filter(g => g !== back));
+    group = back; ddOpen = false; render(); toast(tr('groupCreated'));
+    return true;
   }
   const key = groupsKey(ck());
   const list = customGroups().filter(g => typeof g === 'string');
@@ -1431,9 +1445,11 @@ function addGroup(name){
 }
 
 function deleteGroup(){
-  if(!isCustomGroup(group)) return;
+  const custom = isCustomGroup(group), preset = isRemovablePreset(group);
+  if(!custom && !preset) return;
   if(!confirm(language === 'en' ? tr('deleteConfirm') : '¿Borrar el grupo "' + group + '" y todos sus mensajes?')) return;
-  store.set(groupsKey(ck()), customGroups().filter(g => g !== group));
+  if(custom) store.set(groupsKey(ck()), customGroups().filter(g => g !== group));
+  else store.set(hiddenKey(ck()), hiddenGroups().concat([group]));
   store.del(msgsKey(ck(), group));
   group = groupNames()[0]; render(); toast(tr('groupDeleted'));
 }
@@ -1451,7 +1467,7 @@ function saveMsg(text){
 function removePerson(id){
   const p = personOf(id); if(!p) return;
   if(!confirm(tr('deletePersonConfirm').replace('{n}', p.name))) return;
-  const prefixes = [groupsKey(id), phoneKey(id), 'whatpro_msgs_' + id + '::'];
+  const prefixes = [groupsKey(id), hiddenKey(id), phoneKey(id), 'whatpro_msgs_' + id + '::'];
   const del = [];
   for(let i = 0; i < localStorage.length; i++){
     const k = localStorage.key(i);
@@ -1752,7 +1768,7 @@ function renderList(){
   const h = document.createElement('h2'); h.textContent = catIcon(cat) + ' ' + catName(cat) + ' · ' + displayGroup(group);
   head.appendChild(h);
   const btns = document.createElement('div'); btns.className = 'head-btns';
-  if(isCustomGroup(group)){
+  if(isCustomGroup(group) || isRemovablePreset(group)){
     const del = document.createElement('button'); del.className = 'small-del'; del.textContent = tr('deleteGroup');
     del.onclick = deleteGroup; btns.appendChild(del);
   }
