@@ -2211,7 +2211,8 @@ DAILY_POOLS.es1["Horóscopo"] = ["Los astros dicen que hoy deberías merendar do
 DAILY_POOLS.es2["Horóscopo"] = ["Los astros dicen que hoy deberíais merendar dos veces 🔮🍪", "Mercurio recomienda siesta. Quiénes sois vosotros para discutirle 😴", "Hoy vuestro número de la suerte es el de croquetas que os comáis 🥘", "La Luna avisa: alguien piensa en vosotros. Soy yo 🌙", "Júpiter prevé una llamada agradable si la hacéis vosotros 📞", "Color del día: el de lo primero limpio que encontréis 👕", "Las estrellas ven un abrazo en vuestro futuro cercano ✨🤗", "Saturno aconseja no discutir con la impresora hoy 🖨️"];
 DAILY_POOLS.en["Horóscopo"] = ["The stars say you should have two snacks today 🔮🍪", "Mercury recommends a nap. Who are you to argue 😴", "Your lucky number today is however many biscuits you eat 🍪", "The Moon reports someone is thinking of you. It’s me 🌙", "Jupiter foresees a lovely phone call if you make it 📞", "Colour of the day: whatever clean thing you find first 👕", "The stars see a hug in your near future ✨🤗", "Saturn advises not arguing with the printer today 🖨️"];
 /* Adivinanzas: «pregunta ||solución». La solución se ve en la lista pero no se envía */
-const sendable = m => String(m).split('||')[0].trim();
+const noRiddleLabel = t => String(t).replace(/^[\s"“«*]*(?:adivinanza|riddle)[\s*]*:[\s*"“«]*(¿?¡?)(\p{L})?/iu, (x,mark,first) => mark + (first || '').toUpperCase()).replace(/^([^«"“]*)[»"”]+(?=\s*(?:\|\||$))/, (x,body) => /^[\s"“«*]*(?:adivinanza|riddle)/i.test(t) ? body : x);
+const sendable = m => noRiddleLabel(String(m).split('||')[0]).trim();
 /* Pone el nombre de la persona seleccionada (todos los grupos diarios menos Humor).
    Se aplica al mostrar, así un cambio de nombre se refleja también en ejemplos renovados. */
 const NAMED_GROUPS = ['Buenos días','Buenas noches','Día a día','Agradecimiento','Salud y cuidados','Apoyo','Viajes'];
@@ -2301,7 +2302,7 @@ function presetRules(job){
     'Humor': en ? 'Each one is a short, family-friendly joke.' : 'Cada uno es un chiste corto y para todos los públicos.',
     'Mascotas': en ? 'Each one is a funny message written as if by a pet.' : 'Cada uno es un mensaje gracioso escrito como si fuera una mascota.',
     'Excusas': en ? 'Each one is an absurd, harmless excuse.' : 'Cada uno es una excusa absurda e inofensiva.',
-    'Adivinanzas': en ? 'Each string is "riddle ||answer", with a correct answer.' : 'Cada cadena es «adivinanza ||solución», con la solución correcta.',
+    'Adivinanzas': en ? 'Each string is "riddle ||answer", with a correct answer. Never start with the label "Riddle:".' : 'Cada cadena es «pregunta ||solución», con la solución correcta. No empieces nunca con la etiqueta «Adivinanza:».',
     'Prefieres': en ? 'Each one is a "Would you rather" question.' : 'Cada uno es una pregunta «¿Qué prefieres?».',
     'Retos': en ? 'Each one is a safe, easy, fun challenge.' : 'Cada uno es un reto divertido, fácil y sin riesgos.',
     'Premios': en ? 'Each one awards the recipient an absurd, kind prize.' : 'Cada uno concede un premio absurdo y cariñoso.',
@@ -2694,7 +2695,7 @@ function renderTabs(){
 
 function addMsg(container, text, mine, idx, exPos){
   const answer = mine ? '' : (text.split('||')[1] || '').trim();
-  if(!mine) text = sendable(text);
+  text = mine ? noRiddleLabel(text) : sendable(text);
   rememberRiddle(text, answer);
   const row = document.createElement('div'); row.className = 'msg' + (mine ? ' mine' : '');
   const t = document.createElement('div'); t.className = 'txt'; t.textContent = text;
@@ -3360,7 +3361,7 @@ async function runAI(styleIdx, silent){
   clearInterval(aiTypeTimer);
   try{
     showAnswer('');
-    const parts = String(await fetchAIMessage(false, styleIdx)).split('||');
+    const parts = noRiddleLabel(await fetchAIMessage(false, styleIdx)).split('||');
     const text = parts[0].trim(), answer = (parts[1] || '').trim();
     // Escribe el mensaje en «Tu mensaje» letra a letra
     ta.value = ''; ta.focus();
