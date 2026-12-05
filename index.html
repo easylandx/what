@@ -251,6 +251,8 @@
 .ex-btn:disabled{opacity:.6;cursor:wait}
 .msg .txt{white-space:pre-line}
 .msg .answer{display:block;margin-top:4px;opacity:.7}
+.credits{text-align:center;margin:18px auto 8px;padding:10px 14px;background:#fff3cf;color:#4a3200;border-radius:14px;font-weight:600}
+.credits a{color:#7a4b00;font-weight:800;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -305,7 +307,7 @@
 
   <section class="panel">
     <h2 id="composerTitle">✍️ Tu mensaje</h2>
-    <textarea id="composer" placeholder="Toca un mensaje de la lista o escribe el tuyo…"></textarea>
+    <textarea id="composer" placeholder="Pulsa AI para crear un mensaje, toca uno de la lista o escribe el tuyo…"></textarea>
     <div class="row">
       <input id="phone" type="tel" inputmode="numeric" placeholder="Número con código de país (opcional) · ej. 34600111222">
     </div>
@@ -324,6 +326,7 @@
   </section>
 
   <section class="panel" id="list"></section>
+  <footer class="credits" id="credits"></footer>
 </main>
 <div hidden aria-hidden="true">
   <button class="btn btn-line" id="importContacts" type="button">＋ Importar</button>
@@ -375,7 +378,7 @@ const EMO = '🍀🌹🥰🌹🍀';
 const I18N = {
   es: {
     shareLabel:'Compartir por WhatsApp', shareText:'¡Te recomiendo What! 💕 Mensajes preparados para compartir cariño, saludos y buenos momentos con un toque: https://easylandx.github.io/what/', install:'＋ Instalar app', iosHelp:'Para instalar: toca Compartir ⎋ → «Añadir a pantalla de inicio».', composerTitle:'✍️ Tu mensaje',
-    composerPlaceholder:'Toca un mensaje de la lista o escribe el tuyo…',
+    composerPlaceholder:'Pulsa AI para crear un mensaje, toca uno de la lista o escribe el tuyo…',
     phonePlaceholder:'Número con código de país (opcional) · ej. 34600111222',
     send:'Enviar', aiLoading:'Escribiendo…', aiError:'No se pudo generar el mensaje. Inténtalo de nuevo.', aiTimeout:'La IA tarda demasiado. Inténtalo de nuevo.', saveMine:'＋ Guardar como mío', copy:'Copiar',
     categories:'Categorías', groups:'Grupos', newGroup:'＋ Nuevo',
@@ -388,7 +391,7 @@ const I18N = {
     hintDesktop:'En el ordenador se abre directamente WhatsApp Web. Sin número, eliges el contacto allí. WhatsApp siempre pide pulsar Enviar tú mismo.',
     noMessage:'Escribe o elige un mensaje primero', opening:'Abriendo el chat… pulsa Enviar ➤',
     chooseContact:'Elige el contacto en WhatsApp y pulsa Enviar ➤',
-    nothingCopy:'Nada que copiar', diceTitle:'Elegir un mensaje al azar', diceEmpty:'Este grupo no tiene mensajes', copied:'Mensaje copiado ✅', copyFailed:'No se pudo copiar',
+    nothingCopy:'Nada que copiar', diceTitle:'Poner un mensaje al azar en el cuadro', diceEmpty:'Este grupo no tiene mensajes', copied:'Mensaje copiado ✅', copyFailed:'No se pudo copiar',
     saved:'Guardado arriba en', groupCreated:'Grupo creado ✅', groupDeleted:'Grupo borrado',
     groupExists:'Ya existe un grupo con ese nombre', enterGroup:'Escribe un nombre para el grupo',
     storageError:'No se pudo guardar. Comprueba el almacenamiento del navegador.',
@@ -405,16 +408,55 @@ const I18N = {
     savePrompt:'Escribe un mensaje primero', deleteConfirm:'¿Borrar este grupo y todos sus mensajes?',
     importButton:'＋ Importar', resetButton:'Borrar todo', dropFile:'Selecciona o suelta aquí', selectAll:'Seleccionar todos', importTitle:'Importar contactos', importIntro:'Selecciona un archivo VCF, CSV o JSON. Los datos se procesan únicamente en este dispositivo.', prefixLabel:'Prefijo del país para números sin prefijo', importCancel:'Cancelar', importDo:'Importar seleccionados', chooseFile:'Selecciona un archivo para ver los contactos.', noContacts:'No se encontraron contactos con nombre y teléfono.', foundContacts:'Contactos encontrados: {n}. Revisa cuáles quieres añadir.', importedCount:'Contactos añadidos: {n}. Omitidos por duplicados: {d}.', resetConfirm:'¿Borrar todos los datos de What en este navegador? Se eliminarán personas, números, mensajes propios, grupos y preferencias. Esta acción no se puede deshacer.', resetDone:'What se ha restablecido. Recargando…', importHelp:'Importa una agenda en formato VCF, CSV o JSON. What crea una pastilla por contacto y guarda su número para abrir el chat de WhatsApp. Puedes revisar y desmarcar contactos antes de importar. Los datos se procesan localmente y no se envían a ningún servidor.',
     helpLabel:'Ayuda', helpTitle:'Ayuda · Cómo funciona What', helpClose:'Cerrar', helpItems:[
-      ['¿Qué es What?','Mensajes de cariño, saludos y buenos momentos listos para compartir por WhatsApp.'],
-      ['Cómo se usa','1) Elige una persona o categoría. 2) Selecciona un grupo de mensajes. 3) Toca un mensaje para editarlo o pulsa ➤ para abrirlo directamente en WhatsApp.'],
-      ['Enviar mensajes','Puedes escribir un número con código de país (ej. 34600111222) para abrir directamente ese chat. Cada pastilla recuerda su propio número. Sin número, eliges el contacto en WhatsApp. El botón «Enviar» permite revisar y editar el texto antes de enviarlo. También puedes copiarlo para usarlo donde quieras.'],
-      ['Personas y categorías','Padres: Mamá, Papá, Abuelitos… Puedes cambiar los nombres. Familia y Pareja: personaliza cada pastilla con el nombre que quieras. Otros: mensajes para cualquier persona, en singular o plural. Responder: respuestas rápidas. Pulsa + para añadir personas. Cada una tendrá sus propios mensajes, grupos y número. Puedes cambiar el nombre, alternar entre singular y plural o borrar la pastilla.'],
-      ['Personalizar y ordenar','Arrastra las pastillas para cambiar su orden. En ordenador, usa el ratón; en móvil, mantenlas pulsadas. También puedes usar Alt + ← / →. El orden se guarda automáticamente. «＋ Guardar como mío» guarda el texto del cuadro. Pulsa + junto al título para añadir un mensaje o «＋ Nuevo» para crear un grupo. Tus creaciones aparecen primero con una franja dorada. Pulsa ✕ para borrarlas.'],
-      ['Idioma, compartir e instalar','La bandera cambia entre español e inglés. El icono de compartir permite enviar What por WhatsApp. Si aparece «Instalar app», puedes instalarla en tu dispositivo. En iPhone: Compartir → Añadir a pantalla de inicio.'],
-      ['Importar y resetear','Puedes importar contactos desde archivos VCF, CSV o JSON. Revisa la lista antes de añadirlos. Con «⇩ Exportar» descargas tus contactos con teléfono en un archivo VCF, que puedes abrir en tu agenda o volver a importar en What; la copia completa (JSON) incluye también mensajes, grupos, favoritos y orden, y se restaura desde «＋ Importar». El botón «Borrar y resetear todo» elimina los datos de What guardados en este navegador.'] ,
-      ['Buscar y favoritos','Cuando importas muchos contactos aparece un buscador sobre las pastillas: escribe parte del nombre o del número y se filtran al instante. Para marcar un favorito, abre el menú ▾ de su pastilla y elige «Marcar como favorito»; el botón ⭐ junto al buscador muestra solo tus favoritos. Los filtros solo cambian lo que ves: tus datos y el orden se mantienen.'],
-      ['Tus datos','Todo se guarda únicamente en este dispositivo y navegador: personas, mensajes, números y orden. No se envía a ningún servidor ni se sincroniza entre móvil y ordenador.']
-    ],
+ [
+  "¿Qué es What?",
+  "Mensajes de cariño, saludos y buenos momentos listos para compartir por WhatsApp."
+ ],
+ [
+  "Cómo se usa",
+  "1) Elige una persona o categoría. 2) Elige un grupo. 3) Pulsa AI para crear un mensaje nuevo, toca uno de la lista para editarlo o escribe el tuyo. 4) Pulsa «Enviar»."
+ ],
+ [
+  "Botones del mensaje",
+  "AI: escribe un mensaje nuevo para la persona y el grupo elegidos; en Humor y Rima abre un menú para elegir el tipo de chiste o el número de versos. Enviar: abre WhatsApp con el texto. ＋ Guardar como mío: guarda el texto en el grupo. 🎲: pone un mensaje al azar en el cuadro. Copiar: copia el texto."
+ ],
+ [
+  "Ejemplos de la lista",
+  "Toca un ejemplo para editarlo o pulsa «Enviar ➤». ✕ lo quita. 🔄 Renovar pide ejemplos nuevos a la IA (necesita internet). ↺ Restaurar recupera los originales y aparece cuando has quitado o renovado alguno. Tus mensajes guardados no cambian."
+ ],
+ [
+  "Grupos",
+  "Hola, Quedar y Agradecer (en Otros y contactos), Buenos días, Buenas noches, Día a día, Agradecimiento, Salud y cuidados, Apoyo, Viajes, Rima, Haiku, Refrán, Humor, Mascotas, Excusas, Adivinanzas, Prefieres, Retos, Premios, Piropos, Curiosidades, Época y Horóscopo. Responder tiene sus propios grupos. De Buenos días a Viajes, los ejemplos incluyen el nombre de la persona. En Adivinanzas, la solución se ve en la lista pero no se envía. Lo que genera la IA puede tener errores: revísalo antes de enviarlo."
+ ],
+ [
+  "Enviar mensajes",
+  "Puedes escribir un número con código de país (ej. 34600111222) para abrir directamente ese chat. Cada pastilla recuerda su propio número. Sin número, eliges el contacto en WhatsApp. El botón «Enviar» permite revisar y editar el texto antes de enviarlo. También puedes copiarlo para usarlo donde quieras."
+ ],
+ [
+  "Personas y categorías",
+  "Padres: Mamá, Papá, Abuelitos… Puedes cambiar los nombres. Familia y Pareja: personaliza cada pastilla con el nombre que quieras. Otros: mensajes para cualquier persona, en singular o plural. Responder: respuestas rápidas. Pulsa + para añadir personas. Cada una tendrá sus propios mensajes, grupos y número. Puedes cambiar el nombre, alternar entre singular y plural o borrar la pastilla."
+ ],
+ [
+  "Personalizar y ordenar",
+  "Arrastra las pastillas para cambiar su orden. En ordenador, usa el ratón; en móvil, mantenlas pulsadas. También puedes usar Alt + ← / →. El orden se guarda automáticamente. Pulsa + junto al título para añadir un mensaje o «＋ Nuevo» para crear un grupo. Tus mensajes aparecen primero con una franja dorada; pulsa ✕ para borrarlos. «🗑 Borrar grupo» elimina los grupos que has creado y también Rima, Haiku y Refrán."
+ ],
+ [
+  "Idioma, compartir e instalar",
+  "La bandera cambia entre español e inglés. El icono de compartir permite enviar What por WhatsApp. Si aparece «Instalar app», puedes instalarla en tu dispositivo. En iPhone: Compartir → Añadir a pantalla de inicio."
+ ],
+ [
+  "Importar y resetear",
+  "Puedes importar contactos desde archivos VCF, CSV o JSON. Revisa la lista antes de añadirlos. Con «⇩ Exportar» descargas tus contactos con teléfono en un archivo VCF, que puedes abrir en tu agenda o volver a importar en What; la copia completa (JSON) incluye también mensajes, grupos, favoritos y orden, y se restaura desde «＋ Importar». El botón «Borrar y resetear todo» elimina los datos de What guardados en este navegador."
+ ],
+ [
+  "Buscar y favoritos",
+  "Cuando importas muchos contactos aparece un buscador sobre las pastillas: escribe parte del nombre o del número y se filtran al instante. Para marcar un favorito, abre el menú ▾ de su pastilla y elige «Marcar como favorito»; el botón ⭐ junto al buscador muestra solo tus favoritos. Los filtros solo cambian lo que ves: tus datos y el orden se mantienen."
+ ],
+ [
+  "Tus datos",
+  "Personas, mensajes, números y orden se guardan en este dispositivo y navegador; no se sincronizan entre móvil y ordenador. Al usar AI, 🎲 o 🔄 Renovar se envían por internet a un servicio de IA (Pollinations) el grupo, el destinatario (que puede incluir su nombre) y, al renovar, los ejemplos actuales. Los números de teléfono no se envían a la IA."
+ ]
+],
     reorderTitle:'Mantén pulsado y arrastra para cambiar el orden', reorderHint:'Puedes cambiar el orden de las pastillas de arriba arrastrándolas (en el móvil, mantén pulsada una y arrástrala).', addPerson:'Añadir persona', personNamePh:'Nombre (ej. Laura, Los vecinos…)', add:'Añadir', personAdded:'Persona añadida ✅', personDeleted:'Persona borrada', enterPerson:'Escribe un nombre', personExists:'Ya tienes a alguien con ese nombre', deletePerson:'Borrar persona', deletePersonConfirm:'¿Borrar a «{n}» con todos sus mensajes y su número?',
     exportTitle:'Exportar', exportVcfT:'Contactos (VCF)', exportVcfD:'Nombres y teléfonos, para abrirlos en la agenda del móvil.', exportJsonT:'Copia completa (JSON)', exportJsonD:'Todo What: contactos, mensajes propios, grupos, favoritos y orden. Se restaura desde «Importar».', exportBackupDone:'Copia completa guardada ✅', exportBackupNone:'Todavía no hay datos que guardar', restoreFound:'Copia completa de What detectada ({d}, {n} datos). Al restaurarla se sustituirán los datos actuales.', restoreButton:'Restaurar copia', restoreConfirm:'¿Restaurar esta copia? Se sustituirán todos los datos actuales de What en este navegador.', restoreDone:'Copia restaurada. Recargando…', restoreBad:'Este archivo no es una copia válida de What.',
     exportButton:'⇩ Exportar', exportDone:'Contactos exportados: {n}', exportNone:'No hay contactos con teléfono para exportar',
@@ -422,7 +464,7 @@ const I18N = {
   },
   en: {
     shareLabel:'Share on WhatsApp', shareText:'I recommend What! 💕 Ready-made messages to share love, greetings and good moments with one tap: https://easylandx.github.io/what/', install:'＋ Install app', iosHelp:'To install: tap Share ⎋ → “Add to Home Screen”.', composerTitle:'✍️ Your message',
-    composerPlaceholder:'Choose a message from the list or write your own…',
+    composerPlaceholder:'Press AI to create a message, tap one from the list or write your own…',
     phonePlaceholder:'Phone number with country code (optional) · e.g. 447700900123',
     send:'Send', aiLoading:'Writing…', aiError:'Could not generate the message. Please try again.', aiTimeout:'The AI is taking too long. Please try again.', saveMine:'＋ Save as my message', copy:'Copy',
     categories:'Categories', groups:'Groups', newGroup:'＋ New',
@@ -435,7 +477,7 @@ const I18N = {
     hintDesktop:'On your computer, WhatsApp Web opens directly. Without a number, choose the contact there. WhatsApp always asks you to press Send yourself.',
     noMessage:'Write or choose a message first', opening:'Opening chat… press Send ➤',
     chooseContact:'Choose the contact in WhatsApp and press Send ➤',
-    nothingCopy:'Nothing to copy', diceTitle:'Pick a random message', diceEmpty:'This group has no messages', copied:'Message copied ✅', copyFailed:'Could not copy',
+    nothingCopy:'Nothing to copy', diceTitle:'Put a random message in the box', diceEmpty:'This group has no messages', copied:'Message copied ✅', copyFailed:'Could not copy',
     saved:'Saved at the top of', groupCreated:'Group created ✅', groupDeleted:'Group deleted',
     groupExists:'A group with that name already exists', enterGroup:'Enter a name for the group',
     storageError:'Could not save. Check your browser storage.',
@@ -452,16 +494,55 @@ const I18N = {
     savePrompt:'Write a message first', deleteConfirm:'Delete this group and all its messages?',
     importButton:'＋ Import', resetButton:'Delete all', dropFile:'Select or drop here', selectAll:'Select all', importTitle:'Import contacts', importIntro:'Choose a VCF, CSV or JSON file. Your data is processed only on this device.', prefixLabel:'Country code for numbers without one', importCancel:'Cancel', importDo:'Import selected', chooseFile:'Choose a file to preview its contacts.', noContacts:'No contacts with both a name and phone number were found.', foundContacts:'Contacts found: {n}. Review which ones you want to add.', importedCount:'Contacts added: {n}. Skipped as duplicates: {d}.', resetConfirm:'Delete all What data in this browser? People, phone numbers, custom messages, groups and preferences will be erased. This cannot be undone.', resetDone:'What has been reset. Reloading…', importHelp:'Import a contact list in VCF, CSV or JSON format. What creates one pill per contact and saves the number to open their WhatsApp chat. Review the list and uncheck contacts before importing. Data is processed locally and never sent to a server.',
     helpLabel:'Help', helpTitle:'Help · How What works', helpClose:'Close', helpItems:[
-      ['What is What?','Ready-to-share messages for WhatsApp: a little affection, greetings and good moments.'],
-      ['How to use it','1) Choose a person or category. 2) Select a message group. 3) Tap a message to edit it, or press ➤ to open it directly in WhatsApp.'],
-      ['Sending messages','Enter a phone number with its country code (e.g. 447700900123) to open that chat directly. Each pill remembers its own number. Without a number, choose the contact in WhatsApp. “Send” lets you review and edit the text before sending. You can also copy it to use anywhere.'],
-      ['People and categories','Parents: Mother, Father, Grandparents… You can rename them. Family and Partner: give each pill any name you like. Others: messages for anyone, singular or plural. Replies: quick responses. Press + to add people. Each person has their own messages, groups and phone number. You can rename a pill, switch between singular and plural, or delete it.'],
-      ['Customise and organise','Drag the pills to change their order. On a computer, use the mouse; on a phone, press and hold. You can also use Alt + ← / →. The order is saved automatically. “＋ Save as my message” saves the text in the message box. Press + beside the list title to add a message, or “＋ New” to create a group. Your creations appear first with a gold stripe. Press ✕ to delete them.'],
-      ['Language, sharing and installation','The flag switches between English and Spanish. The share icon lets you send What via WhatsApp. If “Install app” appears, you can install it on your device. On iPhone: Share → Add to Home Screen.'],
-      ['Import and reset','Import contacts from VCF, CSV or JSON files and review the list before adding them. “⇩ Export” downloads your contacts with a phone number as a VCF file you can open in your address book or import back into What; the full backup (JSON) also includes messages, groups, favourites and order, and is restored from “＋ Import”. The “Delete and reset everything” button erases What data saved in this browser.'],
-      ['Search and favourites','When you import lots of contacts, a search box appears above the pills: type part of a name or number and they filter instantly. To mark a favourite, open the pill’s ▾ menu and choose “Mark as favourite”; the ⭐ button beside the search shows only your favourites. Filters only change what you see: your data and order stay as they are.'],
-      ['Your data','Everything is saved only on this device and browser: people, messages, numbers and order. Nothing is sent to a server or synced between your phone and computer.']
-    ],
+ [
+  "What is What?",
+  "Ready-to-share messages for WhatsApp: a little affection, greetings and good moments."
+ ],
+ [
+  "How to use it",
+  "1) Choose a person or category. 2) Choose a group. 3) Press AI to create a new message, tap one from the list to edit it, or write your own. 4) Press “Send”."
+ ],
+ [
+  "Message buttons",
+  "AI: writes a new message for the chosen person and group; in Humour and Rhyme it opens a menu to pick the joke type or number of lines. Send: opens WhatsApp with the text. ＋ Save as my message: saves the text in the group. 🎲: puts a random message in the box. Copy: copies the text."
+ ],
+ [
+  "List examples",
+  "Tap an example to edit it or press “Send ➤”. ✕ removes it. 🔄 Renew asks the AI for new examples (needs internet). ↺ Restore brings back the originals and appears once you have removed or renewed any. Your saved messages do not change."
+ ],
+ [
+  "Groups",
+  "Hello, Making plans and Thanking (in Others and contacts), Good morning, Good night, Everyday, Thanks, Health & care, Support, Travel, Rhyme, Haiku, Proverb, Humour, Pets, Excuses, Riddles, Would you rather, Challenges, Awards, Compliments, Fun facts, Olden days and Horoscope. Replies has its own groups. From Good morning to Travel, examples include the person’s name. In Riddles, the answer shows in the list but is not sent. AI text can contain mistakes: check it before sending."
+ ],
+ [
+  "Sending messages",
+  "Enter a phone number with its country code (e.g. 447700900123) to open that chat directly. Each pill remembers its own number. Without a number, choose the contact in WhatsApp. “Send” lets you review and edit the text before sending. You can also copy it to use anywhere."
+ ],
+ [
+  "People and categories",
+  "Parents: Mother, Father, Grandparents… You can rename them. Family and Partner: give each pill any name you like. Others: messages for anyone, singular or plural. Replies: quick responses. Press + to add people. Each person has their own messages, groups and phone number. You can rename a pill, switch between singular and plural, or delete it."
+ ],
+ [
+  "Customise and organise",
+  "Drag the pills to change their order. On a computer, use the mouse; on a phone, press and hold. You can also use Alt + ← / →. The order is saved automatically. Press + beside the list title to add a message, or “＋ New” to create a group. Your messages appear first with a gold stripe; press ✕ to delete them. “🗑 Delete group” removes groups you created, and also Rhyme, Haiku and Proverb."
+ ],
+ [
+  "Language, sharing and installation",
+  "The flag switches between English and Spanish. The share icon lets you send What via WhatsApp. If “Install app” appears, you can install it on your device. On iPhone: Share → Add to Home Screen."
+ ],
+ [
+  "Import and reset",
+  "Import contacts from VCF, CSV or JSON files and review the list before adding them. “⇩ Export” downloads your contacts with a phone number as a VCF file you can open in your address book or import back into What; the full backup (JSON) also includes messages, groups, favourites and order, and is restored from “＋ Import”. The “Delete and reset everything” button erases What data saved in this browser."
+ ],
+ [
+  "Search and favourites",
+  "When you import lots of contacts, a search box appears above the pills: type part of a name or number and they filter instantly. To mark a favourite, open the pill’s ▾ menu and choose “Mark as favourite”; the ⭐ button beside the search shows only your favourites. Filters only change what you see: your data and order stay as they are."
+ ],
+ [
+  "Your data",
+  "People, messages, numbers and order are saved on this device and browser; they are not synced between phone and computer. When you use AI, 🎲 or 🔄 Renew, the group, the recipient (which may include their name) and, when renewing, the current examples are sent over the internet to an AI service (Pollinations). Phone numbers are not sent to the AI."
+ ]
+],
     reorderTitle:'Press and hold, then drag to reorder', reorderHint:'You can reorder the pills at the top by dragging them (on a phone, press and hold one, then drag).', addPerson:'Add person', personNamePh:'Name (e.g. Laura, The neighbours…)', add:'Add', personAdded:'Person added ✅', personDeleted:'Person deleted', enterPerson:'Enter a name', personExists:'You already have someone with that name', deletePerson:'Delete person', deletePersonConfirm:'Delete “{n}” with all their messages and number?',
     exportTitle:'Export', exportVcfT:'Contacts (VCF)', exportVcfD:'Names and phone numbers, to open in your phone’s address book.', exportJsonT:'Full backup (JSON)', exportJsonD:'All of What: contacts, your own messages, groups, favourites and order. Restore it from “Import”.', exportBackupDone:'Full backup saved ✅', exportBackupNone:'There is no data to save yet', restoreFound:'Full What backup detected ({d}, {n} items). Restoring it replaces the current data.', restoreButton:'Restore backup', restoreConfirm:'Restore this backup? All current What data in this browser will be replaced.', restoreDone:'Backup restored. Reloading…', restoreBad:'This file is not a valid What backup.',
     exportButton:'⇩ Export', exportDone:'Contacts exported: {n}', exportNone:'There are no contacts with a phone number to export',
@@ -507,6 +588,10 @@ function updateLanguage(){
   $('saveCustom').textContent = tr('saveMine');
   $('copyBtn').textContent = tr('copy');
   $('diceBtn').title = tr('diceTitle'); $('diceBtn').setAttribute('aria-label', tr('diceTitle'));
+  $('aiMsg').title = en ? 'Create a new message with AI' : 'Crear un mensaje nuevo con IA';
+  $('sendMain').title = en ? 'Open WhatsApp with this message' : 'Abrir WhatsApp con este mensaje';
+  $('saveCustom').title = en ? 'Save this text in the current group' : 'Guardar este texto en el grupo actual';
+  $('copyBtn').title = en ? 'Copy the message' : 'Copiar el mensaje';
   $('importContacts').textContent = tr('importButton'); $('exportContacts').textContent = tr('exportButton');
   $('exportTitle').textContent = tr('exportTitle'); $('exportClose').setAttribute('aria-label', tr('helpClose'));
   $('exportVcfT').textContent = tr('exportVcfT'); $('exportVcfD').textContent = tr('exportVcfD');
@@ -2556,6 +2641,7 @@ function addMsg(container, text, mine, idx, exPos){
   t.title = tr('tapEdit');
   t.onclick = ()=>{ $('composer').value = text; $('composer').focus(); window.scrollTo({top:0,behavior:'smooth'}); };
   const go = document.createElement('button'); go.className = 'go'; go.textContent = language === 'en' ? 'Send ➤' : 'Enviar ➤';
+  go.title = language === 'en' ? 'Open in WhatsApp' : 'Abrir en WhatsApp';
   go.onclick = ()=> sendWhatsApp(text);
   if(answer){
     const a = document.createElement('small'); a.className = 'answer';
@@ -2571,7 +2657,7 @@ function addMsg(container, text, mine, idx, exPos){
     row.appendChild(d);
   } else {
     const d = document.createElement('button'); d.className='del'; d.textContent='✕';
-    d.title = tr('delete'); d.setAttribute('aria-label', tr('delete'));
+    d.title = language === 'en' ? 'Remove this example' : 'Quitar este ejemplo'; d.setAttribute('aria-label', tr('delete'));
     const g = group; d.onclick = ()=> deletePreset(g, exPos);
     row.appendChild(d);
   }
@@ -2588,6 +2674,7 @@ function renderList(){
   const btns = document.createElement('div'); btns.className = 'head-btns';
   if(isCustomGroup(group) || isRemovablePreset(group)){
     const del = document.createElement('button'); del.className = 'small-del'; del.textContent = tr('deleteGroup');
+    del.title = language === 'en' ? 'Delete this group and its messages' : 'Borrar este grupo y sus mensajes';
     del.onclick = deleteGroup; btns.appendChild(del);
   }
   const plus = document.createElement('button'); plus.className = 'plus'; plus.textContent = '+';
@@ -2616,12 +2703,13 @@ function renderList(){
     const label = document.createElement('span'); label.textContent = en ? 'Examples' : 'Ejemplos';
     const rnd = document.createElement('button'); rnd.type = 'button'; rnd.className = 'ex-btn'; rnd.id = 'exRandom';
     rnd.textContent = renewing ? (en ? '⏳ Renewing…' : '⏳ Renovando…') : (en ? '🔄 Renew' : '🔄 Renovar');
-    rnd.title = en ? 'Renew all the examples' : 'Renovar todos los ejemplos';
+    rnd.title = en ? 'Get new examples with AI' : 'Pedir ejemplos nuevos a la IA';
     rnd.disabled = renewing; rnd.onclick = renewPresets;
     bar.append(label, rnd);
     if(listOf(setKey(ck(), g)) || (listOf(offKey(ck(), g)) || []).length){
       const rs = document.createElement('button'); rs.type = 'button'; rs.className = 'ex-btn'; rs.id = 'exRestore';
       rs.textContent = en ? '↺ Restore' : '↺ Restaurar';
+      rs.title = en ? 'Bring back the original examples' : 'Recuperar los ejemplos originales';
       rs.onclick = ()=>{ clearExampleState(ck(), g); renderList(); };
       bar.appendChild(rs);
     }
@@ -2751,6 +2839,8 @@ function enableReorder(cats){
 $('cats').addEventListener('click', e => { if(tabDragged){ e.stopPropagation(); e.preventDefault(); } }, true);
 
 /* ---------- AYUDA ---------- */
+const CREDITS = () => (language === 'en' ? 'Created by ' : 'Creado por ')
+  + '<a href="https://easylandx.github.io/" target="_blank" rel="noopener">EasyLandX</a>';
 function renderHelp(){
   $('helpTop').setAttribute('aria-label', tr('helpLabel')); $('helpTop').title = tr('helpLabel');
   $('helpTitle').textContent = tr('helpTitle');
@@ -2761,6 +2851,9 @@ function renderHelp(){
     const p = document.createElement('p'); p.textContent = it[1];
     body.append(h, p);
   });
+  const cr = document.createElement('p'); cr.className = 'credits'; cr.innerHTML = CREDITS();
+  body.appendChild(cr);
+  $('credits').innerHTML = CREDITS();
 }
 let helpFrom = null;
 function openHelp(){
