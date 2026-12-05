@@ -1287,7 +1287,7 @@ const RELATIVES = [
 ];
 /* null = sin pariente elegido (se usa el singular/plural de «Otros» como antes) */
 let famPlStored = store_get('whatpro_familia_pl', null);
-const famPlural = () => (fam && typeof famPlStored === 'boolean') ? famPlStored : num === 'plur';
+const famPlural = () => !fam ? true : (typeof famPlStored === 'boolean' ? famPlStored : num === 'plur'); /* «Familia» sin nombre = plural */
 /* menú de Familia: «Familia» arriba y los parientes en grupos desplegables */
 const REL_GROUPS = [['Hermanos','Siblings'],['Hijos','Children'],['Nietos','Grandchildren'],['Tíos','Uncles & aunts'],['Sobrinos','Nephews & nieces'],['Primos','Cousins']];
 let famOpen = -2; /* -2 = abrir el grupo del pariente elegido; -1 = todos cerrados */
