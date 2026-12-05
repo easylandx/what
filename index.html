@@ -266,7 +266,8 @@
 .row.composer-actions .btn{padding:9px 10px;font-size:.9rem;line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center}
 .row.composer-actions .ai-wrap{flex:0 0 auto;display:flex;min-width:52px}
 .row.composer-actions .btn-wa{flex:1 1 0;min-width:0}
-.row.composer-actions #saveCustom{flex:1.6 1 0;min-width:0}
+.row.composer-actions #saveCustom{flex:1 1 0;min-width:0;white-space:nowrap}
+@media(max-width:340px){.panel .row.composer-actions{gap:3px}.row.composer-actions .btn{padding-left:2px;padding-right:2px;font-size:.7rem}.row.composer-actions .ai-wrap{min-width:30px}.row.composer-actions #diceBtn{width:26px}.row.composer-actions #copyBtn{padding-left:4px;padding-right:4px}.row.composer-actions #saveCustom{flex:1.5 1 0}}
 .row.composer-actions #diceBtn,.row.composer-actions #copyBtn{flex:0 0 auto}
 @media(max-width:480px){.row.composer-actions{gap:4px}.row.composer-actions .btn{padding:8px 6px;font-size:.78rem}.row.composer-actions .ai-wrap{min-width:44px}}
 </style>
@@ -334,7 +335,7 @@
         <div class="ai-menu" id="aiMenu" role="menu" hidden></div>
       </div>
       <button class="btn btn-wa" id="sendMain">Enviar</button>
-      <button class="btn btn-gold" id="saveCustom">＋ Guardar como mío</button>
+      <button class="btn btn-gold" id="saveCustom">＋ Guardar</button>
       <button class="btn btn-line" id="diceBtn" type="button" title="Elegir un mensaje al azar" aria-label="Elegir un mensaje al azar">🎲</button>
       <button class="btn btn-line" id="copyBtn">Copiar</button>
     </div>
@@ -401,7 +402,7 @@ const I18N = {
     shareLabel:'Compartir por WhatsApp', shareText:'¡Te recomiendo What! 💕 Mensajes preparados para compartir cariño, saludos y buenos momentos con un toque: https://easylandx.github.io/what/', install:'＋ Instalar app', iosHelp:'Para instalar: toca Compartir ⎋ → «Añadir a pantalla de inicio».', composerTitle:'✍️ Tu mensaje',
     composerPlaceholder:'Pulsa AI para crear un mensaje, toca uno de la lista o escribe el tuyo…',
     phonePlaceholder:'Número con código de país (opcional) · ej. 34600111222',
-    send:'Enviar', aiLoading:'Escribiendo…', aiError:'No se pudo generar el mensaje. Inténtalo de nuevo.', aiTimeout:'La IA tarda demasiado. Inténtalo de nuevo.', saveMine:'＋ Guardar como mío', copy:'Copiar',
+    send:'Enviar', aiLoading:'Escribiendo…', aiError:'No se pudo generar el mensaje. Inténtalo de nuevo.', aiTimeout:'La IA tarda demasiado. Inténtalo de nuevo.', saveMine:'＋ Guardar', copy:'Copiar',
     categories:'Categorías', groups:'Grupos', newGroup:'＋ Nuevo',
     groupName:'Nombre del grupo', create:'Crear', cancel:'Cancelar',
     addOwn:'Añadir mensaje propio', deleteGroup:'🗑 Borrar grupo',
@@ -439,7 +440,7 @@ const I18N = {
  ],
  [
   "Botones del mensaje",
-  "AI: escribe un mensaje nuevo para la persona y el grupo elegidos; en Humor y Rima abre un menú para elegir el tipo de chiste o el número de versos. Enviar: abre WhatsApp con el texto. ＋ Guardar como mío: guarda el texto en el grupo. 🎲: pone un mensaje al azar en el cuadro. Copiar: copia el texto."
+  "AI: escribe un mensaje nuevo para la persona y el grupo elegidos; en Humor y Rima abre un menú para elegir el tipo de chiste o el número de versos. Enviar: abre WhatsApp con el texto. ＋ Guardar: guarda el texto en el grupo. 🎲: pone un mensaje al azar en el cuadro. Copiar: copia el texto."
  ],
  [
   "Ejemplos de la lista",
@@ -487,7 +488,7 @@ const I18N = {
     shareLabel:'Share on WhatsApp', shareText:'I recommend What! 💕 Ready-made messages to share love, greetings and good moments with one tap: https://easylandx.github.io/what/', install:'＋ Install app', iosHelp:'To install: tap Share ⎋ → “Add to Home Screen”.', composerTitle:'✍️ Your message',
     composerPlaceholder:'Press AI to create a message, tap one from the list or write your own…',
     phonePlaceholder:'Phone number with country code (optional) · e.g. 447700900123',
-    send:'Send', aiLoading:'Writing…', aiError:'Could not generate the message. Please try again.', aiTimeout:'The AI is taking too long. Please try again.', saveMine:'＋ Save as my message', copy:'Copy',
+    send:'Send', aiLoading:'Writing…', aiError:'Could not generate the message. Please try again.', aiTimeout:'The AI is taking too long. Please try again.', saveMine:'＋ Save', copy:'Copy',
     categories:'Categories', groups:'Groups', newGroup:'＋ New',
     groupName:'Group name', create:'Create', cancel:'Cancel',
     addOwn:'Add your own message', deleteGroup:'🗑 Delete group',
@@ -525,7 +526,7 @@ const I18N = {
  ],
  [
   "Message buttons",
-  "AI: writes a new message for the chosen person and group; in Humour and Rhyme it opens a menu to pick the joke type or number of lines. Send: opens WhatsApp with the text. ＋ Save as my message: saves the text in the group. 🎲: puts a random message in the box. Copy: copies the text."
+  "AI: writes a new message for the chosen person and group; in Humour and Rhyme it opens a menu to pick the joke type or number of lines. Send: opens WhatsApp with the text. ＋ Save: saves the text in the group. 🎲: puts a random message in the box. Copy: copies the text."
  ],
  [
   "List examples",
