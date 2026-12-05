@@ -1335,7 +1335,7 @@ function offerAnswer(sent){
   bar.hidden = !hit;
   if(!hit) return;
   const en = language === 'en';
-  $('answerText').textContent = (en ? 'Answer: ' : 'Solución: ') + hit[1];
+  $('answerText').textContent = (en ? '💡 Answer: ' : '💡 Solución: ') + hit[1];
   $('answerSend').textContent = en ? 'Send answer ➤' : 'Enviar solución ➤';
   $('answerClose').setAttribute('aria-label', en ? 'Close' : 'Cerrar');
   $('answerSend').onclick = ()=> sendWhatsApp('💡 ' + (en ? 'Answer: ' : 'Solución: ') + hit[1]);
@@ -2292,7 +2292,7 @@ function showAnswer(answer, riddle){
   rememberRiddle(riddle, answer);
   const el = $('aiAnswer');
   el.hidden = !answer;
-  el.textContent = answer ? (language === 'en' ? '💡 Answer (sent separately): ' : '💡 Solución (se envía aparte): ') + answer : '';
+  el.textContent = answer ? (language === 'en' ? '💡 Answer: ' : '💡 Solución: ') + answer : '';
 }
 function presetRules(job){
   const en = job.en, rules = {
@@ -2706,7 +2706,7 @@ function addMsg(container, text, mine, idx, exPos){
   go.onclick = ()=> sendWhatsApp(text);
   if(answer){
     const a = document.createElement('small'); a.className = 'answer';
-    a.textContent = (language === 'en' ? '💡 Answer (sent separately): ' : '💡 Solución (se envía aparte): ') + answer;
+    a.textContent = (language === 'en' ? '💡 Answer: ' : '💡 Solución: ') + answer;
     t.appendChild(a);
   }
   row.appendChild(t);
