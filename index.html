@@ -258,6 +258,17 @@
 .answer-bar span{flex:1 1 160px}
 .answer-bar button{border:0;border-radius:999px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer;background:#fff;color:#4a3200}
 .answer-bar #answerSend{background:#1faa59;color:#fff}
+
+/* Una sola fila de botones; sin título ni texto de ayuda bajo la caja */
+#composerTitle,#hint{display:none}
+.row.composer-actions{flex-wrap:nowrap;gap:6px;align-items:stretch}
+.row.composer-actions>*{min-width:0;margin:0}
+.row.composer-actions .btn{padding:9px 10px;font-size:.9rem;line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center}
+.row.composer-actions .ai-wrap{flex:0 0 auto;display:flex;min-width:52px}
+.row.composer-actions .btn-wa{flex:1 1 0;min-width:0}
+.row.composer-actions #saveCustom{flex:1.6 1 0;min-width:0}
+.row.composer-actions #diceBtn,.row.composer-actions #copyBtn{flex:0 0 auto}
+@media(max-width:480px){.row.composer-actions{gap:4px}.row.composer-actions .btn{padding:8px 6px;font-size:.78rem}.row.composer-actions .ai-wrap{min-width:44px}}
 </style>
 </head>
 <body>
@@ -312,19 +323,18 @@
 
   <section class="panel">
     <h2 id="composerTitle">✍️ Tu mensaje</h2>
-    <textarea id="composer" placeholder="Pulsa AI para crear un mensaje, toca uno de la lista o escribe el tuyo…"></textarea>
+    <textarea id="composer" aria-labelledby="composerTitle" placeholder="Pulsa AI para crear un mensaje, toca uno de la lista o escribe el tuyo…"></textarea>
     <p class="hint" id="aiAnswer" hidden></p>
     <div class="row">
       <input id="phone" type="tel" inputmode="numeric" placeholder="Número con código de país (opcional) · ej. 34600111222">
     </div>
-    <div class="row">
+    <div class="row composer-actions">
       <div class="ai-wrap" id="aiWrap">
         <button class="btn btn-ai" id="aiMsg" type="button"><span id="aiMsgText">AI</span><span class="ai-caret" aria-hidden="true">▾</span></button>
         <div class="ai-menu" id="aiMenu" role="menu" hidden></div>
       </div>
       <button class="btn btn-wa" id="sendMain">Enviar</button>
       <button class="btn btn-gold" id="saveCustom">＋ Guardar como mío</button>
-      <span class="row-break" aria-hidden="true"></span>
       <button class="btn btn-line" id="diceBtn" type="button" title="Elegir un mensaje al azar" aria-label="Elegir un mensaje al azar">🎲</button>
       <button class="btn btn-line" id="copyBtn">Copiar</button>
     </div>
