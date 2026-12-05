@@ -250,6 +250,7 @@
 .ex-btn{border:2px solid #e0a82e;background:#fff3cf;color:#4a3200;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
 .ex-btn:disabled{opacity:.6;cursor:wait}
 .msg .txt{white-space:pre-line}
+.msg .answer{display:block;margin-top:4px;opacity:.7}
 </style>
 </head>
 <body>
@@ -395,7 +396,7 @@ const I18N = {
     parents:'Padres', family:'Familia', couple:'Pareja', others:'Otros', reply:'Responder',
     mother:'Mamá', father:'Papá', motherFather:'Mamá y Papá', grandmother:'Abuelita', grandfather:'Abuelito', grandparents:'Abuelitos', rename:'Cambiar nombre',
     morning:'Buenos días', night:'Buenas noches', daily:'Día a día', thanks:'Agradecimiento',
-    health:'Salud y cuidados', support:'Apoyo', travel:'Viajes', humor:'Humor', rhyme:'Rima', haiku:'Haiku', proverb:'Refrán', greetings:'Saludos',
+    health:'Salud y cuidados', support:'Apoyo', travel:'Viajes', fun0:'Mascotas', fun1:'Excusas', fun2:'Adivinanzas', fun3:'Prefieres', fun4:'Retos', fun5:'Premios', fun6:'Piropos', fun7:'Curiosidades', fun8:'Época', fun9:'Horóscopo', humor:'Humor', rhyme:'Rima', haiku:'Haiku', proverb:'Refrán', greetings:'Hola',
     meet:'Quedar', thank:'Agradecer', quick:'Rápidas', affectionate:'Cariñosas', cheer:'Ánimo',
     singular:'Singular', plural:'Plural', person:'una persona', group:'un grupo',
     setName:'Poner nombre', changeName:'Cambiar nombre', clearName:'Volver al nombre original',
@@ -442,7 +443,7 @@ const I18N = {
     parents:'Parents', family:'Family', couple:'Partner', others:'Others', reply:'Replies',
     mother:'Mother', father:'Father', motherFather:'Mother & Father', grandmother:'Grandma', grandfather:'Grandpa', grandparents:'Grandparents', rename:'Change name',
     morning:'Good morning', night:'Good night', daily:'Everyday', thanks:'Thanks',
-    health:'Health & care', support:'Support', travel:'Travel', humor:'Humour', rhyme:'Rhyme', haiku:'Haiku', proverb:'Proverb', greetings:'Greetings',
+    health:'Health & care', support:'Support', travel:'Travel', fun0:'Pets', fun1:'Excuses', fun2:'Riddles', fun3:'Would you rather', fun4:'Challenges', fun5:'Awards', fun6:'Compliments', fun7:'Fun facts', fun8:'Olden days', fun9:'Horoscope', humor:'Humour', rhyme:'Rhyme', haiku:'Haiku', proverb:'Proverb', greetings:'Hello',
     meet:'Making plans', thank:'Thanking', quick:'Quick replies', affectionate:'Affectionate', cheer:'Encouragement',
     singular:'Singular', plural:'Plural', person:'one person', group:'a group',
     setName:'Set name', changeName:'Change name', clearName:'Restore original name',
@@ -479,13 +480,13 @@ const tr = key => (I18N[language] && I18N[language][key]) || I18N.es[key] || key
 const GROUP_KEYS = {
   'Buenos días':'morning','Buenas noches':'night','Día a día':'daily',
   'Agradecimiento':'thanks','Salud y cuidados':'health','Apoyo':'support',
-  'Viajes':'travel','Humor':'humor','Rima':'rhyme','Haiku':'haiku','Refrán':'proverb','Saludos':'greetings','Quedar':'meet','Agradecer':'thank',
+  'Viajes':'travel','Mascotas':'fun0','Excusas':'fun1','Adivinanzas':'fun2','Prefieres':'fun3','Retos':'fun4','Premios':'fun5','Piropos':'fun6','Curiosidades':'fun7','Época':'fun8','Horóscopo':'fun9','Humor':'humor','Rima':'rhyme','Haiku':'haiku','Refrán':'proverb','Saludos':'greetings','Quedar':'meet','Agradecer':'thank',
   'Rápidas':'quick','Cariñosas':'affectionate','Ánimo':'cheer'
 };
 const CATEGORY_KEYS = {padres:'parents',familia:'family',mujer:'couple',amigos:'others',responder:'reply'};
 const WHO_KEYS = {'Mamá':'mother','Papá':'father','Mamá y Papá':'motherFather','Abuelita':'grandmother','Abuelito':'grandfather','Abuelitos':'grandparents'};
 const displayWho = w => names[w] || (language === 'en' ? tr(WHO_KEYS[w]) : w);
-const displayGroup = g => language === 'en' ? (tr(GROUP_KEYS[g]) || g) : g;
+const displayGroup = g => language === 'en' ? (tr(GROUP_KEYS[g]) || g) : (g === 'Saludos' ? 'Hola' : g);
 function updateLanguage(){
   document.documentElement.lang = language;
   const en = language === 'en';
@@ -1457,7 +1458,7 @@ function englishPresetGroups(c){
 
 function presetGroups(c){
   const base = basePresetGroups(c), out = {};
-  Object.keys(base).forEach(g => { out[g] = base[g]; if(g === 'Apoyo') out['Viajes'] = []; }); /* Viajes va tras Apoyo */
+  Object.keys(base).forEach(g => { out[g] = base[g]; if(g === 'Apoyo') out['Viajes'] = []; if(g === 'Humor') FUN_GROUPS.forEach(f => { out[f] = []; }); }); /* Viajes tras Apoyo; las divertidas tras Humor */
   Object.keys(out).forEach(g => { const pool = examplePool(c,g); if(pool) out[g] = pool.slice(0,8).map(m => withRecipient(m,c,g)); });
   return out;
 }
@@ -2051,6 +2052,39 @@ function examplePool(c,g){
 DAILY_POOLS.es1['Viajes'] = ["¡Buen viaje! ✈️ Disfruta muchísimo", "Avísame cuando llegues 📍😊", "Que el camino sea tranquilo y bonito 🚗🌄", "Mándame fotos de todo lo que veas 📸", "Que vuelvas con mil historias para contar 🗺️✨", "¿Qué tal va el viaje? 🧳", "Disfruta cada rincón y cada sabor 🍝🌍", "Te deseo un vuelo estupendo ☁️✈️", "No te olvides del cargador y de la sonrisa 🔌😄", "Que te acompañe el buen tiempo ☀️", "¿Hacemos una escapada pronto? 🏖️", "Aprovecha para desconectar y pasarlo en grande 🌴", "Ya tengo ganas de que me lo cuentes todo ☕", "Que cada parada te regale algo especial 🎁", "Feliz estancia y buenos paseos 🚶🏙️", "Buen regreso a casa, aquí te espero 🏡❤️"];
 DAILY_POOLS.es2['Viajes'] = ["¡Buen viaje! ✈️ Disfrutad muchísimo", "Avisadme cuando lleguéis 📍😊", "Que el camino sea tranquilo y bonito 🚗🌄", "Mandadme fotos de todo lo que veáis 📸", "Que volváis con mil historias para contar 🗺️✨", "¿Qué tal va el viaje? 🧳", "Disfrutad cada rincón y cada sabor 🍝🌍", "Os deseo un vuelo estupendo ☁️✈️", "No os olvidéis del cargador y de la sonrisa 🔌😄", "Que os acompañe el buen tiempo ☀️", "¿Hacemos una escapada pronto? 🏖️", "Aprovechad para desconectar y pasarlo en grande 🌴", "Ya tengo ganas de que me lo contéis todo ☕", "Que cada parada os regale algo especial 🎁", "Feliz estancia y buenos paseos 🚶🏙️", "Buen regreso a casa, aquí os espero 🏡❤️"];
 DAILY_POOLS.en['Viajes'] = ["Have a great trip! ✈️ Enjoy every minute", "Let me know when you get there 📍😊", "May the road be calm and beautiful 🚗🌄", "Send me photos of everything you see 📸", "Come back with a thousand stories to tell 🗺️✨", "How’s the trip going? 🧳", "Enjoy every corner and every flavour 🍝🌍", "Wishing you a wonderful flight ☁️✈️", "Don’t forget your charger and your smile 🔌😄", "May the good weather follow you ☀️", "Shall we plan a getaway soon? 🏖️", "Take the chance to switch off and have a ball 🌴", "I can’t wait to hear all about it ☕", "May every stop bring you something special 🎁", "Enjoy your stay and your wanderings 🚶🏙️", "Safe journey home, I’ll be waiting 🏡❤️"];
+const FUN_GROUPS = ["Mascotas", "Excusas", "Adivinanzas", "Prefieres", "Retos", "Premios", "Piropos", "Curiosidades", "Época", "Horóscopo"];
+DAILY_POOLS.es1["Mascotas"] = ["Soy tu gato. El cuenco está medio vacío. Es una emergencia 🐱", "Soy tu perro. He mirado la correa 37 veces. Tú verás 🐶", "Firmado, el pez: llevo todo el día dando vueltas pensando en ti 🐟", "Soy el loro. Prometo no repetir lo que dijiste ayer. Quizá 🦜", "Habla tu gata: te dejo sentarte en mi sofá, pero solo un rato 😼", "Soy tu perro: has tardado 5 minutos y para mí han sido 3 años 🐕", "La tortuga informa: salí a saludarte el martes, ya casi llego 🐢", "Soy el hámster. He corrido 8 km en la rueda y sigo en el salón 🐹"];
+DAILY_POOLS.es2["Mascotas"] = ["Soy el gato. El cuenco está medio vacío. Hacedme caso 🐱", "Soy el perro. He mirado la correa 37 veces. Vosotros veréis 🐶", "Firmado, el pez: llevo todo el día dando vueltas pensando en vosotros 🐟", "Soy el loro. Prometo no repetir lo que dijisteis ayer. Quizá 🦜", "Habla la gata: os dejo sentaros en mi sofá, pero solo un rato 😼", "Soy el perro: habéis tardado 5 minutos y para mí han sido 3 años 🐕", "La tortuga informa: salí a saludaros el martes, ya casi llego 🐢", "Soy el hámster. He corrido 8 km en la rueda y sigo en el salón 🐹"];
+DAILY_POOLS.en["Mascotas"] = ["This is your cat. The bowl is half empty. It’s an emergency 🐱", "This is your dog. I’ve looked at the lead 37 times. Your move 🐶", "Signed, the fish: I’ve been swimming in circles thinking of you 🐟", "Parrot here. I promise not to repeat what you said yesterday. Maybe 🦜", "Your cat speaking: you may sit on my sofa, but only briefly 😼", "Dog here: you were gone 5 minutes and it felt like 3 years 🐕", "Tortoise report: I set off to greet you on Tuesday, nearly there 🐢", "Hamster here. I ran 5 miles on my wheel and I’m still in the lounge 🐹"];
+DAILY_POOLS.es1["Excusas"] = ["Llego tarde: me ha entretenido una paloma con muchas opiniones 🐦", "No contesté porque mi móvil estaba meditando 🧘📱", "Perdón por el retraso, el sofá no me dejaba ir 🛋️", "No he podido llamar: estaba negociando con un calcetín desparejado 🧦", "Iba puntual, pero el reloj iba por libre ⏰", "Me he liado buscando las gafas que llevaba puestas 👓", "El ascensor quería charlar y no supe decirle que no 🛗", "Tardo un poco: mi planta me ha pedido consejo 🪴"];
+DAILY_POOLS.es2["Excusas"] = ["Llego tarde: me ha entretenido una paloma con muchas opiniones 🐦", "No contesté porque mi móvil estaba meditando 🧘📱", "Perdón por el retraso, el sofá no me dejaba ir 🛋️", "No he podido llamar: estaba negociando con un calcetín desparejado 🧦", "Iba puntual, pero el reloj iba por libre ⏰", "Me he liado buscando las gafas que llevaba puestas 👓", "El ascensor quería charlar y no supe decirle que no 🛗", "Tardo un poco: mi planta me ha pedido consejo 🪴"];
+DAILY_POOLS.en["Excusas"] = ["Running late: a pigeon with strong opinions held me up 🐦", "I didn’t reply because my phone was meditating 🧘📱", "Sorry for the delay, the sofa wouldn’t let me go 🛋️", "Couldn’t call: I was negotiating with an odd sock 🧦", "I was on time, but my clock had other plans ⏰", "I got stuck looking for the glasses I was wearing 👓", "The lift wanted a chat and I couldn’t say no 🛗", "Be there soon: my plant needed advice 🪴"];
+DAILY_POOLS.es1["Adivinanzas"] = ["Blanca por dentro, verde por fuera. Si quieres que te lo diga, espera 🤔 ||La pera", "Oro parece, plata no es. ¿Qué es? 🤔 ||El plátano", "Tiene agujas y no sabe coser. ¿Qué es? 🕰️ ||El reloj", "Tiene dientes y no come, tiene cabeza y no es hombre 🤔 ||El ajo", "Cuanto más le quitas, más grande es. ¿Qué es? 🕳️ ||Un agujero", "Vuela sin alas y silba sin boca. ¿Quién es? 🌬️ ||El viento", "Tiene ciudades sin casas y ríos sin agua. ¿Qué es? 🗺️ ||Un mapa", "Se moja mientras seca. ¿Qué es? 🚿 ||La toalla"];
+DAILY_POOLS.es2["Adivinanzas"] = ["Blanca por dentro, verde por fuera. Si quieres que te lo diga, espera 🤔 ||La pera", "Oro parece, plata no es. ¿Qué es? 🤔 ||El plátano", "Tiene agujas y no sabe coser. ¿Qué es? 🕰️ ||El reloj", "Tiene dientes y no come, tiene cabeza y no es hombre 🤔 ||El ajo", "Cuanto más le quitas, más grande es. ¿Qué es? 🕳️ ||Un agujero", "Vuela sin alas y silba sin boca. ¿Quién es? 🌬️ ||El viento", "Tiene ciudades sin casas y ríos sin agua. ¿Qué es? 🗺️ ||Un mapa", "Se moja mientras seca. ¿Qué es? 🚿 ||La toalla"];
+DAILY_POOLS.en["Adivinanzas"] = ["What has hands but cannot clap? 🤔 ||A clock", "What has to be broken before you can use it? 🤔 ||An egg", "What gets wetter the more it dries? 🚿 ||A towel", "What has a neck but no head? 🤔 ||A bottle", "The more you take, the more you leave behind. What are they? 👣 ||Footsteps", "What has cities but no houses, and rivers but no water? 🗺️ ||A map", "What has keys but can’t open locks? 🎹 ||A piano", "What goes up but never comes down? 🎂 ||Your age"];
+DAILY_POOLS.es1["Prefieres"] = ["¿Qué prefieres: tortilla con cebolla para siempre o sin ella para siempre? 🍳", "¿Qué prefieres: volar o ser invisible? 🦸", "¿Qué prefieres: playa o montaña para el resto de tu vida? 🏖️⛰️", "¿Qué prefieres: hablar con los animales o todos los idiomas? 🐒🌍", "¿Qué prefieres: no volver a fregar o no volver a planchar? 🧽", "¿Qué prefieres: viajar al pasado o al futuro? ⏳", "¿Qué prefieres: solo dulce o solo salado durante un mes? 🍩🥨", "¿Qué prefieres: cantar cada vez que hablas o bailar cada vez que andas? 🎤💃"];
+DAILY_POOLS.es2["Prefieres"] = ["¿Qué preferís: tortilla con cebolla para siempre o sin ella para siempre? 🍳", "¿Qué preferís: volar o ser invisibles? 🦸", "¿Qué preferís: playa o montaña para el resto de la vida? 🏖️⛰️", "¿Qué preferís: hablar con los animales o todos los idiomas? 🐒🌍", "¿Qué preferís: no volver a fregar o no volver a planchar? 🧽", "¿Qué preferís: viajar al pasado o al futuro? ⏳", "¿Qué preferís: solo dulce o solo salado durante un mes? 🍩🥨", "¿Qué preferís: cantar cada vez que habláis o bailar cada vez que andáis? 🎤💃"];
+DAILY_POOLS.en["Prefieres"] = ["Would you rather fly or be invisible? 🦸", "Would you rather have only beach or only mountains for life? 🏖️⛰️", "Would you rather talk to animals or speak every language? 🐒🌍", "Would you rather never wash up again or never iron again? 🧽", "Would you rather visit the past or the future? ⏳", "Would you rather eat only sweet or only savoury for a month? 🍩🥨", "Would you rather sing whenever you talk or dance whenever you walk? 🎤💃", "Would you rather have breakfast for dinner or dinner for breakfast, forever? 🥞"];
+DAILY_POOLS.es1["Retos"] = ["Reto: mándame una foto de lo más raro que tengas cerca 📸", "Reto: describe tu día usando solo tres emojis 🎯", "Reto: envíame un audio cantando diez segundos 🎤", "Reto: haz hoy un cumplido a alguien y me cuentas 💐", "Reto: foto del cielo que ves ahora mismo ☁️", "Reto: dime tres cosas buenas de hoy ✨", "Reto: manda la foto más antigua que encuentres de los dos 🖼️", "Reto: aguanta una hora sin decir «vale» 🤐"];
+DAILY_POOLS.es2["Retos"] = ["Reto: mandadme una foto de lo más raro que tengáis cerca 📸", "Reto: describid vuestro día usando solo tres emojis 🎯", "Reto: enviadme un audio cantando diez segundos 🎤", "Reto: haced hoy un cumplido a alguien y me contáis 💐", "Reto: foto del cielo que veis ahora mismo ☁️", "Reto: decidme tres cosas buenas de hoy ✨", "Reto: mandad la foto más antigua que encontréis de todos 🖼️", "Reto: aguantad una hora sin decir «vale» 🤐"];
+DAILY_POOLS.en["Retos"] = ["Challenge: send me a photo of the oddest thing near you 📸", "Challenge: describe your day in just three emojis 🎯", "Challenge: send me a ten-second singing voice note 🎤", "Challenge: pay someone a compliment today and tell me 💐", "Challenge: a photo of the sky you can see right now ☁️", "Challenge: tell me three good things about today ✨", "Challenge: send the oldest photo you can find of us 🖼️", "Challenge: go one hour without saying “OK” 🤐"];
+DAILY_POOLS.es1["Premios"] = ["Se te concede el premio a la sonrisa más contagiosa 🏆😄", "Enhorabuena: has ganado la medalla de oro en dar abrazos 🥇🤗", "Premio a la paciencia infinita: es todo tuyo 🏅", "Y el Óscar a contar anécdotas es para ti 🎬", "Trofeo a la mejor compañía del año: sin discusión 🏆", "Has ganado el premio a tardar más en contestar 🐌🏆", "Diploma oficial en alegrar el día a los demás 📜✨", "Premio especial a encontrar siempre el mando 📺🏅"];
+DAILY_POOLS.es2["Premios"] = ["Se os concede el premio a las sonrisas más contagiosas 🏆😄", "Enhorabuena: habéis ganado la medalla de oro en dar abrazos 🥇🤗", "Premio a la paciencia infinita: es todo vuestro 🏅", "Y el Óscar a contar anécdotas es para vosotros 🎬", "Trofeo a la mejor compañía del año: sin discusión 🏆", "Habéis ganado el premio a tardar más en contestar 🐌🏆", "Diploma oficial en alegrar el día a los demás 📜✨", "Premio especial a encontrar siempre el mando 📺🏅"];
+DAILY_POOLS.en["Premios"] = ["You’ve won the award for most contagious smile 🏆😄", "Congratulations: gold medal in giving hugs 🥇🤗", "The prize for endless patience is all yours 🏅", "And the Oscar for storytelling goes to you 🎬", "Trophy for best company of the year: no contest 🏆", "You’ve won the prize for slowest reply 🐌🏆", "Official diploma in brightening other people’s days 📜✨", "Special award for always finding the remote 📺🏅"];
+DAILY_POOLS.es1["Piropos"] = ["Si ser majo fuera delito, te caía cadena perpetua 😄", "Tu sonrisa gasta menos que una bombilla e ilumina más 💡", "Eres como el wifi bueno: contigo todo va mejor 📶", "Si repartieran simpatía, tú tendrías el almacén 📦😊", "Tienes más arte que un museo entero 🎨", "Eres la croqueta que todos quieren: la mejor del plato 🥘", "Contigo hasta los lunes parecen viernes 🎉", "No eres el sol, pero cómo alegras el día ☀️"];
+DAILY_POOLS.es2["Piropos"] = ["Si ser majos fuera delito, os caía cadena perpetua 😄", "Vuestras sonrisas gastan menos que una bombilla e iluminan más 💡", "Sois como el wifi bueno: con vosotros todo va mejor 📶", "Si repartieran simpatía, vosotros tendríais el almacén 📦😊", "Tenéis más arte que un museo entero 🎨", "Sois las croquetas que todos quieren: las mejores del plato 🥘", "Con vosotros hasta los lunes parecen viernes 🎉", "No sois el sol, pero cómo alegráis el día ☀️"];
+DAILY_POOLS.en["Piropos"] = ["If being lovely were a crime, you’d get life 😄", "Your smile uses less power than a bulb and shines brighter 💡", "You’re like good wifi: everything works better with you 📶", "If they were handing out charm, you’d own the warehouse 📦😊", "You’ve got more flair than a whole museum 🎨", "You’re the last roast potato: everybody’s favourite 🥔", "With you even Mondays feel like Fridays 🎉", "You’re not the sun, but you sure brighten the day ☀️"];
+DAILY_POOLS.es1["Curiosidades"] = ["¿Sabías que los pulpos tienen tres corazones? 🐙", "¿Sabías que el plátano, botánicamente, es una baya? 🍌", "¿Sabías que en Venus un día dura más que su año? 🪐", "¿Sabías que las nutrias marinas se dan la mano para no separarse al dormir? 🦦", "¿Sabías que la miel bien guardada puede durar siglos? 🍯", "¿Sabías que las jirafas tienen las mismas vértebras en el cuello que tú: siete? 🦒", "¿Sabías que los flamencos son rosas por lo que comen? 🦩", "¿Sabías que la Torre Eiffel crece unos centímetros con el calor? 🗼"];
+DAILY_POOLS.es2["Curiosidades"] = ["¿Sabíais que los pulpos tienen tres corazones? 🐙", "¿Sabíais que el plátano, botánicamente, es una baya? 🍌", "¿Sabíais que en Venus un día dura más que su año? 🪐", "¿Sabíais que las nutrias marinas se dan la mano para no separarse al dormir? 🦦", "¿Sabíais que la miel bien guardada puede durar siglos? 🍯", "¿Sabíais que las jirafas tienen las mismas vértebras en el cuello que vosotros: siete? 🦒", "¿Sabíais que los flamencos son rosas por lo que comen? 🦩", "¿Sabíais que la Torre Eiffel crece unos centímetros con el calor? 🗼"];
+DAILY_POOLS.en["Curiosidades"] = ["Did you know octopuses have three hearts? 🐙", "Did you know a banana is botanically a berry? 🍌", "Did you know a day on Venus is longer than its year? 🪐", "Did you know sea otters hold paws so they don’t drift apart while sleeping? 🦦", "Did you know well-stored honey can last for centuries? 🍯", "Did you know giraffes have as many neck vertebrae as you: seven? 🦒", "Did you know flamingos are pink because of what they eat? 🦩", "Did you know the Eiffel Tower grows a few centimetres in the heat? 🗼"];
+DAILY_POOLS.es1["Época"] = ["Vuestra merced, ¿apetecéis un café? ☕🎩", "Os saludo con la más rendida reverencia 🙇", "Ruego a vuestra merced noticias a la mayor brevedad 📜", "¿Tendríais a bien acompañarme a un paseo vespertino? 🌇", "Sabed que vuestra compañía me es harto grata 🌹", "Que la fortuna os sonría en esta jornada 🍀", "Envío paloma mensajera para preguntar cómo os halláis 🕊️", "Quedo a vuestra disposición, vuestro seguro servidor ✒️"];
+DAILY_POOLS.es2["Época"] = ["Vuestra merced, ¿apetecéis un café? ☕🎩", "Os saludo con la más rendida reverencia 🙇", "Ruego a vuestra merced noticias a la mayor brevedad 📜", "¿Tendríais a bien acompañarme a un paseo vespertino? 🌇", "Sabed que vuestra compañía me es harto grata 🌹", "Que la fortuna os sonría en esta jornada 🍀", "Envío paloma mensajera para preguntar cómo os halláis 🕊️", "Quedo a vuestra disposición, vuestro seguro servidor ✒️"];
+DAILY_POOLS.en["Época"] = ["Pray, would you care to join me for coffee? ☕🎩", "I greet you with my deepest bow 🙇", "Kindly send tidings at your earliest convenience 📜", "Might you accompany me on an evening stroll? 🌇", "Know that your company pleases me greatly 🌹", "May fortune smile upon you this day 🍀", "I dispatch a carrier pigeon to ask how you fare 🕊️", "I remain, as ever, your humble servant ✒️"];
+DAILY_POOLS.es1["Horóscopo"] = ["Los astros dicen que hoy deberías merendar dos veces 🔮🍪", "Mercurio recomienda siesta. Quién eres tú para discutirle 😴", "Hoy tu número de la suerte es el de croquetas que te comas 🥘", "La Luna avisa: alguien piensa en ti. Soy yo 🌙", "Júpiter prevé una llamada agradable si la haces tú 📞", "Color del día: el de lo primero limpio que encuentres 👕", "Las estrellas ven un abrazo en tu futuro cercano ✨🤗", "Saturno aconseja no discutir con la impresora hoy 🖨️"];
+DAILY_POOLS.es2["Horóscopo"] = ["Los astros dicen que hoy deberíais merendar dos veces 🔮🍪", "Mercurio recomienda siesta. Quiénes sois vosotros para discutirle 😴", "Hoy vuestro número de la suerte es el de croquetas que os comáis 🥘", "La Luna avisa: alguien piensa en vosotros. Soy yo 🌙", "Júpiter prevé una llamada agradable si la hacéis vosotros 📞", "Color del día: el de lo primero limpio que encontréis 👕", "Las estrellas ven un abrazo en vuestro futuro cercano ✨🤗", "Saturno aconseja no discutir con la impresora hoy 🖨️"];
+DAILY_POOLS.en["Horóscopo"] = ["The stars say you should have two snacks today 🔮🍪", "Mercury recommends a nap. Who are you to argue 😴", "Your lucky number today is however many biscuits you eat 🍪", "The Moon reports someone is thinking of you. It’s me 🌙", "Jupiter foresees a lovely phone call if you make it 📞", "Colour of the day: whatever clean thing you find first 👕", "The stars see a hug in your near future ✨🤗", "Saturn advises not arguing with the printer today 🖨️"];
+/* Adivinanzas: «pregunta ||solución». La solución se ve en la lista pero no se envía */
+const sendable = m => String(m).split('||')[0].trim();
 /* Pone el nombre de la persona seleccionada (todos los grupos diarios menos Humor).
    Se aplica al mostrar, así un cambio de nombre se refleja también en ejemplos renovados. */
 const NAMED_GROUPS = ['Buenos días','Buenas noches','Día a día','Agradecimiento','Salud y cuidados','Apoyo','Viajes'];
@@ -2113,6 +2147,16 @@ function presetRules(job){
     'Haiku': en ? 'Each one is a haiku of 3 lines (5, 7, 5 syllables), lines separated by \n.' : 'Cada uno es un haiku de 3 versos (5, 7 y 5 sílabas), separados por \n.',
     'Refrán': en ? 'Each one is a real, traditional English proverb, never invented.' : 'Cada uno es un refrán español tradicional y real, nunca inventado.',
     'Humor': en ? 'Each one is a short, family-friendly joke.' : 'Cada uno es un chiste corto y para todos los públicos.',
+    'Mascotas': en ? 'Each one is a funny message written as if by a pet.' : 'Cada uno es un mensaje gracioso escrito como si fuera una mascota.',
+    'Excusas': en ? 'Each one is an absurd, harmless excuse.' : 'Cada uno es una excusa absurda e inofensiva.',
+    'Adivinanzas': en ? 'Each string is "riddle ||answer", with a correct answer.' : 'Cada cadena es «adivinanza ||solución», con la solución correcta.',
+    'Prefieres': en ? 'Each one is a "Would you rather" question.' : 'Cada uno es una pregunta «¿Qué prefieres?».',
+    'Retos': en ? 'Each one is a safe, easy, fun challenge.' : 'Cada uno es un reto divertido, fácil y sin riesgos.',
+    'Premios': en ? 'Each one awards the recipient an absurd, kind prize.' : 'Cada uno concede un premio absurdo y cariñoso.',
+    'Piropos': en ? 'Witty, respectful, gender-neutral, family-friendly compliments, nothing about bodies.' : 'Piropos con gracia, respetuosos, sin marca de género, aptos para familia y sin aludir al cuerpo.',
+    'Curiosidades': en ? 'Each one is a true, well-established fun fact.' : 'Cada uno es una curiosidad verdadera y bien contrastada.',
+    'Época': en ? 'Write in a playful old-fashioned courtly style.' : 'Escribe en castellano antiguo y cortés, en tono de broma.',
+    'Horóscopo': en ? 'Each one is a made-up, humorous, positive horoscope.' : 'Cada uno es un horóscopo inventado, humorístico y positivo.',
     'Buenas noches': en ? 'Never use the word "rest".' : 'No uses nunca «descansar», «descanses», «descansa» ni «descanso».'
   };
   return rules[job.group] || '';
@@ -2495,12 +2539,19 @@ function renderTabs(){
 }
 
 function addMsg(container, text, mine, idx, exPos){
+  const answer = mine ? '' : (text.split('||')[1] || '').trim();
+  if(!mine) text = sendable(text);
   const row = document.createElement('div'); row.className = 'msg' + (mine ? ' mine' : '');
   const t = document.createElement('div'); t.className = 'txt'; t.textContent = text;
   t.title = tr('tapEdit');
   t.onclick = ()=>{ $('composer').value = text; $('composer').focus(); window.scrollTo({top:0,behavior:'smooth'}); };
   const go = document.createElement('button'); go.className = 'go'; go.textContent = language === 'en' ? 'Send ➤' : 'Enviar ➤';
   go.onclick = ()=> sendWhatsApp(text);
+  if(answer){
+    const a = document.createElement('small'); a.className = 'answer';
+    a.textContent = (language === 'en' ? '💡 Answer (not sent): ' : '💡 Solución (no se envía): ') + answer;
+    t.appendChild(a);
+  }
   row.appendChild(t);
   if(mine){
     const d = document.createElement('button'); d.className='del'; d.textContent='✕'; d.title=tr('delete');
@@ -3217,7 +3268,7 @@ $('diceBtn').onclick = async ()=>{
   const ok = await runAI(group === 'Humor' ? lastHumorIdx : (group === 'Rima' ? lastRhymeLines : undefined), true);
   if(ok) return;
   // Si la IA falla, se usa un mensaje guardado al azar como antes
-  const pool = store.get(msgsKey(ck(), group), []).concat(visiblePresets(group));
+  const pool = store.get(msgsKey(ck(), group), []).concat(visiblePresets(group).map(sendable));
   if(!pool.length){ toast(tr('aiError')); return; }
   const cur = $('composer').value;
   const options = pool.length > 1 ? pool.filter(m => m !== cur) : pool;
