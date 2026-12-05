@@ -1459,6 +1459,16 @@ function englishPresetGroups(c){
 function presetGroups(c){
   const base = basePresetGroups(c), out = {};
   Object.keys(base).forEach(g => { out[g] = base[g]; if(g === 'Apoyo') out['Viajes'] = []; if(g === 'Humor') FUN_GROUPS.forEach(f => { out[f] = []; }); }); /* Viajes tras Apoyo; las divertidas tras Humor */
+  /* orden: Rima, Haiku y Refrán delante de Humor */
+  const poetic = ['Rima','Haiku','Refrán'].filter(g => g in out);
+  if(out['Humor'] && poetic.length){
+    const order = Object.keys(out).filter(g => poetic.indexOf(g) === -1);
+    order.splice(order.indexOf('Humor'), 0, ...poetic);
+    const copy = Object.assign({}, out);
+    order.forEach(g => delete out[g]);
+    poetic.forEach(g => delete out[g]);
+    order.forEach(g => { out[g] = copy[g]; });
+  }
   Object.keys(out).forEach(g => { const pool = examplePool(c,g); if(pool) out[g] = pool.slice(0,8).map(m => withRecipient(m,c,g)); });
   return out;
 }
