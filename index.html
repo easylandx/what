@@ -245,6 +245,11 @@
   }
   #toast.show{opacity:1}
   footer{color:#DFF3F0;text-align:center;font-size:.8rem;padding-top:22px;padding-bottom:30px}
+.ex-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 8px}
+.ex-bar span{margin-right:auto;font-weight:700}
+.ex-btn{border:2px solid #e0a82e;background:#fff3cf;color:#4a3200;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.ex-btn:disabled{opacity:.6;cursor:wait}
+.msg .txt{white-space:pre-line}
 </style>
 </head>
 <body>
@@ -1451,6 +1456,11 @@ function englishPresetGroups(c){
 }
 
 function presetGroups(c){
+  const out = Object.assign({}, basePresetGroups(c));
+  Object.keys(POETIC_POOLS[language]).forEach(g => { if(out[g]) out[g] = POETIC_POOLS[language][g].slice(0,8); });
+  return out;
+}
+function basePresetGroups(c){
   if(language === 'en') return englishPresetGroups(c);
   const out = {};
   if(isPerson(c)){
@@ -1475,6 +1485,237 @@ function presetGroups(c){
   if(c !== 'padres') return DATA[c].groups;
   Object.keys(DATA.padres.tpl).forEach(g => { out[g] = DATA.padres.tpl[g].map(t => fill(t, who)); });
   return out;
+}
+
+const POETIC_POOLS = {
+ "es": {
+  "Rima": [
+   "Tu cariño es un tesoro\nque vale más que el oro 💛",
+   "Que el sol te acompañe en cada camino,\ny que la alegría sea tu destino ☀️",
+   "Aquí tienes mi abrazo sincero,\npara decirte lo mucho que te quiero 🤗",
+   "Una flor para ti, un abrazo también;\nque tengas un día de mucho bien 🌸",
+   "Hoy te mando un beso con mucho cariño,\ny un fuerte abrazo como de niño 😘",
+   "Eres un regalo, un tesoro del día;\ncontigo hasta lo simple se llena de alegría 🌟",
+   "Que tu mañana empiece con ilusión\ny termine cantando tu corazón 🎶",
+   "Contigo la vida tiene más color,\nse llena de risas, de luz y de amor 🌈",
+   "Te envío un saludo lleno de alegría,\npara que sonrías durante todo el día 😊",
+   "Que no te falte nunca la ilusión,\nni un buen amigo en cada ocasión 🤝",
+   "Brilla la luna, brilla el lucero,\ny brilla tu risa, que es lo que yo quiero ✨",
+   "Un café calentito y buena conversación,\nno hay mejor regalo para el corazón ☕",
+   "Que cada paso te lleve a buen puerto,\ncon el alma alegre y el corazón abierto ⛵",
+   "Como la primavera llena el jardín,\ntú llenas mis días de dicha sin fin 🌷",
+   "Va por el aire mi mejor deseo:\nque seas muy feliz, y así yo lo veo 🎈",
+   "Si hoy tienes un sueño, ve a por él sin miedo,\nque yo te acompaño en todo lo que puedo 💪",
+   "Dulces sueños te mando al anochecer,\ny mucha alegría al amanecer 🌙",
+   "Tu sonrisa bonita, tu forma de ser,\nhacen que dé gusto volverte a ver 🥰",
+   "Que lluevan abrazos, que lleguen canciones,\ny que se te cumplan las ilusiones 🎉",
+   "Por los buenos ratos y los que vendrán,\nbrindo por nosotros con vino y con pan 🥂",
+   "Eres como el faro que alumbra en el mar,\nda gusto tenerte y poderte abrazar 🌊",
+   "Un día bonito te quiero desear,\nlleno de motivos para celebrar 🎊",
+   "Con una palabra y un poco de humor,\ntú siempre consigues que todo vaya mejor 😄",
+   "Guarda este mensaje como una canción:\nte llevo conmigo en el corazón ❤️"
+  ],
+  "Haiku": [
+   "Luz de mañana,\nabre despacio el día,\nsonríe, ya es hoy ☀️",
+   "Luna callada,\ncuida tu sueño en calma\nhasta el amanecer 🌙",
+   "Flor del camino,\ntu risa la despierta,\nperfuma el aire 🌸",
+   "Café y silencio,\nla lluvia suave canta,\nhoy todo es calma ☕",
+   "Estrellas lejos,\npero tu abrazo cerca,\nque duermas muy bien 🌟",
+   "Un buen amigo,\nabrigo en el invierno\ny sombra al calor 🌳",
+   "Canta el jilguero,\nla ventana se llena\nde primavera 🐦",
+   "Olas tranquilas,\nla orilla las recibe\ncomo a un amigo 🌊",
+   "Sol en la mesa,\nel pan recién cortado,\nrisas en casa 🍞",
+   "Brote pequeño,\nsin prisa va subiendo\nhacia la luz 🌱",
+   "Tarde dorada,\ncaminamos despacio,\nel tiempo espera 🍂",
+   "Nieve en el monte,\njunto al fuego tu risa\ntempla la casa 🔥",
+   "Mariposa azul,\nse posa en tu ventana\ny trae suerte 🦋",
+   "Huele a jazmín,\nla noche de verano\nte da un abrazo 🌼",
+   "Gota de rocío,\nen ella cabe entero\nel cielo claro 💧",
+   "Campo de trigo,\nel viento lo acaricia,\nbaila contento 🌾",
+   "Cielo despejado,\nuna cometa sube\ncon tu alegría 🪁",
+   "Tu voz amiga,\ncomo fuente en agosto,\nrefresca el alma ⛲",
+   "Hoja de otoño,\nvuela ligera y libre,\nsin miedo al aire 🍁",
+   "Almendro en flor,\nanuncia que lo bueno\nvuelve a empezar 🌸",
+   "Arcoíris suave,\ndespués de un chaparrón\nbrilla tu calle 🌈",
+   "Gato dormido,\nun rayo de sol tibio,\npaz en la sala 🐈",
+   "Primer lucero,\npido para ti un día\nlleno de dicha ⭐",
+   "Mar en calma,\nguardo en una caracola\ntu nombre alegre 🐚"
+  ],
+  "Refrán": [
+   "Quien tiene un amigo, tiene un tesoro. 💛",
+   "A quien madruga, Dios le ayuda. 🌅",
+   "Después de la tormenta viene la calma. 🌈",
+   "Querer es poder. 💪",
+   "El que la sigue, la consigue. 🏆",
+   "Quien siembra, recoge. 🌾",
+   "Obras son amores, y no buenas razones. ❤️",
+   "Quien canta, sus males espanta. 🎶",
+   "Poco a poco se va lejos. 🐢",
+   "Hablando se entiende la gente. 🤝",
+   "La unión hace la fuerza. 💪",
+   "Haz bien y no mires a quién. 🌟",
+   "Amor con amor se paga. 💕",
+   "Es de bien nacidos ser agradecidos. 🙏",
+   "Con paciencia se gana el cielo. ☁️",
+   "Más hace el que quiere que el que puede. ✨",
+   "Compartir es vivir. 🤗",
+   "Una sonrisa abre muchas puertas. 😊",
+   "La esperanza es lo último que se pierde. 🍀",
+   "Quien bien empieza, bien acaba. ✅",
+   "Grano a grano, la gallina llena el buche. 🐔",
+   "La buena vida es la que se comparte. 🥂",
+   "Donde hay amor, hay alegría. 🌸",
+   "Nunca es tarde si la dicha es buena. 🎉"
+  ]
+ },
+ "en": {
+  "Rima": [
+   "Roses are red, violets are blue,\ntoday I’m just glad that I have you 🌹",
+   "A smile for you, a hug on the way,\nI hope you have a wonderful day ☀️",
+   "Wherever you wander, wherever you go,\nyou’re loved so much more than you know 🤗",
+   "Thank you for being so kind and true,\nthe world is a better place with you 💛",
+   "Sweet dreams tonight, the stars are bright,\nmay peace be with you through the night 🌙",
+   "You’re bright as the sun and kind as can be,\nthe best kind of friend a person could see 🌟",
+   "May your morning begin with a song in your heart,\nand joy follow on from the very start 🎶",
+   "With you every colour is brighter to see,\nyou bring so much laughter and sunshine to me 🌈",
+   "I’m sending a greeting with plenty of cheer,\nto give you a smile and to say I am near 😊",
+   "May hope never leave you, whatever you do,\nand may a good friend always walk with you 🤝",
+   "The moon is aglow and the stars shine above,\nbut nothing outshines your laughter and love ✨",
+   "A warm cup of coffee, a chat by the door,\nthe heart couldn’t ask for anything more ☕",
+   "May every new step take you just where you please,\nwith a light happy heart and a following breeze ⛵",
+   "As spring fills the garden with blossom and light,\nyou fill up my days and you make them so bright 🌷",
+   "I’m wishing you joy on the wings of the air,\nand plenty of happiness, plenty to spare 🎈",
+   "If you’ve got a dream, then go give it a try,\nI’m cheering you on as you reach for the sky 💪",
+   "Goodnight and sleep softly till darkness is through,\nand may the new morning bring good things to you 🛌",
+   "Your lovely warm smile and your wonderful way\nmake seeing you always the best of the day 🥰",
+   "Let hugs fall like raindrops, let music ring out,\nmay all of your wishes come true without doubt 🎉",
+   "Here’s to the good times, the old and the new,\nI’m raising a glass to the likes of me and you 🥂",
+   "You shine like a lighthouse that glows on the sea,\nit’s lovely to have you so close here to me 🌊",
+   "I wish you a day that is happy and bright,\nwith reasons to celebrate morning and night 🎊",
+   "With one little word and a joke or two,\nthings always look better when I am with you 😄",
+   "Keep hold of this message and don’t let it part:\nwherever I go, you are here in my heart ❤️"
+  ],
+  "Haiku": [
+   "Morning light arrives,\nsoftly opening the day,\nsmile, it is today ☀️",
+   "Quiet moon above\nkeeps watch over all your dreams\nuntil the sunrise 🌙",
+   "Flower by the path,\nyour laughter wakes the garden,\nspring is in the air 🌸",
+   "Coffee and silence,\nrain is singing on the glass,\nall is calm today ☕",
+   "Stars are far away\nbut your hug is always near,\nsleep well, my dear one 🌟",
+   "A true friend is warmth\nin winter, shade in summer,\na gift of the heart 🌳",
+   "A small bird singing,\nthe window fills up with spring,\nthe day says hello 🐦",
+   "Gentle waves roll in,\nthe shore greets every one\nlike an old friend 🌊",
+   "Sun across the table,\nfresh bread and easy laughter,\nhome feels warm and bright 🍞",
+   "A tiny green shoot\nclimbing slowly to the light,\nin no hurry at all 🌱",
+   "Golden afternoon,\nwe walk without any rush,\ntime waits for us both 🍂",
+   "Snow upon the hills,\nby the fire your cheerful laugh\nwarms the whole house 🔥",
+   "A blue butterfly\nrests a while on your window,\nleaving you good luck 🦋",
+   "Jasmine in the air,\na summer night opens wide\nand holds you softly 🌼",
+   "One drop of dew holds\nthe whole of the clear blue sky,\nsmall things can be big 💧",
+   "Wind across the wheat,\nevery golden head bowing,\ndancing with delight 🌾",
+   "Clear and open sky,\na red kite keeps on rising\njust like your good mood 🪁",
+   "Your voice, my dear friend,\nlike a fountain in August,\ncools and cheers the soul ⛲",
+   "One leaf in autumn\nflying light and free at last,\ntrusting in the breeze 🍁",
+   "Almond trees in bloom\ntelling us that lovely things\nalways come again 🌸",
+   "After the shower,\na soft rainbow paints your street,\ncolours just for you 🌈",
+   "A cat fast asleep\nin a patch of warm sunlight,\npeace fills the whole room 🐈",
+   "First star of the night,\nI wish you a happy day\nfull of little joys ⭐",
+   "Calm and silver sea,\nI keep your cheerful laughter\ninside a seashell 🐚"
+  ],
+  "Refrán": [
+   "Every cloud has a silver lining. 🌈",
+   "A friend in need is a friend indeed. 💛",
+   "The early bird catches the worm. 🌅",
+   "Where there’s a will, there’s a way. 💪",
+   "Practice makes perfect. 🏆",
+   "You reap what you sow. 🌾",
+   "Actions speak louder than words. ❤️",
+   "Laughter is the best medicine. 😄",
+   "Slow and steady wins the race. 🐢",
+   "Many hands make light work. 🤝",
+   "Unity is strength. 💪",
+   "One good turn deserves another. 🌟",
+   "Love makes the world go round. 💕",
+   "Home is where the heart is. 🏠",
+   "Good things come to those who wait. ✨",
+   "Well begun is half done. ✅",
+   "Sharing is caring. 🤗",
+   "Kindness costs nothing. 😊",
+   "While there’s life, there’s hope. 🍀",
+   "Better late than never. ⏰",
+   "Fortune favours the brave. 🦁",
+   "All’s well that ends well. 🎉",
+   "The more, the merrier. 🥳",
+   "A smile goes a long way. 🌸"
+  ]
+ }
+};
+/* Ejemplos preseleccionados: se pueden borrar uno a uno, renovar y restaurar */
+const SET_PREFIX = 'whatpro_exset_', OFF_PREFIX = 'whatpro_exoff_';
+const setKey = (c,g) => SET_PREFIX + c + '::' + g + '::' + language;
+const offKey = (c,g) => OFF_PREFIX + c + '::' + g;
+const listOf = k => { const v = store.get(k, null); return Array.isArray(v) ? v : null; };
+function visiblePresets(g){
+  const own = listOf(setKey(ck(), g));
+  if(own) return own;
+  const off = listOf(offKey(ck(), g)) || [];
+  return (presetGroups(cat)[g] || []).filter((m,i) => off.indexOf(i) === -1);
+}
+function deletePreset(g, pos){
+  const k = setKey(ck(), g), own = listOf(k);
+  if(own){ own.splice(pos,1); store.set(k, own); }
+  else {
+    const off = listOf(offKey(ck(), g)) || [];
+    const left = (presetGroups(cat)[g] || []).map((m,i) => i).filter(i => off.indexOf(i) === -1);
+    store.set(offKey(ck(), g), off.concat([left[pos]]));
+  }
+  renderList();
+}
+function clearExampleState(c,g){
+  store.del(offKey(c,g)); ['es','en'].forEach(l => store.del(SET_PREFIX + c + '::' + g + '::' + l));
+}
+const shuffled = a => a.map(x => [Math.random(), x]).sort((p,q) => p[0]-q[0]).map(p => p[1]);
+let renewing = false;
+async function renewPresets(){
+  if(renewing) return;
+  const c = ck(), g = group, lang = language, key = setKey(c,g), en = lang === 'en';
+  const base = presetGroups(cat)[g] || [];
+  if(!base.length) return;
+  const current = visiblePresets(g);
+  let next;
+  if(POETIC_POOLS[lang][g]){
+    const pool = POETIC_POOLS[lang][g];
+    const fresh = shuffled(pool.filter(m => current.indexOf(m) === -1));
+    next = fresh.concat(shuffled(pool.filter(m => current.indexOf(m) !== -1))).slice(0,8);
+  } else {
+    renewing = true; renderList();
+    try{ next = await fetchPresetBatch(base, current, displayGroup(g), catName(cat), en); }
+    catch(e){ toast(en ? 'Could not get new messages. Check your connection and try again.' : 'No se han podido renovar. Revisa la conexión e inténtalo de nuevo.'); }
+    renewing = false;
+  }
+  if(next){ store.set(key, next); toast(en ? 'Examples renewed ✨' : 'Ejemplos renovados ✨'); }
+  renderList();
+}
+async function fetchPresetBatch(base, current, groupLabel, target, en){
+  const n = base.length, ctl = new AbortController(), timer = setTimeout(()=>ctl.abort(), 30000);
+  const system = en
+    ? 'You write short, warm, positive WhatsApp messages in English. Reply with ONLY a JSON array of strings, no markdown.'
+    : 'Escribes mensajes de WhatsApp cortos, cálidos y positivos en español de España. Responde SOLO con un array JSON de cadenas, sin markdown.';
+  const user = (en
+    ? 'Write ' + n + ' new and different messages for the group "' + groupLabel + '", recipient "' + target + '". Each with 1 to 3 emojis. Same style and way of addressing the recipient as these examples, without repeating them: '
+    : 'Escribe ' + n + ' mensajes nuevos y distintos para el grupo «' + groupLabel + '», destinatario «' + target + '». Cada uno con 1 a 3 emojis. Mismo estilo, género y número que estos ejemplos, sin repetirlos: ')
+    + JSON.stringify(current.length ? current : base) + ' (#' + Math.floor(Math.random()*1e6) + ')';
+  try{
+    const res = await fetch(AI_ENDPOINT,{ method:'POST', mode:'cors', signal:ctl.signal,
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({model:'openai',messages:[{role:'system',content:system},{role:'user',content:user}],stream:false}) });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const raw = String(data?.choices?.[0]?.message?.content || '');
+    const arr = JSON.parse(raw.slice(raw.indexOf('['), raw.lastIndexOf(']') + 1));
+    const out = arr.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim().slice(0,1000)).slice(0,n);
+    if(!out.length) throw new Error('empty');
+    return out;
+  }finally{ clearTimeout(timer); }
 }
 
 function customGroups(){ return store.get(groupsKey(ck()), []); }
@@ -1526,6 +1767,7 @@ function deleteGroup(){
   if(custom) store.set(groupsKey(ck()), customGroups().filter(g => g !== group));
   else store.set(hiddenKey(ck()), hiddenGroups().concat([group]));
   store.del(msgsKey(ck(), group));
+  clearExampleState(ck(), group);
   group = groupNames()[0]; render(); toast(tr('groupDeleted'));
 }
 
@@ -1546,7 +1788,7 @@ function removePerson(id){
   const del = [];
   for(let i = 0; i < localStorage.length; i++){
     const k = localStorage.key(i);
-    if(k && prefixes.some(x => k === x || k.indexOf('whatpro_msgs_' + id + '::') === 0)) del.push(k);
+    if(k && prefixes.some(x => k === x || k.indexOf('whatpro_msgs_' + id + '::') === 0 || k.indexOf(SET_PREFIX + id + '::') === 0 || k.indexOf(OFF_PREFIX + id + '::') === 0)) del.push(k);
   }
   del.forEach(k => store.del(k));
   people = people.filter(x => x.id !== id); savePeople();
@@ -1817,7 +2059,7 @@ function renderTabs(){
   gr.appendChild(add);
 }
 
-function addMsg(container, text, mine, idx){
+function addMsg(container, text, mine, idx, exPos){
   const row = document.createElement('div'); row.className = 'msg' + (mine ? ' mine' : '');
   const t = document.createElement('div'); t.className = 'txt'; t.textContent = text;
   t.title = tr('tapEdit');
@@ -1830,6 +2072,11 @@ function addMsg(container, text, mine, idx){
     d.onclick = ()=>{
       const list = store.get(msgsKey(ck(), group), []); list.splice(idx,1); store.set(msgsKey(ck(), group), list); renderList();
     };
+    row.appendChild(d);
+  } else {
+    const d = document.createElement('button'); d.className='del'; d.textContent='✕';
+    d.title = tr('delete'); d.setAttribute('aria-label', tr('delete'));
+    const g = group; d.onclick = ()=> deletePreset(g, exPos);
     row.appendChild(d);
   }
   row.appendChild(go);
@@ -1866,8 +2113,25 @@ function renderList(){
   const mine = store.get(msgsKey(ck(), group), []);
   mine.forEach((m,i)=> addMsg(box, m, true, i));
 
-  const preset = presetGroups(cat)[group] || [];
-  preset.forEach(m => addMsg(box, m, false));
+  const preset = visiblePresets(group);
+  if((presetGroups(cat)[group] || []).length){
+    const en = language === 'en', g = group;
+    const bar = document.createElement('div'); bar.className = 'ex-bar';
+    const label = document.createElement('span'); label.textContent = en ? 'Examples' : 'Ejemplos';
+    const rnd = document.createElement('button'); rnd.type = 'button'; rnd.className = 'ex-btn'; rnd.id = 'exRandom';
+    rnd.textContent = renewing ? (en ? '⏳ Renewing…' : '⏳ Renovando…') : (en ? '🎲 Random' : '🎲 Aleatorio');
+    rnd.title = en ? 'Renew all the examples' : 'Renovar todos los ejemplos';
+    rnd.disabled = renewing; rnd.onclick = renewPresets;
+    bar.append(label, rnd);
+    if(listOf(setKey(ck(), g)) || (listOf(offKey(ck(), g)) || []).length){
+      const rs = document.createElement('button'); rs.type = 'button'; rs.className = 'ex-btn'; rs.id = 'exRestore';
+      rs.textContent = en ? '↺ Restore' : '↺ Restaurar';
+      rs.onclick = ()=>{ clearExampleState(ck(), g); renderList(); };
+      bar.appendChild(rs);
+    }
+    box.appendChild(bar);
+  }
+  preset.forEach((m,i) => addMsg(box, m, false, undefined, i));
 
   if(!mine.length && !preset.length){
     const e = document.createElement('p'); e.className = 'empty';
@@ -2518,7 +2782,7 @@ $('diceBtn').onclick = async ()=>{
   const ok = await runAI(group === 'Humor' ? lastHumorIdx : (group === 'Rima' ? lastRhymeLines : undefined), true);
   if(ok) return;
   // Si la IA falla, se usa un mensaje guardado al azar como antes
-  const pool = store.get(msgsKey(ck(), group), []).concat(presetGroups(cat)[group] || []);
+  const pool = store.get(msgsKey(ck(), group), []).concat(visiblePresets(group));
   if(!pool.length){ toast(tr('aiError')); return; }
   const cur = $('composer').value;
   const options = pool.length > 1 ? pool.filter(m => m !== cur) : pool;
