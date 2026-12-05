@@ -1276,6 +1276,36 @@ let names = store_get('whatpro_names', {}); /* nombres personalizados de Padres/
 if(!names || typeof names !== 'object' || Array.isArray(names)) names = {};
 const disp = w => names[w] || w;
 let fam = String(store_get('whatpro_familia','') || ''); /* nombre de la familia */
+/* parientes que se pueden elegir en la pastilla Familia: [español, inglés, ¿plural?] */
+const RELATIVES = [
+  ['Hermano','Brother',0],['Hermana','Sister',0],['Hermanos','Brothers',1],['Hermanas','Sisters',1],
+  ['Hijo','Son',0],['Hija','Daughter',0],['Hijos','Sons',1],['Hijas','Daughters',1],
+  ['Nieto','Grandson',0],['Nieta','Granddaughter',0],['Nietos','Grandsons',1],['Nietas','Granddaughters',1],
+  ['Tío','Uncle',0],['Tía','Aunt',0],['Tíos','Uncles',1],['Tías','Aunts',1],
+  ['Sobrino','Nephew',0],['Sobrina','Niece',0],['Sobrinos','Nephews',1],['Sobrinas','Nieces',1],
+  ['Primo','Cousin',0],['Prima','Cousin',0],['Primos','Cousins',1],['Primas','Cousins',1]
+];
+/* null = sin pariente elegido (se usa el singular/plural de «Otros» como antes) */
+let famPlStored = store_get('whatpro_familia_pl', null);
+const famPlural = () => (fam && typeof famPlStored === 'boolean') ? famPlStored : num === 'plur';
+/* menú de Familia: «Familia» arriba y los parientes en grupos desplegables */
+const REL_GROUPS = [['Hermanos','Siblings'],['Hijos','Children'],['Nietos','Grandchildren'],['Tíos','Uncles & aunts'],['Sobrinos','Nephews & nieces'],['Primos','Cousins']];
+let famOpen = -2; /* -2 = abrir el grupo del pariente elegido; -1 = todos cerrados */
+function famMenuOptions(){
+  const en = language === 'en';
+  const cur = RELATIVES.findIndex(r => r[0] === fam || r[1] === fam);
+  const open = famOpen === -2 ? (cur >= 0 ? Math.floor(cur / 4) : -1) : famOpen;
+  const out = [{ key:'clear', text:'👪 ' + (en ? 'Family' : 'Familia'), sel:!fam }];
+  REL_GROUPS.forEach((g, gi) => {
+    out.push({ key:'grp' + gi, text:(gi === open ? '▾ ' : '▸ ') + g[en ? 1 : 0], sel:false });
+    if(gi !== open) return;
+    RELATIVES.slice(gi * 4, gi * 4 + 4).map((r, k) => ({ r, key:'rel' + (gi * 4 + k), text:en ? r[1] : r[0], sel:fam === r[0] || fam === r[1], sub:true }))
+      .filter((o, k, a) => !en || a.findIndex(x => x.r[1] === o.r[1]) === k) /* en inglés, Cousin no se repite */
+      .forEach(o => out.push(o));
+  });
+  out.push({ key:'set', text:'✏️ ' + (fam ? tr('changeName') : tr('setName')), sel:false });
+  return out;
+}
 let love = String(store_get('whatpro_pareja','') || ''); /* nombre de la pareja */
 /* nombres de "Otros": uno para la persona y otro para el grupo */
 const otherNames = {
@@ -1697,7 +1727,7 @@ function basePresetGroups(c){
   }
   if(c === 'familia'){
     Object.keys(DATA.familia.groups).forEach(g => {
-      out[g] = DATA.familia.groups[g].map(t => withFam(agree(t, num === 'plur')));
+      out[g] = DATA.familia.groups[g].map(t => withFam(agree(t, famPlural())));
     });
     return out;
   }
@@ -2261,7 +2291,7 @@ const DAILY_POOLS = {
 function recipient(c){
   if(isPerson(c)){ const p = personOf(c); return { name:p.name, pl:!!p.pl }; }
   if(c === 'amigos') return { name:otherNames[num] || '', pl:num === 'plur' };
-  if(c === 'familia') return { name:fam, pl:num === 'plur' };
+  if(c === 'familia') return { name:fam, pl:famPlural() };
   if(c === 'mujer') return { name:love, pl:false };
   if(c === 'responder') return { name:'', pl:false };
   return { name:displayWho(who), pl:!!WHO[who].pl };
@@ -2719,8 +2749,7 @@ function renderTabs(){
               .concat([{ key:'rename', text:'✏️ ' + tr('rename') + ' ' + (language === 'en' ? displayWho(who) : 'de «' + disp(who) + '»'), sel:false }])
               .concat(names[who] ? [{ key:'rename-clear', text:'✖ ' + (language === 'en' ? 'Restore ' : 'Volver a «') + who + (language === 'en' ? '' : '»'), sel:false }] : [])
           : id === 'familia'
-          ? [{ key:'set', text:'✏️ ' + (fam ? tr('changeName') : tr('setName')), sel:false }]
-              .concat(fam ? [{ key:'clear', text:'✖ ' + (language === 'en' ? 'Restore “Family”' : 'Volver a «familia»'), sel:false }] : [])
+          ? famMenuOptions()
           : id === 'mujer'
           ? [{ key:'set', text:'✏️ ' + (love ? tr('changeName') : tr('setName')), sel:false }]
               .concat(love ? [{ key:'clear', text:'✖ ' + (language === 'en' ? 'Restore “Partner”' : 'Volver a «amor»'), sel:false }] : [])
@@ -2734,6 +2763,7 @@ function renderTabs(){
           const o = document.createElement('button');
           o.className = 'dd-item' + (opt.sel ? ' sel' : '');
           o.textContent = opt.text;
+          if(opt.sub) o.style.paddingLeft = '28px';
           o.onclick = e => {
             e.stopPropagation();
             if(id === 'padres'){
@@ -2749,10 +2779,19 @@ function renderTabs(){
               else { who = opt.key; store.set('whatpro_who', who); }
             }
             else if(id === 'familia'){
-              if(opt.key === 'clear'){ fam = ''; store.del('whatpro_familia'); }
+              if(opt.key.indexOf('grp') === 0){ const gi = +opt.key.slice(3); const cur = RELATIVES.findIndex(r => r[0] === fam || r[1] === fam); const was = famOpen === -2 ? (cur >= 0 ? Math.floor(cur / 4) : -1) : famOpen; famOpen = was === gi ? -1 : gi; render(); return; }
+              if(opt.key === 'clear'){ fam = ''; famPlStored = null; store.del('whatpro_familia'); store.del('whatpro_familia_pl'); }
+              else if(opt.key.indexOf('rel') === 0){
+                const r = RELATIVES[+opt.key.slice(3)];
+                fam = language === 'en' ? r[1] : r[0]; famPlStored = !!r[2];
+                store.set('whatpro_familia', fam); store.set('whatpro_familia_pl', famPlStored);
+              }
               else {
                 const name = prompt(tr('familyName') + ' (e.g. The García family):', fam);
-                if(name !== null){ fam = name.trim().slice(0, 30); store.set('whatpro_familia', fam); }
+                if(name !== null){
+                  fam = name.trim().slice(0, 30); famPlStored = null;
+                  store.set('whatpro_familia', fam); store.del('whatpro_familia_pl');
+                }
               }
             }
             else if(id === 'amigos'){
