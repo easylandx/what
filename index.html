@@ -2616,6 +2616,8 @@ async function renewPresets(){
   }catch(e){
     if(e && e.message === 'auth'){ /* se muestra el diálogo de conexión */ }
     else if(e && e.message === 'nopollen') toast(tr('aiNoPollen'));
+    else if(e && e.message === 'ratelimit') toast(tr('aiRate'));
+    else if(e && e.message === 'offline') toast(tr('aiOffline'));
     else toast(en ? 'Could not renew. Check your connection and try again.' : 'No se han podido renovar. Revisa la conexión e inténtalo de nuevo.');
   }
   renewing = false; renderList();
@@ -3595,7 +3597,8 @@ Object.assign(I18N.es, {
   connectBtnT:'Conectar con Pollinations', connectBtnD:'Se abrirá enter.pollinations.ai para que autorices What.',
   connectNote:'La clave se guarda solo en este navegador y no se incluye en las copias de seguridad. El resto de What funciona sin conectar.',
   connectClose:'Cerrar', connectOk:'Pollinations conectado ✅', connectDenied:'No se conectó la cuenta de Pollinations',
-  aiNoPollen:'Tu saldo de Pollinations (Pollen) está agotado.'
+  aiNoPollen:'Tu saldo de Pollinations (Pollen) está agotado.',
+  aiRate:'Hay mucha actividad ahora mismo. Prueba de nuevo en unos segundos.', aiOffline:'Sin conexión. Revisa internet e inténtalo de nuevo.'
 });
 Object.assign(I18N.en, {
   connectTitle:'Connect your Pollinations account',
@@ -3603,7 +3606,8 @@ Object.assign(I18N.en, {
   connectBtnT:'Connect with Pollinations', connectBtnD:'enter.pollinations.ai will open so you can authorize What.',
   connectNote:'The key is stored only in this browser and is never included in backups. Everything else in What works without connecting.',
   connectClose:'Close', connectOk:'Pollinations connected ✅', connectDenied:'The Pollinations account was not connected',
-  aiNoPollen:'Your Pollinations balance (Pollen) is empty.'
+  aiNoPollen:'Your Pollinations balance (Pollen) is empty.',
+  aiRate:'It is busy right now. Please try again in a few seconds.', aiOffline:'You seem to be offline. Check your connection and try again.'
 });
 function renderConnect(){
   $('connectTitle').textContent = tr('connectTitle'); $('connectText').textContent = tr('connectText');
@@ -3635,15 +3639,23 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('connectO
 async function aiChat(system, user, signal){
   const key = getPollKey();
   if(!key){ aiAuthFailed = true; openConnect(); throw new Error('auth'); }
-  const res = await fetch(AI_ENDPOINT + 'chat', {
-    method:'POST', mode:'cors', signal,
-    headers:{'Content-Type':'application/json','Accept':'application/json','Authorization':'Bearer ' + key},
-    body:JSON.stringify({ messages:[{role:'user', content:user}], context:system, lang:currentLang() })
-  });
+  let res;
+  try{
+    res = await fetch(AI_ENDPOINT + 'chat', {
+      method:'POST', mode:'cors', signal,
+      headers:{'Content-Type':'application/json','Accept':'application/json','Authorization':'Bearer ' + key},
+      body:JSON.stringify({ messages:[{role:'user', content:user}], context:system, lang:currentLang() })
+    });
+  }catch(e){
+    if(e && e.name === 'AbortError') throw e;
+    throw new Error('offline');
+  }
   if(res.status === 401){ setPollKey(''); aiAuthFailed = true; openConnect(); throw new Error('auth'); }
   if(res.status === 402) throw new Error('nopollen');
+  if(res.status === 429) throw new Error('ratelimit');
   if(!res.ok) throw new Error('HTTP ' + res.status);
-  const data = await res.json();
+  let data = null;
+  try{ data = await res.json(); }catch(e){ data = null; }
   const reply = String((data && data.reply) || '');
   if(!reply.trim()) throw new Error('empty');
   return reply;
@@ -3864,6 +3876,8 @@ async function runAI(styleIdx, silent){
   }catch(e){
     if(e && e.message==='auth'){ /* se muestra el diálogo de conexión */ }
     else if(e && e.message==='nopollen') toast(tr('aiNoPollen'));
+    else if(e && e.message==='ratelimit' && !silent) toast(tr('aiRate'));
+    else if(e && e.message==='offline' && !silent) toast(tr('aiOffline'));
     else if(!silent) toast(e && e.message==='timeout' ? tr('aiTimeout') : tr('aiError'));
   }finally{
     btn.classList.remove('loading'); btn.disabled = false; label.textContent = 'AI'; aiBusy = false;
