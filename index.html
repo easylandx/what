@@ -479,6 +479,7 @@ p.credits a,footer.credits a{display:inline-block;margin-left:6px;padding:6px 16
     <div class="help-head"><h2 id="connectTitle"></h2><button class="help-x" id="connectClose" type="button" aria-label="Cerrar">✕</button></div>
     <div class="import-body">
       <p id="connectText"></p>
+      <p id="connectError" role="alert" style="color:#d93025;font-weight:600" hidden></p>
       <button class="export-opt" id="connectBtn" type="button"><strong id="connectBtnT"></strong><span id="connectBtnD"></span></button>
       <p id="connectNote" style="margin-top:12px;margin-bottom:0;font-size:.82rem"></p>
     </div>
@@ -3583,10 +3584,16 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('exportOv
 $('sendMain').onclick = ()=> sendWhatsApp($('composer').value);
 
 /* ---------- AI MESSAGE (Pollinations vía Cloudflare Worker) ---------- */
-// Cada visitante conecta su propia cuenta de Pollinations (OAuth). La clave pk_ solo identifica la app;
+// Cada visitante conecta su propia cuenta de Pollinations (OAuth). La clave pk_ (opcional) solo identifica la app;
 // la clave sk_ del visitante se guarda en este navegador y se envía al Worker en «Authorization: Bearer».
 const AI_ENDPOINT = 'https://what.paniaguai.workers.dev/';
-const POLLINATIONS_PK = 'pk_jhaKLkSrqX3HFSzF';
+// App Key (pública). REDIRECT_URI debe figurar como Redirect URI de esta clave en enter.pollinations.ai.
+// Si se deja vacía, se conecta sin App Key y la pantalla de permiso muestra «easylandx.github.io».
+const POLLINATIONS_PK = 'pk_5BzwfyFzDN8RnRDQ';
+const LIVE_URL = 'https://easylandx.github.io/what/';
+// Siempre la carpeta de la app, sin index.html, parámetros ni #fragmento (fuera del sitio publicado, para pruebas)
+const REDIRECT_URI = location.hostname === 'easylandx.github.io' ? LIVE_URL : new URL('./', location.href).href;
+const STATE_KEY = 'what_oauth_state', PENDING_KEY = 'what_oauth_pending';
 const POLL_KEY = 'what_pollinations_key';
 const SK_RE = /^sk_[A-Za-z0-9_-]+$/;
 const getPollKey = () => { try{ const k = localStorage.getItem(POLL_KEY) || ''; return SK_RE.test(k) ? k : ''; }catch(e){ return ''; } };
@@ -3598,6 +3605,9 @@ Object.assign(I18N.es, {
   connectBtnT:'Conectar con Pollinations', connectBtnD:'Se abrirá enter.pollinations.ai para que autorices What.',
   connectNote:'La clave se guarda solo en este navegador y no se incluye en las copias de seguridad. El resto de What funciona sin conectar.',
   connectClose:'Cerrar', connectOk:'Pollinations conectado ✅', connectDenied:'No se conectó la cuenta de Pollinations',
+  connectBlocked:'No se completó la autorización (cancelada o bloqueada). Puedes volver a intentarlo o cerrar y seguir usando What sin IA.',
+  connectMismatch:'No se pudo verificar la respuesta de Pollinations. Vuelve a conectar desde esta misma ventana.',
+  connectNoStore:'Este navegador no permite guardar datos (¿modo privado?), así que no se puede conectar.',
   aiNoPollen:'Tu saldo de Pollinations (Pollen) está agotado.',
   aiRate:'Hay mucha actividad ahora mismo. Prueba de nuevo en unos segundos.', aiOffline:'Sin conexión. Revisa internet e inténtalo de nuevo.'
 });
@@ -3607,6 +3617,9 @@ Object.assign(I18N.en, {
   connectBtnT:'Connect with Pollinations', connectBtnD:'enter.pollinations.ai will open so you can authorize What.',
   connectNote:'The key is stored only in this browser and is never included in backups. Everything else in What works without connecting.',
   connectClose:'Close', connectOk:'Pollinations connected ✅', connectDenied:'The Pollinations account was not connected',
+  connectBlocked:'Authorization was not completed (cancelled or blocked). You can try again, or close this and keep using What without AI.',
+  connectMismatch:'The reply from Pollinations could not be verified. Please connect again from this same window.',
+  connectNoStore:'This browser does not allow saving data (private mode?), so it cannot connect.',
   aiNoPollen:'Your Pollinations balance (Pollen) is empty.',
   aiRate:'It is busy right now. Please try again in a few seconds.', aiOffline:'You seem to be offline. Check your connection and try again.'
 });
@@ -3614,19 +3627,26 @@ function renderConnect(){
   $('connectTitle').textContent = tr('connectTitle'); $('connectText').textContent = tr('connectText');
   $('connectBtnT').textContent = tr('connectBtnT'); $('connectBtnD').textContent = tr('connectBtnD');
   $('connectNote').textContent = tr('connectNote'); $('connectClose').setAttribute('aria-label', tr('connectClose'));
+  $('connectError').textContent = connectErrorKey ? tr(connectErrorKey) : ''; $('connectError').hidden = !connectErrorKey;
 }
-function openConnect(){ renderConnect(); $('connectOv').classList.add('show'); $('connectBtn').focus(); }
+let connectErrorKey = '';
+function openConnect(errorKey){
+  connectErrorKey = errorKey || '';
+  renderConnect(); $('connectBtn').disabled = false; $('connectOv').classList.add('show'); $('connectBtn').focus();
+}
 function closeConnect(){ $('connectOv').classList.remove('show'); }
 function connectPollinations(){
-  // «state» aleatorio: al volver solo se acepta una clave que esta app haya pedido
-  const state = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(36)).join('');
-  try{ localStorage.setItem('what_oauth_state', state); }catch(e){}
-  const url = 'https://enter.pollinations.ai/authorize?' + new URLSearchParams({
-    state,
-    redirect_uri: location.origin + location.pathname,
-    client_id: POLLINATIONS_PK
-  }).toString();
-  location.href = url;
+  if(navigator.onLine === false){ openConnect('aiOffline'); return; }
+  try{
+    // «state» aleatorio: al volver solo se acepta una clave que esta app haya pedido
+    const state = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(36)).join('');
+    localStorage.setItem(STATE_KEY, state);
+    sessionStorage.setItem(PENDING_KEY, '1');
+    const params = new URLSearchParams({ redirect_uri: REDIRECT_URI, state });
+    if(/^pk_[A-Za-z0-9_-]+$/.test(POLLINATIONS_PK)) params.set('client_id', POLLINATIONS_PK);
+    $('connectBtn').disabled = true;
+    location.assign('https://enter.pollinations.ai/authorize?' + params);
+  }catch(e){ openConnect('connectNoStore'); }
 }
 $('connectBtn').addEventListener('click', connectPollinations);
 $('connectClose').addEventListener('click', closeConnect);
@@ -3639,11 +3659,26 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('connectO
   if(!k && !err) return;
   try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
   let expected = null;
-  try{ expected = localStorage.getItem('what_oauth_state'); localStorage.removeItem('what_oauth_state'); }catch(e){}
-  if(k && SK_RE.test(k) && expected && p.get('state') === expected){ setPollKey(k); toast(tr('connectOk')); }
-  else if(k){ toast(tr('connectDenied')); }
-  else if(err){ toast(tr('connectDenied')); }
+  try{
+    expected = localStorage.getItem(STATE_KEY);
+    localStorage.removeItem(STATE_KEY); sessionStorage.removeItem(PENDING_KEY);
+  }catch(e){}
+  // Solo se guarda una clave sk_ pedida por esta app; una pk_ nunca se acepta como clave de usuario
+  let problem = '';
+  if(err) problem = 'connectDenied';
+  else if(!SK_RE.test(k) || !expected || p.get('state') !== expected) problem = 'connectMismatch';
+  else { setPollKey(k); if(!getPollKey()) problem = 'connectNoStore'; }
+  setTimeout(() => problem ? openConnect(problem) : toast(tr('connectOk')), 0);
 })();
+// Si se vuelve a la app sin respuesta (botón Atrás, cancelación o pantalla de error de Pollinations), se avisa
+function checkAbandonedConnect(){
+  $('connectBtn').disabled = false;
+  let pending = false;
+  try{ pending = sessionStorage.getItem(PENDING_KEY) === '1'; sessionStorage.removeItem(PENDING_KEY); }catch(e){}
+  if(pending && !getPollKey()) openConnect('connectBlocked');
+}
+setTimeout(checkAbandonedConnect, 0);
+window.addEventListener('pageshow', e => { if(e.persisted) checkAbandonedConnect(); });
 async function aiChat(system, user, signal){
   const key = getPollKey();
   if(!key){ aiAuthFailed = true; openConnect(); throw new Error('auth'); }
