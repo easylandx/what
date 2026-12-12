@@ -474,6 +474,17 @@ p.credits a,footer.credits a{display:inline-block;margin-left:6px;padding:6px 16
   </div>
 </div>
 
+<div class="import-ov" id="connectOv" role="dialog" aria-modal="true" aria-labelledby="connectTitle">
+  <div class="import-box">
+    <div class="help-head"><h2 id="connectTitle"></h2><button class="help-x" id="connectClose" type="button" aria-label="Cerrar">✕</button></div>
+    <div class="import-body">
+      <p id="connectText"></p>
+      <button class="export-opt" id="connectBtn" type="button"><strong id="connectBtnT"></strong><span id="connectBtnD"></span></button>
+      <p id="connectNote" style="margin-top:12px;margin-bottom:0;font-size:.82rem"></p>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script>
@@ -559,7 +570,7 @@ const I18N = {
  ],
  [
   "Tus datos",
-  "Personas, mensajes, números y orden se guardan en este dispositivo y navegador; no se sincronizan entre móvil y ordenador. Al usar AI, 🎲 o 🔄 Renovar se envían por internet a un servicio de IA (Pollinations) el grupo, el destinatario (que puede incluir su nombre) y, al renovar, los ejemplos actuales. Los números de teléfono no se envían a la IA."
+  "Personas, mensajes, números y orden se guardan en este dispositivo y navegador; no se sincronizan entre móvil y ordenador. Al usar AI, 🎲 o 🔄 Renovar se envían por internet a un servicio de IA (Pollinations) el grupo, el destinatario (que puede incluir su nombre) y, al renovar, los ejemplos actuales. Los números de teléfono no se envían a la IA. La IA usa tu propia cuenta de Pollinations: su clave se guarda solo en este navegador."
  ]
 ],
     reorderTitle:'Mantén pulsado y arrastra para cambiar el orden', reorderHint:'Puedes cambiar el orden de las pastillas de arriba arrastrándolas (en el móvil, mantén pulsada una y arrástrala).', addPerson:'Añadir persona', personNamePh:'Nombre (ej. Laura, Los vecinos…)', add:'Añadir', personAdded:'Persona añadida ✅', personDeleted:'Persona borrada', enterPerson:'Escribe un nombre', personExists:'Ya tienes a alguien con ese nombre', deletePerson:'Borrar persona', deletePersonConfirm:'¿Borrar a «{n}» con todos sus mensajes y su número?',
@@ -645,7 +656,7 @@ const I18N = {
  ],
  [
   "Your data",
-  "People, messages, numbers and order are saved on this device and browser; they are not synced between phone and computer. When you use AI, 🎲 or 🔄 Renew, the group, the recipient (which may include their name) and, when renewing, the current examples are sent over the internet to an AI service (Pollinations). Phone numbers are not sent to the AI."
+  "People, messages, numbers and order are saved on this device and browser; they are not synced between phone and computer. When you use AI, 🎲 or 🔄 Renew, the group, the recipient (which may include their name) and, when renewing, the current examples are sent over the internet to an AI service (Pollinations). Phone numbers are not sent to the AI. The AI uses your own Pollinations account: its key is stored only in this browser."
  ]
 ],
     reorderTitle:'Press and hold, then drag to reorder', reorderHint:'You can reorder the pills at the top by dragging them (on a phone, press and hold one, then drag).', addPerson:'Add person', personNamePh:'Name (e.g. Laura, The neighbours…)', add:'Add', personAdded:'Person added ✅', personDeleted:'Person deleted', enterPerson:'Enter a name', personExists:'You already have someone with that name', deletePerson:'Delete person', deletePersonConfirm:'Delete “{n}” with all their messages and number?',
@@ -2603,7 +2614,9 @@ async function renewPresets(){
     store.set(key, await fetchPresetBatch(job));
     toast(en ? 'Examples renewed ✨' : 'Ejemplos renovados ✨');
   }catch(e){
-    toast(en ? 'Could not renew. Check your connection and try again.' : 'No se han podido renovar. Revisa la conexión e inténtalo de nuevo.');
+    if(e && e.message === 'auth'){ /* se muestra el diálogo de conexión */ }
+    else if(e && e.message === 'nopollen') toast(tr('aiNoPollen'));
+    else toast(en ? 'Could not renew. Check your connection and try again.' : 'No se han podido renovar. Revisa la conexión e inténtalo de nuevo.');
   }
   renewing = false; renderList();
 }
@@ -2690,18 +2703,7 @@ async function fetchPresetBatch(job){
     + (en ? ' Do not repeat any of these: ' : ' No repitas ninguno de estos: ') + JSON.stringify(job.current.length ? job.current : job.base)
     + ' (#' + Math.floor(Math.random()*1e6) + ')';
   try{
-    const models = ['openai/gpt-5.4-nano','openai'];
-    let res;
-    for(let i = 0; i < models.length; i++){
-      res = await fetch(AI_ENDPOINT,{ method:'POST', mode:'cors', signal:ctl.signal,
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({model:models[i],messages:[{role:'system',content:system},{role:'user',content:user}],stream:false}) });
-      if((res.status === 400 || res.status === 404) && i < models.length-1) continue;
-      break;
-    }
-    if(!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    const text = String(data?.choices?.[0]?.message?.content || '');
+    const text = await aiChat(system, user, ctl.signal);
     const arr = JSON.parse(text.slice(text.indexOf('['), text.lastIndexOf(']') + 1));
     const banned = job.group === 'Buenas noches' ? (en ? /\brest(s|ed|ing)?\b/i : /descans/i) : null;
     const out = [...new Set(arr.filter(x => typeof x === 'string').map(x => x.trim().slice(0,1000)))]
@@ -3578,8 +3580,74 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('exportOv
 $('sendMain').onclick = ()=> sendWhatsApp($('composer').value);
 
 /* ---------- AI MESSAGE (Pollinations vía Cloudflare Worker) ---------- */
-// La clave de Pollinations vive en el Worker de Cloudflare; nunca se envía desde el navegador.
-const AI_ENDPOINT = 'https://easylandx.paniaguai.workers.dev/';
+// Cada visitante conecta su propia cuenta de Pollinations (OAuth). La clave pk_ solo identifica la app;
+// la clave sk_ del visitante se guarda en este navegador y se envía al Worker en «Authorization: Bearer».
+const AI_ENDPOINT = 'https://what.paniaguai.workers.dev/';
+const POLLINATIONS_PK = 'pk_jhaKLkSrqX3HFSzF';
+const POLL_KEY = 'what_pollinations_key';
+const SK_RE = /^sk_[A-Za-z0-9_-]+$/;
+const getPollKey = () => { try{ const k = localStorage.getItem(POLL_KEY) || ''; return SK_RE.test(k) ? k : ''; }catch(e){ return ''; } };
+const setPollKey = k => { try{ if(k) localStorage.setItem(POLL_KEY, k); else localStorage.removeItem(POLL_KEY); }catch(e){} };
+let aiAuthFailed = false;
+Object.assign(I18N.es, {
+  connectTitle:'Conecta tu cuenta de Pollinations',
+  connectText:'La IA de What (el botón AI, 🎲 y 🔄 Renovar) funciona con tu propia cuenta de Pollinations. Pulsa conectar, inicia sesión y volverás aquí automáticamente.',
+  connectBtnT:'Conectar con Pollinations', connectBtnD:'Se abrirá enter.pollinations.ai para que autorices What.',
+  connectNote:'La clave se guarda solo en este navegador y no se incluye en las copias de seguridad. El resto de What funciona sin conectar.',
+  connectClose:'Cerrar', connectOk:'Pollinations conectado ✅', connectDenied:'No se conectó la cuenta de Pollinations',
+  aiNoPollen:'Tu saldo de Pollinations (Pollen) está agotado.'
+});
+Object.assign(I18N.en, {
+  connectTitle:'Connect your Pollinations account',
+  connectText:'What\u2019s AI (the AI button, 🎲 and 🔄 Renew) runs on your own Pollinations account. Tap connect, sign in and you will come straight back here.',
+  connectBtnT:'Connect with Pollinations', connectBtnD:'enter.pollinations.ai will open so you can authorize What.',
+  connectNote:'The key is stored only in this browser and is never included in backups. Everything else in What works without connecting.',
+  connectClose:'Close', connectOk:'Pollinations connected ✅', connectDenied:'The Pollinations account was not connected',
+  aiNoPollen:'Your Pollinations balance (Pollen) is empty.'
+});
+function renderConnect(){
+  $('connectTitle').textContent = tr('connectTitle'); $('connectText').textContent = tr('connectText');
+  $('connectBtnT').textContent = tr('connectBtnT'); $('connectBtnD').textContent = tr('connectBtnD');
+  $('connectNote').textContent = tr('connectNote'); $('connectClose').setAttribute('aria-label', tr('connectClose'));
+}
+function openConnect(){ renderConnect(); $('connectOv').classList.add('show'); $('connectBtn').focus(); }
+function closeConnect(){ $('connectOv').classList.remove('show'); }
+function connectPollinations(){
+  const url = 'https://enter.pollinations.ai/authorize?' + new URLSearchParams({
+    redirect_uri: location.origin + location.pathname,
+    client_id: POLLINATIONS_PK
+  }).toString();
+  location.href = url;
+}
+$('connectBtn').addEventListener('click', connectPollinations);
+$('connectClose').addEventListener('click', closeConnect);
+$('connectOv').addEventListener('click', e => { if(e.target === $('connectOv')) closeConnect(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('connectOv').classList.contains('show')) closeConnect(); });
+// Al volver de Pollinations la clave llega en el fragmento (#api_key=sk_...): se guarda y se limpia la URL
+(function captureKey(){
+  if(location.hash.length < 2) return;
+  const p = new URLSearchParams(location.hash.slice(1)), k = p.get('api_key'), err = p.get('error');
+  if(!k && !err) return;
+  try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  if(k && SK_RE.test(k)){ setPollKey(k); toast(tr('connectOk')); }
+  else if(err){ toast(tr('connectDenied')); }
+})();
+async function aiChat(system, user, signal){
+  const key = getPollKey();
+  if(!key){ aiAuthFailed = true; openConnect(); throw new Error('auth'); }
+  const res = await fetch(AI_ENDPOINT + 'chat', {
+    method:'POST', mode:'cors', signal,
+    headers:{'Content-Type':'application/json','Accept':'application/json','Authorization':'Bearer ' + key},
+    body:JSON.stringify({ messages:[{role:'user', content:user}], context:system, lang:currentLang() })
+  });
+  if(res.status === 401){ setPollKey(''); aiAuthFailed = true; openConnect(); throw new Error('auth'); }
+  if(res.status === 402) throw new Error('nopollen');
+  if(!res.ok) throw new Error('HTTP ' + res.status);
+  const data = await res.json();
+  const reply = String((data && data.reply) || '');
+  if(!reply.trim()) throw new Error('empty');
+  return reply;
+}
 let aiBusy = false, aiTypeTimer = null;
 // Idioma actual de la app (el que muestra el selector de bandera)
 const currentLang = () => language === 'en' ? 'en' : 'es';
@@ -3733,23 +3801,7 @@ async function fetchAIMessage(strict, styleIdx, attempt){
   }
   const ctl = new AbortController(), timer = setTimeout(()=>ctl.abort(), 30000);
   try{
-    let res, raw = '';
-    const models = ['openai/gpt-5.4-nano','openai'];
-    for(let i=0;i<models.length;i++){
-      res = await fetch(AI_ENDPOINT,{
-        method:'POST', mode:'cors',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        signal:ctl.signal,
-        body:JSON.stringify({model:models[i],messages:[{role:'system',content:system},{role:'user',content:user}],stream:false})
-      });
-      raw = await res.text();
-      if((res.status===400||res.status===404) && i<models.length-1) continue;
-      break;
-    }
-    if(!res.ok) throw new Error('HTTP '+res.status);
-    const data = JSON.parse(raw);
-    let a = data?.choices?.[0]?.message?.content ?? data?.choices?.[0]?.text ?? data?.output_text ?? '';
-    if(Array.isArray(a)) a = a.map(x=>typeof x==='string'?x:(x?.text||'')).join('');
+    let a = await aiChat(system, user, ctl.signal);
     a = String(a||'').trim().replace(/^["“«]+|["”»]+$/g,'').trim();
     if(!a) throw new Error('empty');
     if((group === 'Consejos' || cat === 'responder') && /[?¿]/.test(a) && (attempt || 0) < 2) return fetchAIMessage(strict, styleIdx, (attempt || 0) + 1);
@@ -3787,7 +3839,7 @@ let lastHumorIdx; // último tipo de chiste elegido en el menú (undefined = ale
 async function runAI(styleIdx, silent){
   if(aiBusy) return false;
   let ok = false;
-  aiBusy = true;
+  aiBusy = true; aiAuthFailed = false;
   const btn = $('aiMsg'), label = $('aiMsgText'), ta = $('composer');
   btn.classList.add('loading'); btn.disabled = true; label.textContent = tr('aiLoading');
   clearInterval(aiTypeTimer);
@@ -3810,7 +3862,9 @@ async function runAI(styleIdx, silent){
     ta.value = text; ok = true;
     showAnswer(answer, text);
   }catch(e){
-    if(!silent) toast(e && e.message==='timeout' ? tr('aiTimeout') : tr('aiError'));
+    if(e && e.message==='auth'){ /* se muestra el diálogo de conexión */ }
+    else if(e && e.message==='nopollen') toast(tr('aiNoPollen'));
+    else if(!silent) toast(e && e.message==='timeout' ? tr('aiTimeout') : tr('aiError'));
   }finally{
     btn.classList.remove('loading'); btn.disabled = false; label.textContent = 'AI'; aiBusy = false;
   }
@@ -3876,7 +3930,7 @@ $('diceBtn').onclick = async ()=>{
   window.scrollTo({top:0,behavior:'smooth'});
   // Mensaje al azar con IA sobre el grupo actual; en Humor, del último tipo de chiste elegido
   const ok = await runAI(group === 'Humor' ? lastHumorIdx : (group === 'Rima' ? lastRhymeLines : undefined), true);
-  if(ok) return;
+  if(ok || aiAuthFailed) return;
   // Si la IA falla, se usa un mensaje guardado al azar como antes
   const pool = store.get(msgsKey(ck(), group), []).concat(visiblePresets(group).map(sendable));
   if(!pool.length){ toast(tr('aiError')); return; }
