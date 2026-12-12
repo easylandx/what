@@ -2618,6 +2618,7 @@ async function renewPresets(){
     else if(e && e.message === 'nopollen') toast(tr('aiNoPollen'));
     else if(e && e.message === 'ratelimit') toast(tr('aiRate'));
     else if(e && e.message === 'offline') toast(tr('aiOffline'));
+    else if(e && e.name === 'AbortError') toast(tr('aiTimeout'));
     else toast(en ? 'Could not renew. Check your connection and try again.' : 'No se han podido renovar. Revisa la conexión e inténtalo de nuevo.');
   }
   renewing = false; renderList();
@@ -3617,7 +3618,11 @@ function renderConnect(){
 function openConnect(){ renderConnect(); $('connectOv').classList.add('show'); $('connectBtn').focus(); }
 function closeConnect(){ $('connectOv').classList.remove('show'); }
 function connectPollinations(){
+  // «state» aleatorio: al volver solo se acepta una clave que esta app haya pedido
+  const state = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(36)).join('');
+  try{ localStorage.setItem('what_oauth_state', state); }catch(e){}
   const url = 'https://enter.pollinations.ai/authorize?' + new URLSearchParams({
+    state,
     redirect_uri: location.origin + location.pathname,
     client_id: POLLINATIONS_PK
   }).toString();
@@ -3633,7 +3638,10 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('connectO
   const p = new URLSearchParams(location.hash.slice(1)), k = p.get('api_key'), err = p.get('error');
   if(!k && !err) return;
   try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
-  if(k && SK_RE.test(k)){ setPollKey(k); toast(tr('connectOk')); }
+  let expected = null;
+  try{ expected = localStorage.getItem('what_oauth_state'); localStorage.removeItem('what_oauth_state'); }catch(e){}
+  if(k && SK_RE.test(k) && expected && p.get('state') === expected){ setPollKey(k); toast(tr('connectOk')); }
+  else if(k){ toast(tr('connectDenied')); }
   else if(err){ toast(tr('connectDenied')); }
 })();
 async function aiChat(system, user, signal){
@@ -3648,14 +3656,15 @@ async function aiChat(system, user, signal){
     });
   }catch(e){
     if(e && e.name === 'AbortError') throw e;
-    throw new Error('offline');
+    // Fallo de red, CORS o Worker caído: solo es «sin conexión» si el navegador lo confirma
+    throw new Error(navigator.onLine === false ? 'offline' : 'network');
   }
   if(res.status === 401){ setPollKey(''); aiAuthFailed = true; openConnect(); throw new Error('auth'); }
   if(res.status === 402) throw new Error('nopollen');
   if(res.status === 429) throw new Error('ratelimit');
   if(!res.ok) throw new Error('HTTP ' + res.status);
   let data = null;
-  try{ data = await res.json(); }catch(e){ data = null; }
+  try{ data = await res.json(); }catch(e){ if(e && e.name === 'AbortError') throw e; data = null; }
   const reply = String((data && data.reply) || '');
   if(!reply.trim()) throw new Error('empty');
   return reply;
