@@ -2618,7 +2618,7 @@ async function renewPresets(){
     else if(e && e.message === 'nopollen') toast(tr('aiNoPollen'));
     else if(e && e.message === 'ratelimit') toast(tr('aiRate'));
     else if(e && e.message === 'offline') toast(tr('aiOffline'));
-    else if(e && e.name === 'AbortError') toast(tr('aiTimeout'));
+    else if(e && (e.name === 'AbortError' || e.message === 'timeout')) toast(tr('aiTimeout'));
     else toast(en ? 'Could not renew. Check your connection and try again.' : 'No se han podido renovar. Revisa la conexión e inténtalo de nuevo.');
   }
   renewing = false; renderList();
@@ -3662,6 +3662,7 @@ async function aiChat(system, user, signal){
   if(res.status === 401){ setPollKey(''); aiAuthFailed = true; openConnect(); throw new Error('auth'); }
   if(res.status === 402) throw new Error('nopollen');
   if(res.status === 429) throw new Error('ratelimit');
+  if(res.status === 504) throw new Error('timeout');
   if(!res.ok) throw new Error('HTTP ' + res.status);
   let data = null;
   try{ data = await res.json(); }catch(e){ if(e && e.name === 'AbortError') throw e; data = null; }
